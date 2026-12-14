@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dino Builders</title>
+<meta name="claude:search" content="Dino Builders is a tap-only picture math game for pre-readers. Hard-hat dinosaurs ride buses, cars and dump trucks to practise counting, adding, taking away, equal groups, fair sharing and halves and quarters. Every prompt is spoken aloud and every answer is a picture, so no reading or math symbols are needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --sky1:#7ccbff;--sky2:#d6f1ff;--sun:#ffd84d;--yellow:#ffc21a;--yellow-d:#e09b00;--orange:#ff8a1f;--orange-d:#d96a08;
+  --asphalt:#4a4e57;--dirt:#b9783f;--dirt-d:#8f5a2c;--ink:#2b2f3a;--card:#ffffff;--good:#35b36b;--glass:#cfeeff;
+  --seat:min(66px,calc((100vw - 64px)/5));
+  --cseat:min(50px,calc((100vw - 90px)/6.4));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#8fd3ff linear-gradient(180deg,var(--sky1),var(--sky2) 70%);color:var(--ink);
+  font-family:"Fredoka","Baloo 2","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;font-weight:600;
+  overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;margin:0}
+button:disabled{cursor:default}
+:focus-visible{outline:4px solid #1b54ff;outline-offset:3px;border-radius:12px}
+svg{display:block}
+#app{height:100%;max-width:720px;margin:0 auto;position:relative;overflow:hidden}
+.screen{display:none;position:absolute;inset:0;flex-direction:column}
+.screen.on{display:flex}
+
+/* round icon buttons */
+.rb{width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid var(--ink);display:grid;place-items:center;
+  box-shadow:0 5px 0 rgba(0,0,0,.22);flex:none;transition:transform .1s}
+.rb:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.rb svg{width:40px;height:40px}
+.rb.yellow{background:var(--yellow)}
+.rb.off{background:#d9dde3}
+.rb.off .wave{display:none}
+.rb:not(.off) .mute{display:none}
+
+/* ---------- HOME ---------- */
+#home{overflow-y:auto;overflow-x:hidden}
+.hero{position:relative;flex:none;padding:10px 12px 0}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:2}
+.grown{min-height:48px;padding:0 16px;border-radius:24px;background:#fff;border:3px solid var(--ink);font-size:16px;
+  box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.sun{position:absolute;left:50%;top:8px;width:74px;height:74px;margin-left:-37px;border-radius:50%;background:var(--sun);
+  box-shadow:0 0 0 12px rgba(255,216,77,.35)}
+.cloud{position:absolute;height:22px;width:70px;border-radius:20px;background:#fff;opacity:.9}
+.cloud::before{content:"";position:absolute;left:14px;top:-12px;width:32px;height:28px;border-radius:50%;background:#fff}
+.title{position:relative;z-index:1;text-align:center;font-size:clamp(30px,9vw,46px);font-weight:700;line-height:1;margin:6px 0 0;
+  color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);letter-spacing:.5px}
+.skyline{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:70px;margin-top:4px;position:relative}
+.bld{width:32px;display:flex;flex-direction:column-reverse;position:relative;border-bottom:0}
+.bld i{display:block;height:16px;border:3px solid var(--ink);margin-top:-3px;background:var(--c) linear-gradient(90deg,transparent 5px,rgba(255,255,255,.9) 5px 11px,transparent 11px 15px,rgba(255,255,255,.9) 15px 21px,transparent 21px) 0 3px/100% 6px no-repeat}
+.bld i:first-child{margin-top:0}
+.bld i.base{height:12px;border-style:dashed;background:rgba(255,255,255,.55)}
+.bld.top::after{content:"";position:absolute;left:50%;top:-16px;width:3px;height:16px;background:var(--ink)}
+.bld.top::before{content:"";position:absolute;left:calc(50% + 3px);top:-16px;border:5px solid transparent;border-left:9px solid #ff4d4d;z-index:1}
+.ground{height:14px;background:var(--dirt);border-top:4px solid var(--dirt-d);margin:0 -12px}
+.stops{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px 10px;background:var(--dirt);flex:none}
+.stop{background:var(--card);border-radius:22px;border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.28);overflow:hidden;
+  display:flex;flex-direction:column;align-items:stretch;min-height:150px;position:relative;transition:transform .1s}
+.stop:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.stop.wide{grid-column:1/-1}
+.stop-sky{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:26px 6px 0;background:linear-gradient(180deg,#bfe6ff,#eaf8ff)}
+.stop-sky svg{width:min(180px,84%);height:auto;margin-bottom:-9px;position:relative;z-index:1}
+.stop.wide .stop-sky svg{width:180px}
+.stop-road{height:26px;background:var(--asphalt);position:relative}
+.stop-road::after{content:"";position:absolute;left:8px;right:8px;top:14px;height:4px;
+  background:repeating-linear-gradient(90deg,#ffe07a 0 16px,transparent 16px 30px)}
+.stop-dots{position:absolute;left:8px;top:8px;display:flex;gap:3px;background:var(--c);padding:5px 7px;border-radius:14px;border:3px solid var(--ink)}
+.stop-dots i{width:9px;height:9px;border-radius:50%;background:#fff}
+.stop-stars{position:absolute;right:8px;top:8px;display:flex;gap:1px}
+.stop-stars svg{width:20px;height:20px}
+.crew{background:var(--dirt);padding:4px 12px 26px;flex:1;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-content:flex-start}
+.crew svg{width:52px;height:49px}
+.crew .new{animation:pop .6s both}
+
+/* ---------- GAME ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 6px;flex:none}
+.site{display:flex;align-items:flex-end;gap:2px;height:68px}
+.site svg{width:44px;height:68px}
+.tower{display:flex;flex-direction:column-reverse;gap:2px;width:36px;padding-bottom:3px;border-bottom:4px solid var(--dirt-d)}
+.tower i{height:10px;border-radius:3px;border:2px dashed rgba(43,47,58,.35)}
+.tower i.on{border:2px solid var(--ink);background:var(--orange);animation:drop .5s cubic-bezier(.3,1.5,.6,1) both}
+.tower i.on:nth-child(2n){background:var(--yellow)}
+.caption{flex:none;text-align:center;font-size:14px;font-weight:500;color:#33506a;padding:0 14px;min-height:36px;line-height:18px;
+  display:flex;align-items:center;justify-content:center}
+.stage{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 12px 14px}
+.stage>:first-child{margin-top:auto}
+.stage>:last-child{margin-bottom:auto}
+.answers{flex:none;background:var(--dirt);position:relative;padding:22px 10px 16px;min-height:150px;display:flex;gap:10px;justify-content:center;align-items:stretch}
+.answers::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+.choice{flex:1 1 0;max-width:170px;min-width:0;min-height:104px;background:var(--card);border-radius:20px;border:4px solid var(--ink);
+  box-shadow:0 6px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;position:relative;
+  animation:rise .35s both;transition:transform .1s}
+.choice:nth-child(2){animation-delay:.07s}.choice:nth-child(3){animation-delay:.14s}
+.choice:active{transform:translateY(4px)}
+.choice.wrong{animation:shake .45s;opacity:.45;box-shadow:none}
+.choice.right{background:#d9f7e4;border-color:var(--good);animation:yay .6s}
+.choice.glow{animation:glow 1s infinite}
+.choice>svg{width:min(96px,100%);height:auto}
+.frame{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%;max-width:120px;padding:4px;border-radius:9px;background:#eef2f6}
+.frame i{aspect-ratio:1;border-radius:50%;border:2px solid #c3ccd6;background:#fff}
+.frame i.on{background:var(--c,#ff5a4d);border-color:rgba(0,0,0,.25)}
+.num{font-size:17px;line-height:1;color:#6a7686}
+.plates{display:flex;gap:6px;width:100%;justify-content:center}
+.pl{flex:1;max-width:60px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pl>svg{width:30px;height:30px}
+.pl-dish{width:100%;min-height:42px;border-radius:12px;background:#eef2f6;border:2px solid #c3ccd6;display:flex;flex-wrap:wrap;gap:1px;justify-content:center;align-content:center;padding:3px}
+.pl-dish svg{width:16px;height:16px}
+
+/* vehicles */
+.veh{position:relative;display:inline-block;padding-bottom:18px;flex:none}
+.veh-body{background:var(--yellow);border:4px solid var(--ink);border-radius:18px 30px 12px 12px;padding:8px 8px 22px;position:relative}
+.veh-body::before{content:"";position:absolute;left:-4px;right:-4px;bottom:9px;height:7px;background:var(--ink)}
+.veh-body::after{content:"";position:absolute;right:3px;bottom:20px;width:9px;height:12px;border-radius:5px;background:#fff6c4;border:2px solid var(--ink)}
+.seats{display:grid;gap:4px}
+.seat{width:var(--seat);height:var(--seat);border-radius:14px;background:var(--glass);border:3px solid var(--ink);position:relative;display:block;padding:0}
+.seat svg{width:100%;height:100%;border-radius:11px}
+.seat.ghost{border-style:dashed;background:#e9f6ff}
+.seat.wig svg{animation:wig .5s infinite alternate ease-in-out}
+.seat.wig{box-shadow:0 0 0 4px #ff4d8d}
+.seat.pop svg{animation:pop .4s both}
+.wheel{position:absolute;bottom:0;width:36px;height:36px;border-radius:50%;background:#2b2f3a;border:4px solid #14161b}
+.wheel::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#c9ced6}
+.wheel.w1{left:12%}.wheel.w2{right:12%}
+.car .veh-body{background:var(--vc,#ff5a4d);border-radius:26px 34px 14px 14px;padding:6px 14px 16px 8px}
+.car .veh-body::before{display:none}
+.car .seat{width:var(--cseat);height:var(--cseat);border-radius:12px}
+.car .wheel{width:28px;height:28px}.car .wheel::after{inset:6px}
+.car{padding-bottom:13px}
+.carrow{display:flex;flex-wrap:wrap;gap:12px 10px;justify-content:center;align-items:flex-end}
+button.veh{border-radius:26px}
+.tapme{animation:nudge 1s infinite}
+.tapme .veh-body,.pile.tapme{box-shadow:0 0 0 4px #ff4d8d}.tapme .bed{box-shadow:inset 0 0 0 4px var(--orange),0 0 0 4px #ff4d8d}
+.badge{position:absolute;right:-7px;top:-9px;min-width:27px;height:27px;border-radius:14px;background:#fff;border:3px solid var(--ink);
+  font-size:16px;line-height:21px;text-align:center;z-index:2;animation:pop .3s both;padding:0 3px}
+.kerb{display:flex;align-items:flex-end;gap:2px;min-height:76px;padding:0 8px;border-bottom:8px solid #9aa0ab;width:min(100%,370px)}
+.kerb>svg{width:44px;height:66px;flex:none}
+.kerb .walker svg{width:62px;height:58px}
+.kerb .walker{animation:hop .5s both;opacity:.95}
+
+/* trucks */
+.trucks{display:flex;flex-wrap:wrap;gap:16px 12px;justify-content:center;align-items:flex-end}
+.truck{position:relative;display:inline-flex;align-items:flex-end;padding-bottom:16px;min-width:72px;min-height:72px;border-radius:14px}
+.bed{background:#fff1cf;border:4px solid var(--ink);box-shadow:inset 0 0 0 4px var(--orange);border-radius:8px 6px 12px 12px;padding:9px;display:grid;gap:3px;position:relative}
+.slot{width:44px;height:27px;border-radius:5px;border:2px dashed rgba(43,47,58,.45);position:relative}
+.slot.full{border:0}
+.slot svg{width:44px;height:27px;animation:drop .4s both}
+.cab{width:46px;height:52px;background:var(--yellow);border:4px solid var(--ink);border-left:0;border-radius:0 16px 6px 0;overflow:hidden;position:relative}
+.cab svg{width:38px;height:38px;margin:2px 0 0 1px;background:var(--glass);border-radius:6px 10px 4px 4px}
+.truck .wheel{width:26px;height:26px}.truck .wheel::after{inset:5px}
+.truck .wheel.w1{left:8px}.truck .wheel.w2{right:6px}
+.brickpile{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:220px}
+.brickpile svg{width:30px;height:18px}
+
+/* share */
+.pile{background:#f3d9b0;border:4px solid var(--ink);border-radius:18px;padding:8px;display:grid;gap:3px;min-width:76px;min-height:72px;place-content:center;
+  box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.pile svg{width:40px;height:40px}
+.pile.gone{visibility:hidden}
+.eaters{display:flex;flex-direction:column;gap:6px;width:min(100%,360px)}
+.eater{display:flex;align-items:center;gap:6px}
+.eater>svg{width:72px;height:67px;flex:none}
+.dish{flex:1;min-height:52px;background:#fff;border:3px solid #b8c2ce;border-radius:23px;display:flex;align-items:center;gap:2px;padding:3px 10px;position:relative}
+.dish.hit{border-color:#ff4d8d}
+.dish>span{position:relative;display:block;width:34px;height:34px;flex:none;animation:pop .3s both}
+.dish svg{width:34px;height:34px}
+.dish .badge{right:-4px;top:-8px;min-width:22px;height:22px;font-size:13px;line-height:16px}
+.slot .badge{right:-6px;top:-10px;min-width:22px;height:22px;font-size:13px;line-height:16px}
+
+/* lunch */
+.lunch{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lunch-food svg{width:min(170px,42vw);height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15))}
+.lunch-dinos{display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
+.lunch-dinos svg{width:84px;height:78px}
+
+/* win */
+#win{align-items:center;justify-content:center;gap:18px;padding:16px;overflow:hidden}
+.built{display:flex;align-items:flex-end;gap:8px}
+.built .dn svg{width:120px;height:112px;animation:jump .7s infinite alternate ease-in-out}
+.house{display:flex;flex-direction:column-reverse;align-items:center}
+.house i{display:block;width:110px;height:30px;border:4px solid var(--ink);margin-top:-4px;background:var(--orange) linear-gradient(90deg,transparent 14px,#fff 14px 36px,transparent 36px 66px,#fff 66px 88px,transparent 88px);
+  background-size:100% 12px;background-repeat:no-repeat;background-position:0 7px;animation:drop .5s both}
+.house i:nth-child(2n){background-color:var(--yellow)}
+.house i:nth-child(2){animation-delay:.15s}.house i:nth-child(3){animation-delay:.3s}.house i:nth-child(4){animation-delay:.45s}.house i:nth-child(5){animation-delay:.6s}
+.house b{display:block;width:0;height:0;border:66px solid transparent;border-bottom:44px solid #e2483d;border-top:0;animation:drop .5s .8s both}
+.win-stars{display:flex;gap:6px}
+.win-stars svg{width:54px;height:54px;animation:pop .5s both}
+.win-stars svg:nth-child(2){animation-delay:.2s}.win-stars svg:nth-child(3){animation-delay:.4s}
+.win-btns{display:flex;gap:26px}
+.win-btns .rb{width:88px;height:88px}.win-btns .rb svg{width:54px;height:54px}
+.confetti{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s linear infinite}
+
+/* grown-ups */
+#gu{position:absolute;inset:0;background:rgba(20,30,45,.55);display:none;z-index:20;padding:12px}
+#gu.on{display:flex}
+.gu-card{background:#fffdf6;border:4px solid var(--ink);border-radius:22px;margin:auto;max-width:560px;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.gu-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;background:var(--yellow);border-bottom:4px solid var(--ink)}
+.gu-head h2{margin:0;font-size:22px}
+.gu-body{overflow-y:auto;padding:6px 18px 18px;font-weight:500;font-size:16px;line-height:1.45;user-select:text;-webkit-user-select:text}
+.gu-body h3{font-size:17px;margin:16px 0 4px;font-weight:700}
+.gu-body p{margin:6px 0}
+.gu-body ol,.gu-body ul{margin:6px 0;padding-left:22px}
+.gu-body li{margin:5px 0}
+.gu-body b{font-weight:700}
+.voices{display:grid;gap:8px;margin:8px 0}
+.voices button{min-height:48px;padding:6px 14px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-size:16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.voices button[aria-pressed=true]{background:#ffc21a}
+.voices small{font-size:13px;opacity:.75;white-space:nowrap}
+.vtip{font-size:14px;opacity:.85}
+.reset{margin-top:14px;min-height:48px;padding:0 18px;border-radius:24px;border:3px solid var(--ink);background:#fff;font-size:16px}
+.reset.arm{background:#ffd9d4}
+
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes yay{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-2deg)}70%{transform:scale(1.06) rotate(2deg)}100%{transform:scale(1.04)}}
+@keyframes glow{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.3),0 0 0 0 rgba(53,179,107,.9)}50%{box-shadow:0 6px 0 rgba(0,0,0,.3),0 0 0 9px rgba(53,179,107,.55)}}
+@keyframes wig{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes drop{from{transform:translateY(-46px);opacity:0}to{transform:none;opacity:1}}
+@keyframes hop{0%{transform:translateY(-50px) scale(.6);opacity:0}70%{transform:translateY(4px)}100%{transform:none;opacity:1}}
+@keyframes jump{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes drive{from{transform:translateX(-120%)}to{transform:none}}
+.drive{animation:drive .8s cubic-bezier(.2,.8,.3,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-height:620px){.answers{min-height:124px;padding-bottom:10px}.choice{min-height:88px}.topbar .rb{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="home" class="screen on" aria-label="Pick a game">
+    <div class="hero">
+      <div class="sun"></div><div class="cloud" style="left:6%;top:74px"></div><div class="cloud" style="right:5%;top:92px;transform:scale(.8)"></div>
+      <div class="hero-top">
+        <button class="rb" id="soundHome" aria-label="Sound on or off"></button>
+        <button class="grown" id="guOpen">Grown-ups</button>
+      </div>
+      <h1 class="title">Dino Builders</h1>
+      <div class="skyline" id="skyline" aria-hidden="true"></div>
+      <div class="ground"></div>
+    </div>
+    <div class="stops" id="stops"></div>
+    <div class="crew" id="crew" aria-label="Your dino crew"></div>
+  </section>
+
+  <section id="game" class="screen" aria-label="Game">
+    <div class="topbar">
+      <button class="rb" id="btnHome" aria-label="Back to the map"></button>
+      <button class="rb yellow" id="btnSay" aria-label="Say it again"></button>
+      <div class="site" aria-hidden="true"><span id="crane"></span><div class="tower" id="tower"></div></div>
+      <button class="rb" id="soundGame" aria-label="Sound on or off"></button>
+    </div>
+    <div class="caption" id="caption" aria-live="polite"></div>
+    <div class="stage" id="stage"></div>
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <section id="win" class="screen" aria-label="You built it">
+    <div class="win-stars" id="winStars"></div>
+    <div class="built"><div class="house" id="house"></div><div class="dn" id="winDino"></div></div>
+    <div class="win-btns">
+      <button class="rb yellow" id="btnAgain" aria-label="Play again"></button>
+      <button class="rb" id="btnWinHome" aria-label="Back to the map"></button>
+    </div>
+  </section>
+
+  <div id="gu" role="dialog" aria-modal="true" aria-labelledby="guTitle">
+    <div class="gu-card">
+      <div class="gu-head"><h2 id="guTitle">For grown-ups</h2><button class="rb" id="guClose" aria-label="Close"></button></div>
+      <div class="gu-body">
+        <p>This game is for a child who cannot read yet. Every question is spoken aloud and every answer is a <b>picture</b>. There are no plus, minus, times or equals signs to learn. The aim is for your child to connect what they <b>see and do</b> (dinos hopping on, bricks being shared) with <b>how many</b>. The small numbers next to the dot pictures are only there to be noticed along the way.</p>
+        <h3>The seven stops, in order</h3>
+        <ol>
+          <li><b>Count (the bus).</b> Tap each dino to count it; the last number said is how many there are. Then find the dot picture that matches.</li>
+          <li><b>More (the cars).</b> Two cars bring dinos to the bus. Putting two groups together and counting them all is adding.</li>
+          <li><b>Fewer (the bus stop).</b> Some dinos hop off. Counting who is left is taking away.</li>
+          <li><b>Groups (the dump trucks).</b> Every truck carries the same number of bricks. "Three trucks, two in each" is the idea behind multiplying.</li>
+          <li><b>Share (the donuts).</b> Deal the donuts out one at a time until they are gone. "How many does each dino get?" is the idea behind dividing.</li>
+          <li><b>Fair pieces (lunch).</b> Cut a sandwich or pizza so everyone gets the same size piece. Same-size pieces are halves, thirds and quarters. Unequal pieces are not fair, and spotting that is the key idea.</li>
+          <li><b>Mix-up (the digger).</b> A little of everything.</li>
+        </ol>
+        <p>Each stop builds on the one before: counting, then joining groups, then taking some away, then equal groups, then sharing equally, then fair pieces of one whole thing. There is no need to rush. Staying on the first two or three stops for weeks is perfectly fine.</p>
+        <h3>How it adapts</h3>
+        <p>Numbers get a little bigger after a few right answers in a row and smaller again after misses. A wrong tap is never punished: the game counts the pictures out loud and lets your child try again.</p>
+        <h3>Tips for playing together</h3>
+        <ul>
+          <li>Say the numbers out loud with them as they tap, and hold up the same number of fingers.</li>
+          <li>Ask "how do you know?" and let them point and count, even when they are right.</li>
+          <li>Use the story words: "two more hopped on", "one hopped off", "the same in each truck", "one for you, one for you".</li>
+          <li>Tap the yellow dino button to hear the question again as often as they like.</li>
+          <li>Carry it into real life: share out grapes fairly, cut toast into halves, count the stairs.</li>
+          <li>Stop while it is still fun. One or two buildings a day is plenty.</li>
+        </ul>
+        <h3>Rewards</h3>
+        <p>Each right answer lifts a block onto the tower at the top of the screen. Five blocks finish a building, the town skyline on the map grows, and a new dino worker joins the crew.</p>
+        <h3>The dino voice</h3>
+        <p>The game uses a recorded voice that sounds the same on every device. If you would rather use a voice built into this device, pick one below.</p>
+        <div class="voices"><button type="button" id="useClips">Recorded dino voice <small>default</small></button></div>
+        <h3>Or a device voice</h3>
+        <p>Voices come from this phone or computer, so they differ from device to device. Ones marked <b>natural</b> sound the most human. Tap one to hear it.</p>
+        <div id="voices" class="voices"></div>
+        <p class="vtip">Want a nicer voice? On an iPhone or iPad: Settings, Accessibility, Spoken Content, Voices, English, and download an <b>Enhanced</b> or <b>Premium</b> voice such as Ava. On a computer, the Microsoft Edge browser has free natural voices, including <b>Ana</b>, a child's voice. On Android, update Speech Services by Google.</p>
+        <button class="reset" id="btnReset">Start over (clear progress)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(tag==='button')e.type='button';return e}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[rnd(0,a.length-1)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var FAST=/[?&]fast=1/.test(location.search)?0.12:1;
+
+/* ================= SPRITES ================= */
+var DC=[{b:'#5cc45a',d:'#3a9a3f',l:'#d8f5a8'},{b:'#9b7be8',d:'#7556c9',l:'#e6dcff'},{b:'#4aa8f0',d:'#2b7fc9',l:'#d3ecff'},
+        {b:'#ff8a5c',d:'#e0623a',l:'#ffe0c8'},{b:'#3fc7b5',d:'#22998a',l:'#cdf5ee'},{b:'#f77fb2',d:'#d4558c',l:'#ffe0ee'}];
+function dinoG(ci,bust){var c=DC[((ci%6)+6)%6];return (bust?'<path d="M70 61L80 48" stroke="'+c.b+'" stroke-width="22"/>':
+ '<path d="M38 74C20 78 8 68 3 50C14 60 28 58 40 54Z" fill="'+c.b+'"/>'+
+ '<path d="M47 47l-3-12 11 7zM36 53l-6-10 12 4zM25 58l-7-8 11 2z" fill="'+c.d+'"/>'+
+ '<rect x="40" y="82" width="15" height="24" rx="7" fill="'+c.d+'"/>'+
+ '<ellipse cx="56" cy="70" rx="27" ry="24" fill="'+c.b+'"/>'+
+ '<path d="M68 64L80 48" stroke="'+c.b+'" stroke-width="22" stroke-linecap="round"/>'+
+ '<rect x="60" y="84" width="15" height="22" rx="7" fill="'+c.b+'"/>'+
+ '<ellipse cx="60" cy="76" rx="14" ry="14" fill="'+c.l+'"/>'+
+ '<path d="M76 68q9 1 11 8" stroke="'+c.d+'" stroke-width="6" stroke-linecap="round" fill="none"/>')+
+ '<ellipse cx="91" cy="41" rx="24" ry="17" fill="'+c.b+'"/>'+
+ '<circle cx="88" cy="48" r="4.5" fill="#ff9aa8" opacity=".6"/>'+
+ '<circle cx="97" cy="40" r="6" fill="#fff"/><circle cx="98.5" cy="40.5" r="3.3" fill="#2b2f3a"/><circle cx="99.7" cy="39.2" r="1.1" fill="#fff"/>'+
+ '<circle cx="110" cy="38" r="1.4" fill="'+c.d+'"/>'+
+ '<path d="M97 51q8 4 15-2" stroke="#2b2f3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+ '<path d="M70 30a20.5 20 0 0 1 41 0z" fill="#ffc21a"/><path d="M86 10.6q4.5-1.6 9 0v19h-9z" fill="#ffe07a"/>'+
+ '<rect x="65" y="27" width="53" height="6.5" rx="3.2" fill="#f2a900"/>'}
+function dino(ci,bust){return bust?
+ '<svg viewBox="58 4 62 62" aria-hidden="true">'+dinoG(ci,true)+'</svg>':
+ '<svg viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="58" cy="106" rx="36" ry="5" fill="rgba(0,0,0,.18)"/>'+dinoG(ci)+'</svg>'}
+function wheel(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2b2f3a"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.42)+'" fill="#c9ced6"/>'}
+function shadow(w){return '<ellipse cx="60" cy="67" rx="'+(w||52)+'" ry="4" fill="rgba(0,0,0,.2)"/>'}
+var ICON={
+ bus:function(){var w='';for(var i=0;i<4;i++){var x=13+i*23;w+='<rect x="'+x+'" y="19" width="19" height="18" rx="4" fill="#cfeeff"/><g transform="translate('+(x-17.6)+' 17.6) scale(.3)">'+dinoG(i+(i>1?1:0),true)+'</g>'}
+  return '<svg viewBox="0 0 120 72">'+shadow()+'<rect x="5" y="12" width="110" height="46" rx="9" fill="#ffc21a"/><rect x="5" y="12" width="110" height="5" rx="2.5" fill="#ffe07a"/>'+w+'<rect x="5" y="42" width="110" height="5" fill="#2b2f3a"/><rect x="108" y="48" width="6" height="7" rx="3" fill="#fff6c4"/>'+wheel(30,58,9.5)+wheel(90,58,9.5)+'</svg>'},
+ car:function(){return '<svg viewBox="0 0 120 72">'+shadow(50)+'<g transform="translate(-14 4) scale(.56)">'+dinoG(1,true)+'</g><g transform="translate(16 4) scale(.56)">'+dinoG(3,true)+'</g>'+
+  '<path d="M88 36l-8-16" stroke="#9adcff" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M6 44q0-9 10-9h72q4 0 8 2l13 7q6 3 6 9v2q0 5-5 5H11q-5 0-5-5z" fill="#ff5a4d"/><path d="M12 41h78" stroke="#ff8d82" stroke-width="3.5" stroke-linecap="round"/>'+
+  '<rect x="108" y="46" width="6" height="6" rx="3" fill="#fff6c4"/>'+wheel(30,58,10)+wheel(88,58,10)+'</svg>'},
+ stop:function(){return '<svg viewBox="0 0 120 72">'+shadow(40)+'<rect x="26" y="18" width="5" height="50" rx="2" fill="#7b8490"/><circle cx="28.5" cy="16" r="14" fill="#2f7de1"/><rect x="20" y="11" width="17" height="10" rx="2.5" fill="#ffc21a"/><circle cx="24" cy="22" r="2" fill="#2b2f3a"/><circle cx="33" cy="22" r="2" fill="#2b2f3a"/>'+
+  '<g transform="translate(34 6) scale(.58)">'+dinoG(2)+'</g></svg>'},
+ truck:function(){return '<svg viewBox="0 0 120 72">'+shadow()+
+  '<rect x="18" y="9" width="17" height="9" rx="2" fill="#d9532b"/><rect x="37" y="9" width="17" height="9" rx="2" fill="#e8663c"/><rect x="27" y="1" width="17" height="9" rx="2" fill="#e8663c"/><rect x="50" y="12" width="12" height="7" rx="2" fill="#d9532b"/>'+
+  '<path d="M6 17h66l-5 31H13z" fill="#ff8a1f"/><path d="M6 17h66l-1 6H7z" fill="#ffb05c"/>'+
+  '<path d="M76 22h18q6 0 9 6l7 13v11H76z" fill="#ffc21a"/><path d="M81 27h12q3 0 5 4l5 9H81z" fill="#cfeeff"/><g transform="translate(64.5 24.5) scale(.27)">'+dinoG(0,true)+'</g>'+
+  '<rect x="8" y="48" width="104" height="7" rx="2" fill="#4a4e57"/>'+wheel(26,58,9.5)+wheel(48,58,9.5)+wheel(96,58,9.5)+'</svg>'},
+ donut:function(){return '<svg viewBox="0 0 120 72">'+shadow(46)+'<g transform="translate(-8 6) scale(.52)">'+dinoG(4)+'</g><g transform="translate(128 6) scale(-.52 .52)">'+dinoG(5)+'</g>'+
+  '<g transform="translate(44 30)">'+donutG()+'</g></svg>'},
+ pizza:function(){return '<svg viewBox="0 0 120 72">'+shadow(40)+'<g transform="translate(26 0) scale(.68)">'+pizzaG([-45,45,135,225])+'<path d="M50 4V96M4 50H96" stroke="#fff" stroke-width="5"/></g></svg>'},
+ digger:function(){return '<svg viewBox="0 0 120 72">'+shadow()+'<path d="M66 36L90 10L108 32" stroke="#ff8a1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M99 30h18l-4 15q-9 3-14-4z" fill="#59606b"/>'+
+  '<rect x="24" y="12" width="30" height="26" rx="5" fill="#ffc21a"/><rect x="29" y="16" width="21" height="19" rx="3" fill="#cfeeff"/><g transform="translate(11.5 14) scale(.31)">'+dinoG(1,true)+'</g>'+
+  '<rect x="18" y="34" width="58" height="18" rx="5" fill="#ffc21a"/><rect x="18" y="34" width="58" height="5" rx="2.5" fill="#ffe07a"/>'+
+  '<rect x="12" y="50" width="72" height="17" rx="8.5" fill="#2b2f3a"/><circle cx="22" cy="58.5" r="4.5" fill="#c9ced6"/><circle cx="48" cy="58.5" r="4.5" fill="#c9ced6"/><circle cx="74" cy="58.5" r="4.5" fill="#c9ced6"/>'+
+  '<path d="M96 54l2.2 5 5.4.5-4.1 3.6 1.3 5.3L96 65.600l-4.800 2.800 1.300-5.300-4.100-3.600 5.400-.5z" fill="#ffd84d" stroke="#2b2f3a" stroke-width="1.5"/></svg>'}
+};
+function donutG(){return '<path fill-rule="evenodd" d="M16 1.500a14.500 14.500 0 1 0 .01 0zM16 11a5 5 0 1 1-.01 0z" fill="#e3a257"/>'+
+ '<path fill-rule="evenodd" d="M16 4a12 12 0 1 0 .01 0zM16 10.500a5.500 5.500 0 1 1-.01 0z" fill="#ff7eb6"/>'+
+ '<path d="M8 11l2.500 1.500M22 8.500l1.500 2.500M24 19.500l2-1.500M10 22l-1.500 2M17 25.500h3M7.500 16.500l.5 2.500" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/>'+
+ '<path d="M12 7l2 1M25 14.500l.5 2.500M13 24.500l2 1.500" stroke="#6fd0ff" stroke-width="1.800" stroke-linecap="round"/>'}
+function donut(){return '<svg viewBox="0 0 32 32" aria-hidden="true">'+donutG()+'</svg>'}
+function brick(){return '<svg viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="1" width="38" height="22" rx="4" fill="#d9532b"/><rect x="1" y="1" width="38" height="8" rx="4" fill="#ee7b52"/><rect x="1" y="17" width="38" height="6" rx="3" fill="#b8411f"/><circle cx="13" cy="13" r="3" fill="#b8411f"/><circle cx="27" cy="13" r="3" fill="#b8411f"/></svg>'}
+function pol(r,deg){var a=deg*Math.PI/180;return [50+r*Math.cos(a),50+r*Math.sin(a)]}
+function f1(n){return Math.round(n*10)/10}
+function pizzaG(pep){var s='<circle cx="50" cy="50" r="46" fill="#d99a4a"/><circle cx="50" cy="50" r="39" fill="#ffd24d"/><circle cx="50" cy="50" r="39" fill="none" stroke="#f2b632" stroke-width="3"/>';
+ pep.forEach(function(a){var p=pol(23,a);s+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="7" fill="#d9442b"/><circle cx="'+f1(p[0]-2)+'" cy="'+f1(p[1]-2)+'" r="2" fill="#ef6b52"/>'});return s}
+function sandG(){return '<rect x="6" y="10" width="88" height="86" rx="15" fill="#62b84a"/><rect x="9" y="9" width="82" height="84" rx="13" fill="#ffd24d"/>'+
+ '<rect x="8" y="6" width="84" height="84" rx="14" fill="#c98a45"/><rect x="14" y="12" width="72" height="72" rx="9" fill="#f7e2b6"/><path d="M22 22q10-5 22-3" stroke="#fff5dc" stroke-width="4" stroke-linecap="round" fill="none"/>'}
+function chordV(x){var h=Math.sqrt(46*46-(x-50)*(x-50));return 'M'+x+' '+f1(50-h)+'V'+f1(50+h)}
+function chordH(y){var h=Math.sqrt(46*46-(y-50)*(y-50));return 'M'+f1(50-h)+' '+y+'H'+f1(50+h)}
+function radii(arr){return arr.map(function(a){var p=pol(46,a);return 'M50 50L'+f1(p[0])+' '+f1(p[1])}).join('')}
+/* cut pictures: v=0 fair, v=1,2 unfair */
+function cutFood(food,n,v,alt){
+ var d,pep=[-45,45,135,225];
+ if(food==='pizza'){
+  if(n===2) d=[alt?radii([-60,120]):chordV(50),chordV(27),chordH(72)][v];
+  else if(n===4) d=[chordV(50)+chordH(50),chordV(30)+chordH(68),chordV(24)+chordV(40)+chordV(70)][v];
+  else {d=[radii([-90,30,150]),radii([-90,-25,150]),chordV(34)+chordV(72)][v];pep=[-30,90,210]}
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+pizzaG(pep)+'<path d="'+d+'" stroke="#fff" stroke-width="5" fill="none"/></svg>';
+ }
+ if(n===2) d=[alt?'M8 90L92 6':'M50 6V96','M28 6V96','M8 66H92'][v];
+ else if(n===4) d=[alt?'M8 6L92 90M92 6L8 90':'M50 6V96M8 48H92','M30 6V96M8 68H92','M24 6V96M40 6V96M72 6V96'][v];
+ else d=['M36 6V96M64 6V96','M24 6V96M44 6V96','M30 6V96M30 68H92'][v];
+ return '<svg viewBox="0 0 100 100" aria-hidden="true">'+sandG()+'<path d="'+d+'" stroke="#fff" stroke-width="5" fill="none"/></svg>';
+}
+/* k quarters of a food left on a plate */
+function partFood(food,k){
+ var s='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#eef2f6" stroke="#c3ccd6" stroke-width="2"/>';
+ if(food==='pizza'){
+  s+='<circle cx="50" cy="50" r="42" fill="none" stroke="#b7c0cb" stroke-width="2" stroke-dasharray="5 5"/>';
+  if(k>=4) s+='<g transform="translate(6.500 6.500) scale(.87)">'+pizzaG([-45,45,135,225])+'</g>';
+  else{var sec=function(r){var a=pol(r,-90),b=pol(r,-90+k*90);return 'M50 50L'+f1(a[0])+' '+f1(a[1])+'A'+r+' '+r+' 0 '+(k>2?1:0)+' 1 '+f1(b[0])+' '+f1(b[1])+'Z'};
+   s+='<path d="'+sec(41)+'" fill="#d99a4a"/><path d="'+sec(35)+'" fill="#ffd24d"/>';
+   for(var i=0;i<k;i++){var p=pol(21,-45+i*90);s+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="6" fill="#d9442b"/>'}}
+ }else{
+  s+='<rect x="18" y="18" width="64" height="64" rx="9" fill="none" stroke="#b7c0cb" stroke-width="2" stroke-dasharray="5 5"/>';
+  var path=['','M26 18H50V50H18V26Q18 18 26 18Z','M26 18H50V82H26Q18 82 18 74V26Q18 18 26 18Z','M26 18H74Q82 18 82 26V50H50V82H26Q18 82 18 74V26Q18 18 26 18Z','M26 18H74Q82 18 82 26V74Q82 82 74 82H26Q18 82 18 74V26Q18 18 26 18Z'][k];
+  s+='<path d="'+path+'" fill="#f7e2b6" stroke="#c98a45" stroke-width="5" stroke-linejoin="round"/>';
+ }
+ return s+'</svg>';
+}
+var UI={
+ home:'<svg viewBox="0 0 40 40"><path d="M5 20L20 6l15 14" fill="none" stroke="#2b2f3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 19v14h22V19L20 9z" fill="#ff8a1f"/><rect x="17" y="23" width="7" height="10" rx="1.500" fill="#fff"/></svg>',
+ say:'<svg viewBox="0 0 64 64"><g transform="translate(-52 4) scale(.84)">'+dinoG(0,true)+'</g><path class="w" d="M52 40q5 5 0 11M57 35q9 10 0 21" stroke="#2b2f3a" stroke-width="3.500" fill="none" stroke-linecap="round"/></svg>',
+ sound:'<svg viewBox="0 0 40 40"><path d="M6 15h7l9-8v26l-9-8H6z" fill="#2b2f3a"/><path class="wave" d="M27 14q5 6 0 12M31 9q9 11 0 22" stroke="#2b2f3a" stroke-width="3" fill="none" stroke-linecap="round"/><path class="mute" d="M27 15l9 10M36 15l-9 10" stroke="#e2483d" stroke-width="3.500" stroke-linecap="round"/></svg>',
+ again:'<svg viewBox="0 0 40 40"><path d="M31 20a11 11 0 1 1-4-8.500" fill="none" stroke="#2b2f3a" stroke-width="4.500" stroke-linecap="round"/><path d="M22 6l9 5-8 6z" fill="#2b2f3a"/></svg>',
+ close:'<svg viewBox="0 0 40 40"><path d="M11 11l18 18M29 11L11 29" stroke="#2b2f3a" stroke-width="5" stroke-linecap="round"/></svg>',
+ star:function(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.600 5.900 20.900l1.200-6.900-5-4.800 6.900-.9z" fill="'+(on?'#ffd84d':'#fff')+'" stroke="#2b2f3a" stroke-width="1.800" stroke-linejoin="round"'+(on?'':' opacity=".55"')+'/></svg>'},
+ crane:'<svg viewBox="0 0 44 68"><rect x="8" y="8" width="5" height="58" fill="#ff8a1f"/><path d="M8 20l5 8M13 20l-5 8M8 34l5 8M13 34l-5 8M8 48l5 8M13 48l-5 8" stroke="#d96a08" stroke-width="1.500"/><rect x="2" y="6" width="40" height="5" rx="2" fill="#ffc21a"/><rect x="0" y="5" width="8" height="9" rx="2" fill="#59606b"/><path d="M10.500 8V1" stroke="#ff8a1f" stroke-width="3"/><path d="M34 11v10" stroke="#2b2f3a" stroke-width="1.500"/><path d="M34 21q4 3 0 6" stroke="#2b2f3a" stroke-width="2" fill="none"/><rect x="3" y="63" width="15" height="5" rx="2" fill="#59606b"/></svg>',
+ sign:'<svg viewBox="0 0 44 66"><rect x="19" y="22" width="5" height="44" rx="2" fill="#7b8490"/><circle cx="21.500" cy="18" r="16" fill="#2f7de1" stroke="#2b2f3a" stroke-width="2.500"/><rect x="11" y="12" width="21" height="12" rx="3" fill="#ffc21a"/><rect x="13.500" y="14" width="5" height="4" rx="1" fill="#cfeeff"/><rect x="20" y="14" width="5" height="4" rx="1" fill="#cfeeff"/><circle cx="16" cy="25" r="2.300" fill="#2b2f3a"/><circle cx="27" cy="25" r="2.300" fill="#2b2f3a"/></svg>'
+};
+
+/* ================= STATE / STORAGE ================= */
+var KEY='dino-builders-v1';
+var STOPS=[
+ {id:'count',icon:'bus',c:'#ffb300',name:'Counting'},
+ {id:'more',icon:'car',c:'#ff5a4d',name:'More'},
+ {id:'fewer',icon:'stop',c:'#2f7de1',name:'Fewer'},
+ {id:'groups',icon:'truck',c:'#ff8a1f',name:'Groups'},
+ {id:'share',icon:'donut',c:'#f062a4',name:'Sharing'},
+ {id:'pieces',icon:'pizza',c:'#35b36b',name:'Fair pieces'},
+ {id:'mix',icon:'digger',c:'#8a63e6',name:'Mix-up'}];
+var ROUND=5;
+var state={screen:'home',stop:null,q:0,sound:true,levels:{},streak:{},done:{},crew:0,voice:'',voiceMode:'clips'};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sound:state.sound,levels:state.levels,done:state.done,crew:state.crew,voice:state.voice,voiceMode:state.voiceMode}))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)merge(d)}catch(e){}}
+function merge(d){if(!d||typeof d!=='object')return;
+ if(typeof d.sound==='boolean')state.sound=d.sound;
+ if(d.levels&&typeof d.levels==='object')state.levels=Object.assign({},d.levels);
+ if(d.done&&typeof d.done==='object')state.done=Object.assign({},d.done);
+ if(typeof d.crew==='number')state.crew=d.crew;
+ if(typeof d.voice==='string')state.voice=d.voice;
+ if(d.voiceMode==='clips'||d.voiceMode==='device')state.voiceMode=d.voiceMode}
+function snap(){return JSON.parse(JSON.stringify(state))}
+
+/* ================= SOUND + VOICE ================= */
+var actx=null;
+function tone(f,d,when,type,vol){if(!state.sound)return;try{
+ if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC()}
+ if(actx.state==='suspended')actx.resume();
+ var t=actx.currentTime+(when||0),o=actx.createOscillator(),g=actx.createGain();
+ o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+ o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+var sfx={
+ pop:function(i){tone(440+((i||0)%8)*45,.12,0,'triangle',.2)},
+ good:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.2,i*.09,'triangle',.2)})},
+ oops:function(){tone(300,.16,0,'sine',.16);tone(240,.22,.14,'sine',.16)},
+ thunk:function(){tone(150,.14,0,'square',.1)},
+ fanfare:function(){[523,523,659,784,659,784,1047].forEach(function(f,i){tone(f,.24,i*.13,'triangle',.2)})}
+};
+var voice=null,lastSaid='';
+/* Rank voices so the most natural one wins. Neural/"Natural"/Premium/Enhanced voices sound human;
+   old desktop voices (Zira, David, eSpeak) and novelty voices sound robotic. Ana is a child voice (Edge). */
+function voiceScore(v){var n=v.name||'',sc=0;
+ if(!/^en/i.test(v.lang))return -999;
+ if(/natural|neural|premium|enhanced|online/i.test(n))sc+=60;
+ if(/\bana\b/i.test(n))sc+=25;
+ if(/ava|aria|jenny|emma|michelle|samantha|allison|susan|joanna|karen|serena|moira|tessa|nicky|evan/i.test(n))sc+=12;
+ if(/google/i.test(n))sc+=30;
+ if(/^en[-_]US/i.test(v.lang))sc+=8;else if(/^en[-_](GB|AU|IE|CA)/i.test(v.lang))sc+=4;
+ if(v.localService===false)sc+=5;
+ if(/zira|david|mark|espeak|compact|fred|albert|bahh|bells|boing|bubbles|cellos|deranged|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox|bad news|good news|junior|ralph|kathy|grandpa|grandma|rocko|shelley|flo|eddy|reed|sandy/i.test(n))sc-=50;
+ return sc}
+var voiceList=[];
+function pickVoice(){try{var vs=(speechSynthesis.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang)});
+ vs.sort(function(a,b){return voiceScore(b)-voiceScore(a)});voiceList=vs;
+ voice=(state.voice&&vs.filter(function(v){return v.name===state.voice})[0])||vs[0]||null;
+ if(window.renderVoices)renderVoices()}catch(e){}}
+function voiceTune(u){var nat=voice&&/natural|neural|premium|enhanced|online|google/i.test(voice.name);
+ /* natural voices already sound warm; a big pitch shift makes them sound chipmunky */
+ u.rate=nat?.95:.9;u.pitch=nat?1.08:1.2}
+try{if(window.speechSynthesis){pickVoice();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
+/* Recorded voice: every line the game says was pre-recorded (open-source Kokoro TTS, voice "Puck").
+   Clips play through Web Audio so they work after the first tap on iPhone/iPad too.
+   Any line without a clip, or a clip that fails to load, falls back to the device voice. */
+var CLIPS={"1":"l000","1 and 1 makes 2!":"l001","1 and 1 more. How many dinos are on the bus now?":"l002","1 and 2 makes 3!":"l003","1 and 2 more. How many dinos are on the bus now?":"l004","1 and 3 makes 4!":"l005","1 and 3 more. How many dinos are on the bus now?":"l006","1 dino on the bus!":"l007","1 hopped off. How many dinos are still on the bus?":"l008","1! Find the picture with 1.":"l009","10":"l010","10 dinos on the bus!":"l011","10 dinos on the bus. Tap the wiggly dino to let it hop off!":"l012","10 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l013","10 shared by 2 dinos is 5 each!":"l014","10 take away 1 leaves 9!":"l015","10 take away 2 leaves 8!":"l016","10 take away 3 leaves 7!":"l017","10 take away 4 leaves 6!":"l018","10 take away 5 leaves 5!":"l019","10! Find the picture with 10.":"l020","11":"l021","11! Find the picture with 11.":"l022","12":"l023","12 shared by 2 dinos is 6 each!":"l024","12 shared by 3 dinos is 4 each!":"l025","12 shared by 4 dinos is 3 each!":"l026","12! Find the picture with 12.":"l027","13":"l028","13! Find the picture with 13.":"l029","14":"l030","14! Find the picture with 14.":"l031","15":"l032","15! Find the picture with 15.":"l033","16":"l034","16! Find the picture with 16.":"l035","17":"l036","17! Find the picture with 17.":"l037","18":"l038","18! Find the picture with 18.":"l039","19":"l040","19! Find the picture with 19.":"l041","2":"l042","2 and 1 makes 3!":"l043","2 and 1 more. How many dinos are on the bus now?":"l044","2 and 2 makes 4!":"l045","2 and 2 more. How many dinos are on the bus now?":"l046","2 and 3 makes 5!":"l047","2 and 3 more. How many dinos are on the bus now?":"l048","2 and 4 makes 6!":"l049","2 and 4 more. How many dinos are on the bus now?":"l050","2 dinos on the bus!":"l051","2 dinos on the bus. Tap the wiggly dino to let it hop off!":"l052","2 groups of 1 makes 2!":"l053","2 groups of 2 makes 4!":"l054","2 groups of 3 makes 6!":"l055","2 groups of 4 makes 8!":"l056","2 groups of 5 makes 10!":"l057","2 hopped off. How many dinos are still on the bus?":"l058","2 shared by 2 dinos is 1 each!":"l059","2 take away 1 leaves 1!":"l060","2 trucks, 1 in each. How many bricks all together?":"l061","2 trucks, 2 in each. How many bricks all together?":"l062","2 trucks, 3 in each. How many bricks all together?":"l063","2 trucks, 4 in each. How many bricks all together?":"l064","2 trucks, 5 in each. How many bricks all together?":"l065","2! Find the picture with 2.":"l066","20":"l067","20! Find the picture with 20.":"l068","3":"l069","3 and 1 makes 4!":"l070","3 and 1 more. How many dinos are on the bus now?":"l071","3 and 2 makes 5!":"l072","3 and 2 more. How many dinos are on the bus now?":"l073","3 and 3 makes 6!":"l074","3 and 3 more. How many dinos are on the bus now?":"l075","3 and 4 makes 7!":"l076","3 and 4 more. How many dinos are on the bus now?":"l077","3 and 5 makes 8!":"l078","3 and 5 more. How many dinos are on the bus now?":"l079","3 dinos on the bus!":"l080","3 dinos on the bus. Tap the wiggly dino to let it hop off!":"l081","3 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l082","3 groups of 1 makes 3!":"l083","3 groups of 2 makes 6!":"l084","3 groups of 3 makes 9!":"l085","3 hopped off. How many dinos are still on the bus?":"l086","3 shared by 3 dinos is 1 each!":"l087","3 take away 1 leaves 2!":"l088","3 take away 2 leaves 1!":"l089","3 trucks, 1 in each. How many bricks all together?":"l090","3 trucks, 2 in each. How many bricks all together?":"l091","3 trucks, 3 in each. How many bricks all together?":"l092","3! Find the picture with 3.":"l093","4":"l094","4 and 1 makes 5!":"l095","4 and 1 more. How many dinos are on the bus now?":"l096","4 and 2 makes 6!":"l097","4 and 2 more. How many dinos are on the bus now?":"l098","4 and 3 makes 7!":"l099","4 and 3 more. How many dinos are on the bus now?":"l100","4 and 4 makes 8!":"l101","4 and 4 more. How many dinos are on the bus now?":"l102","4 and 5 makes 9!":"l103","4 and 5 more. How many dinos are on the bus now?":"l104","4 dinos on the bus!":"l105","4 dinos on the bus. Tap the wiggly dino to let it hop off!":"l106","4 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l107","4 groups of 1 makes 4!":"l108","4 groups of 2 makes 8!":"l109","4 hopped off. How many dinos are still on the bus?":"l110","4 shared by 2 dinos is 2 each!":"l111","4 take away 1 leaves 3!":"l112","4 take away 2 leaves 2!":"l113","4 take away 3 leaves 1!":"l114","4 trucks, 1 in each. How many bricks all together?":"l115","4 trucks, 2 in each. How many bricks all together?":"l116","4! Find the picture with 4.":"l117","5":"l118","5 and 1 makes 6!":"l119","5 and 1 more. How many dinos are on the bus now?":"l120","5 and 2 makes 7!":"l121","5 and 2 more. How many dinos are on the bus now?":"l122","5 and 3 makes 8!":"l123","5 and 3 more. How many dinos are on the bus now?":"l124","5 and 4 makes 9!":"l125","5 and 4 more. How many dinos are on the bus now?":"l126","5 and 5 makes 10!":"l127","5 and 5 more. How many dinos are on the bus now?":"l128","5 dinos on the bus!":"l129","5 dinos on the bus. Tap the wiggly dino to let it hop off!":"l130","5 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l131","5 groups of 2 makes 10!":"l132","5 hopped off. How many dinos are still on the bus?":"l133","5 take away 1 leaves 4!":"l134","5 take away 2 leaves 3!":"l135","5 take away 3 leaves 2!":"l136","5 trucks, 2 in each. How many bricks all together?":"l137","5! Find the picture with 5.":"l138","6":"l139","6 dinos on the bus!":"l140","6 dinos on the bus. Tap the wiggly dino to let it hop off!":"l141","6 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l142","6 shared by 2 dinos is 3 each!":"l143","6 shared by 3 dinos is 2 each!":"l144","6 take away 1 leaves 5!":"l145","6 take away 2 leaves 4!":"l146","6 take away 3 leaves 3!":"l147","6 take away 4 leaves 2!":"l148","6 take away 5 leaves 1!":"l149","6! Find the picture with 6.":"l150","7":"l151","7 dinos on the bus!":"l152","7 dinos on the bus. Tap the wiggly dino to let it hop off!":"l153","7 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l154","7 take away 1 leaves 6!":"l155","7 take away 2 leaves 5!":"l156","7 take away 3 leaves 4!":"l157","7 take away 4 leaves 3!":"l158","7 take away 5 leaves 2!":"l159","7! Find the picture with 7.":"l160","8":"l161","8 dinos on the bus!":"l162","8 dinos on the bus. Tap the wiggly dino to let it hop off!":"l163","8 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l164","8 shared by 2 dinos is 4 each!":"l165","8 shared by 4 dinos is 2 each!":"l166","8 take away 1 leaves 7!":"l167","8 take away 2 leaves 6!":"l168","8 take away 3 leaves 5!":"l169","8 take away 4 leaves 4!":"l170","8 take away 5 leaves 3!":"l171","8! Find the picture with 8.":"l172","9":"l173","9 dinos on the bus!":"l174","9 dinos on the bus. Tap the wiggly dino to let it hop off!":"l175","9 dinos on the bus. Tap the wiggly dinos to let them hop off!":"l176","9 shared by 3 dinos is 3 each!":"l177","9 take away 1 leaves 8!":"l178","9 take away 2 leaves 7!":"l179","9 take away 3 leaves 6!":"l180","9 take away 4 leaves 5!":"l181","9 take away 5 leaves 4!":"l182","9! Find the picture with 9.":"l183","A quarter is one of four pieces the same size.":"l184","All shared, and everyone has the same! How many donuts does each dino get?":"l185","Four dinos share the pizza. Which one is cut fair, with pieces the same size?":"l186","Four dinos share the sandwich. Which one is cut fair, with pieces the same size?":"l187","Four pieces the same size. Those are quarters!":"l188","Great job!":"l189","Half for each! 1 and 1.":"l190","Half for each! 2 and 2.":"l191","Half for each! 3 and 3.":"l192","Half for each! 4 and 4.":"l193","Half means two pieces the same size, and one is left.":"l194","Here come the dinos! Tap each car so they hop on the bus.":"l195","Hi! I am a dino builder. Let's count! One, two, three!":"l196","Hmm, let's count together!":"l197","Hooray! You built a whole building! A new dino joins your crew!":"l198","How many dinos are on the bus?":"l199","Let's count one dino's donuts!":"l200","One dino has more. Find the picture where both dinos have the same.":"l201","Roar-some!":"l202","Share the donuts! Tap the donuts to give one to each dino.":"l203","Super builder!":"l204","Tap each dino to count. How many dinos are on the bus?":"l205","Tap each truck to load it. 1 brick in each truck!":"l206","Tap each truck to load it. 2 bricks in each truck!":"l207","Tap each truck to load it. 3 bricks in each truck!":"l208","Tap each truck to load it. 4 bricks in each truck!":"l209","Tap each truck to load it. 5 bricks in each truck!":"l210","That is a quarter. Four quarters make a whole!":"l211","That is half. Two halves make a whole!":"l212","The dino ate some pizza. Which plate has a quarter of the pizza left?":"l213","The dino ate some pizza. Which plate has half of the pizza left?":"l214","The dino ate some sandwich. Which plate has a quarter of the sandwich left?":"l215","The dino ate some sandwich. Which plate has half of the sandwich left?":"l216","Those pieces are not the same size. Find the one where every piece is the same.":"l217","Three dinos share the pizza. Which one is cut fair, with pieces the same size?":"l218","Three pieces the same size. Those are thirds!":"l219","Two dinos share 2 donuts. Which picture is fair, half for each?":"l220","Two dinos share 4 donuts. Which picture is fair, half for each?":"l221","Two dinos share 6 donuts. Which picture is fair, half for each?":"l222","Two dinos share 8 donuts. Which picture is fair, half for each?":"l223","Two dinos share the pizza. Which one is cut fair, with pieces the same size?":"l224","Two dinos share the sandwich. Which one is cut fair, with pieces the same size?":"l225","Two pieces the same size. Those are halves!":"l226","Wow!":"l227","Yes!":"l228","You got it!":"l229"};
+var clipBuf={},clipDur={},clipSrc=null,seqId=0;
+function clipCtx(){try{if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;actx=new AC()}
+ if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
+function loadClip(text){var id=CLIPS[String(text)];if(!id)return Promise.reject('none');
+ if(!clipBuf[id])clipBuf[id]=fetch('voices/c/'+id+'.mp3').then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()})
+  .then(function(b){var c=clipCtx();if(!c)throw 'noctx';return new Promise(function(res,rej){c.decodeAudioData(b,res,rej)})})
+  .then(function(buf){clipDur[id]=buf.duration;return buf})
+  .catch(function(e){delete clipBuf[id];throw e});
+ return clipBuf[id]}
+function preload(list){if(state.voiceMode!=='clips')return;list.forEach(function(t){if(t!=null)loadClip(t).catch(function(){})})}
+function stopClip(){seqId++;try{if(clipSrc)clipSrc.stop()}catch(e){}clipSrc=null}
+function ttsSpeak(text){try{var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;
+ ss.cancel();var u=new SpeechSynthesisUtterance(String(text));voiceTune(u);u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;ss.speak(u)}catch(e){}}
+/* text may be a string or a list of lines played one after another */
+function utter(text){if(!state.sound)return;var parts=[].concat(text).map(String);
+ stopClip();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+ if(state.voiceMode!=='clips'||!parts.every(function(t){return CLIPS[t]})){ttsSpeak(parts.join(' '));return}
+ var my=seqId,c=clipCtx();if(!c){ttsSpeak(parts.join(' '));return}
+ Promise.all(parts.map(loadClip)).then(function(bufs){if(my!==seqId)return;
+  var t=c.currentTime+.02;bufs.forEach(function(b,i){var s=c.createBufferSource();s.buffer=b;
+   var g=c.createGain();g.gain.value=1;s.connect(g).connect(c.destination);s.start(t);t+=b.duration+(i<bufs.length-1?.12:0);clipSrc=s})})
+ .catch(function(){if(my===seqId)ttsSpeak(parts.join(' '))})}
+/* how long a line will take, in ms, if its clips are loaded (0 if unknown) */
+function speechMs(text){if(state.voiceMode!=='clips'||!state.sound)return 0;var ms=0;[].concat(text).forEach(function(t){var id=CLIPS[String(t)];ms+=id&&clipDur[id]?clipDur[id]*1000+120:0});return ms}
+function say(text){lastSaid=text;$('#caption').textContent=[].concat(text).join(' ');utter(text)}
+function sayNum(n){utter(String(n))}
+function hush(){stopClip();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+
+/* ================= TIMERS ================= */
+var timers=[];
+function later(fn,ms){var id=setTimeout(function(){timers=timers.filter(function(x){return x!==id});fn()},ms*FAST);timers.push(id);return id}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+
+/* ================= SMALL BUILDERS ================= */
+function vehicle(kind,slots,cols,asButton){
+ var root=el(asButton?'button':'div','veh '+kind),body=el('div','veh-body'),grid=el('div','seats'),seats=[];
+ grid.style.gridTemplateColumns='repeat('+cols+','+(kind==='car'?'var(--cseat)':'var(--seat)')+')';
+ for(var i=0;i<slots;i++){var s=el(kind==='bus'?'button':'div','seat empty');if(kind==='bus'){s.disabled=true;s.setAttribute('aria-label','seat')}grid.appendChild(s);seats.push(s)}
+ body.appendChild(grid);root.appendChild(body);root.appendChild(el('div','wheel w1'));root.appendChild(el('div','wheel w2'));
+ return {root:root,seats:seats}}
+function fillSeat(s,ci,anim){s.innerHTML=dino(ci,true);s.classList.remove('empty','ghost');if(anim){s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}}
+function emptySeat(s,ghost){s.innerHTML='';s.classList.add('empty');s.classList.remove('wig','pop');if(ghost)s.classList.add('ghost');if(s.tagName==='BUTTON'){s.disabled=true;s.onclick=null}}
+function badge(e,n){var o=e.querySelector('.badge');if(o)o.remove();var b=el('span','badge');b.textContent=n;e.appendChild(b)}
+function clearBadges(els){els.forEach(function(e){var o=e.querySelector('.badge');if(o)o.remove();delete e.dataset.n})}
+/* tap-to-count: each tap says the next number */
+function countable(els,ctr,onAll){els.forEach(function(b){if(b.tagName==='BUTTON')b.disabled=false;b.setAttribute('aria-label','count this one');
+ b.onclick=function(){if(b.dataset.n){sayNum(b.dataset.n);return}ctr.c++;b.dataset.n=ctr.c;badge(b,ctr.c);sayNum(ctr.c);sfx.pop(ctr.c);
+  if(ctr.c===els.length&&onAll)later(onAll,900)}})}
+function countAlong(els,ctr,done){clearBadges(els);if(ctr)ctr.c=els.length;
+ els.forEach(function(e,i){later(function(){e.dataset.n=i+1;badge(e,i+1);sayNum(i+1);sfx.pop(i+1)},1300+i*800)});
+ later(done,1300+els.length*800+300)}
+function frameHTML(n,rows,color){var s='<span class="frame" style="--c:'+color+'">';for(var i=0;i<rows*5;i++)s+='<i'+(i<n?' class="on"':'')+'></i>';return s+'</span><span class="num">'+n+'</span>'}
+var DOTC=['#ff5a4d','#2f7de1','#35b36b','#8a63e6','#ff8a1f'];
+function qtyChoices(ans,max){var c=[ans-2,ans-1,ans+1,ans+2].filter(function(x){return x>=1&&x<=(max||10)});
+ var near=shuffle(c.filter(function(x){return Math.abs(x-ans)===1}));var far=shuffle(c.filter(function(x){return Math.abs(x-ans)===2}));
+ var ds=[near[0]];ds.push(Math.random()<.5&&far.length?far[0]:(near[1]!=null?near[1]:far[0]));
+ var vals=shuffle([ans].concat(ds)),rows=Math.max.apply(null,vals)>5?2:1,col=pick(DOTC);
+ return vals.map(function(v){return {html:frameHTML(v,rows,col),correct:v===ans,label:v+' dots',val:v}})}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+var last={};
+function fresh(key,gen){var v,t=0;do{v=gen();t++}while(JSON.stringify(v)===last[key]&&t<8);last[key]=JSON.stringify(v);return v}
+
+/* ================= QUESTIONS ================= */
+var GEN={};
+GEN.count=function(L){
+ var n=fresh('count',function(){return [rnd(1,5),rnd(3,8),rnd(5,10)][L]});
+ return {kind:'count',answer:n,choices:qtyChoices(n),ready:true,
+  prompt:'Tap each dino to count. How many dinos are on the bus?',
+  ask:'How many dinos are on the bus?',confirm:plural(n,'dino')+' on the bus!',
+  build:function(stage,q){var B=vehicle('bus',n<=5?5:10,5),c0=rnd(0,5);B.root.classList.add('drive');
+   var els=B.seats.slice(0,n);els.forEach(function(s,i){fillSeat(s,c0+i)});
+   q.ctr={c:0};q.countEls=function(){return els};
+   countable(els,q.ctr,function(){say(n+'! Find the picture with '+n+'.')});
+   stage.appendChild(B.root)}}};
+GEN.more=function(L){
+ var p=fresh('more',function(){var a,b;if(L===0){a=rnd(1,3);b=rnd(1,Math.min(3,5-a))}else if(L===1){a=rnd(2,5);b=rnd(1,Math.min(4,8-a))}else{a=rnd(3,5);b=rnd(3,5)}return [a,b]});
+ var a=p[0],b=p[1],n=a+b;
+ return {kind:'more',answer:n,choices:qtyChoices(n),
+  prompt:'Here come the dinos! Tap each car so they hop on the bus.',
+  ask:a+' and '+b+' more. How many dinos are on the bus now?',confirm:a+' and '+b+' makes '+n+'!',
+  build:function(stage,q){var row=el('div','carrow'),B=vehicle('bus',n<=5?5:10,5),next=0,left=2,cA=rnd(0,5),cB=(cA+2+rnd(0,2))%6;
+   [[a,cA,'#ff5a4d'],[b,cB,'#3aa6ff']].forEach(function(g,gi){var C=vehicle('car',g[0],g[0],true);C.root.style.setProperty('--vc',g[2]);
+    C.root.classList.add('tapme','drive');C.root.style.animationDelay=(gi*.25)+'s, 0s';C.root.dataset.step='1';C.root.setAttribute('aria-label','car with '+plural(g[0],'dino'));
+    C.seats.forEach(function(s){fillSeat(s,g[1])});
+    C.root.onclick=function(){if(C.used)return;C.used=true;delete C.root.dataset.step;C.root.classList.remove('tapme');C.root.disabled=true;var st=next;next+=g[0];sayNum(g[0]);
+     C.seats.forEach(function(s,j){later(function(){emptySeat(s,true);fillSeat(B.seats[st+j],g[1],true);sfx.pop(st+j)},250+j*260)});
+     later(function(){left--;if(!left)fin()},250+g[0]*260+500)};
+    row.appendChild(C.root)});
+   function fin(){var els=B.seats.slice(0,n);q.ctr={c:0};q.countEls=function(){return els};countable(els,q.ctr,function(){say(n+'! Find the picture with '+n+'.')});q.go()}
+   stage.appendChild(row);stage.appendChild(B.root)}}};
+GEN.fewer=function(L){
+ var p=fresh('fewer',function(){var a=[rnd(2,5),rnd(4,8),rnd(6,10)][L],b=rnd(1,Math.min(a-1,L===2?5:3));return [a,b]});
+ var a=p[0],b=p[1],n=a-b;
+ return {kind:'fewer',answer:n,choices:qtyChoices(n),
+  prompt:plural(a,'dino')+' on the bus. Tap the wiggly '+(b===1?'dino':'dinos')+' to let '+(b===1?'it':'them')+' hop off!',
+  ask:b+' hopped off. How many dinos are still on the bus?',confirm:a+' take away '+b+' leaves '+n+'!',
+  build:function(stage,q){var B=vehicle('bus',a<=5?5:10,5),c0=rnd(0,5),left=b,kerb=el('div','kerb',UI.sign);B.root.classList.add('drive');
+   B.seats.slice(0,a).forEach(function(s,i){fillSeat(s,c0+i);
+    if(i>=n){s.classList.add('wig');s.disabled=false;s.dataset.step='1';s.setAttribute('aria-label','let this dino hop off');
+     s.onclick=function(){delete s.dataset.step;emptySeat(s,true);sfx.pop(i);var w=el('span','walker',dino(c0+i));kerb.appendChild(w);left--;
+      if(!left)later(fin,700)}}});
+   function fin(){var els=B.seats.slice(0,n);q.ctr={c:0};q.countEls=function(){return els};countable(els,q.ctr,function(){say(n+'! Find the picture with '+n+'.')});q.go()}
+   stage.appendChild(B.root);stage.appendChild(kerb)}}};
+GEN.groups=function(L){
+ var p=fresh('groups',function(){return pick([[[2,1],[2,2],[3,1],[4,1]],[[2,3],[3,2],[2,4],[4,2]],[[3,3],[2,5],[5,2],[4,2],[3,2]]][L])});
+ var g=p[0],k=p[1],n=g*k;
+ return {kind:'groups',answer:n,choices:qtyChoices(n),
+  prompt:'Tap each truck to load it. '+plural(k,'brick')+' in each truck!',
+  ask:plural(g,'truck')+', '+k+' in each. How many bricks all together?',confirm:g+' groups of '+k+' makes '+n+'!',
+  build:function(stage,q){var wrap=el('div','trucks'),left=g,all=[],c0=rnd(0,5);q.ctr={c:0};
+   for(var t=0;t<g;t++)(function(t){var T=el('button','truck tapme'),bed=el('div','bed'),cab=el('div','cab',dino(c0+t,true)),slots=[];
+    bed.style.gridTemplateColumns='repeat('+(k<=3?k:k===4?2:3)+',44px)';
+    for(var i=0;i<k;i++){var s=el('div','slot');bed.appendChild(s);slots.push(s);all.push(s)}
+    T.appendChild(bed);T.appendChild(cab);T.appendChild(el('div','wheel w1'));T.appendChild(el('div','wheel w2'));
+    T.dataset.step='1';T.setAttribute('aria-label','truck');var loaded=false,counted=false;
+    T.onclick=function(){
+     if(!loaded){loaded=true;delete T.dataset.step;T.classList.remove('tapme');sayNum(k);
+      slots.forEach(function(s,i){later(function(){s.innerHTML=brick();s.classList.add('full');sfx.thunk()},i*200)});
+      left--;if(!left)later(function(){q.go()},k*200+700);return}
+     if(!q.isReady||counted)return;counted=true;
+     slots.forEach(function(s,i){later(function(){q.ctr.c++;s.dataset.n=q.ctr.c;badge(s,q.ctr.c);sayNum(q.ctr.c);sfx.pop(q.ctr.c)},i*750)})};
+    wrap.appendChild(T)})(t);
+   q.countEls=function(){return all};
+   stage.appendChild(wrap)}}};
+GEN.share=function(L){
+ var p=fresh('share',function(){return pick([[[2,1],[2,2],[3,1],[2,3]],[[2,3],[3,2],[2,4],[4,2],[3,3]],[[3,3],[4,2],[2,5],[3,4],[4,3],[2,6]]][L])});
+ var m=p[0],k=p[1],T=m*k;
+ return {kind:'share',answer:k,choices:qtyChoices(k,7),
+  prompt:'Share the donuts! Tap the donuts to give one to each dino.',
+  ask:'All shared, and everyone has the same! How many donuts does each dino get?',confirm:T+' shared by '+m+' dinos is '+k+' each!',
+  countSay:"Let's count one dino's donuts!",
+  build:function(stage,q){var pile=el('button','pile tapme'),eat=el('div','eaters'),dishes=[],given=0,c0=rnd(0,5);
+   pile.style.gridTemplateColumns='repeat('+Math.min(T,T>6?Math.ceil(T/2):T)+',40px)';pile.dataset.step='1';pile.setAttribute('aria-label','give a donut');
+   for(var i=0;i<T;i++)pile.insertAdjacentHTML('beforeend',donut());
+   for(var j=0;j<m;j++){var r=el('div','eater',dino(c0+j)),d=el('div','dish');r.appendChild(d);eat.appendChild(r);dishes.push(d)}
+   pile.onclick=function(){if(given>=T)return;var d=dishes[given%m];pile.lastElementChild.remove();d.appendChild(el('span','',donut()));
+    dishes.forEach(function(x){x.classList.remove('hit')});d.classList.add('hit');sfx.pop(given%m*2);given++;
+    if(given>=T){delete pile.dataset.step;pile.classList.remove('tapme');pile.classList.add('gone');pile.disabled=true;
+     later(function(){dishes.forEach(function(x){x.classList.remove('hit')});q.go()},600)}};
+   q.countEls=function(){return [].slice.call(dishes[0].children)};
+   stage.appendChild(pile);stage.appendChild(eat)}}};
+var pieceTurn=rnd(0,2);
+GEN.pieces=function(L){
+ var type=(pieceTurn++)%3,c0=rnd(0,5);
+ function lunch(food,nd){return function(stage){var w=el('div','lunch'),ds=el('div','lunch-dinos');for(var i=0;i<nd;i++)ds.insertAdjacentHTML('beforeend',dino(c0+i));
+  w.appendChild(el('div','lunch-food',food));w.appendChild(ds);stage.appendChild(w)}}
+ if(type===0){ /* which cut is fair? */
+  var n=[2,pick([2,4]),pick([2,3,4])][L],food=n===3?'pizza':pick(['sandwich','pizza']),alt=Math.random()<.5;
+  var word={2:'halves',3:'thirds',4:'quarters'}[n],cnt={2:'Two',3:'Three',4:'Four'}[n];
+  return {kind:'pieces',answer:'fair-'+n,ready:true,
+   choices:shuffle([0,1,2]).map(function(v){return {html:cutFood(food,n,v,alt),correct:v===0,label:v===0?'same size pieces':'different size pieces'}}),
+   prompt:cnt+' dinos share the '+food+'. Which one is cut fair, with pieces the same size?',
+   hint:'Those pieces are not the same size. Find the one where every piece is the same.',
+   confirm:cnt+' pieces the same size. Those are '+word+'!',
+   build:lunch(cutFood(food,1,0,false).replace(/<path d="[^"]*" stroke="#fff" stroke-width="5" fill="none"\/>/,''),n)};
+ }
+ if(type===1){ /* which picture is half / a quarter? */
+  var k=L===0?2:pick([2,1]),food2=L===2?pick(['pizza','sandwich']):'pizza',w2=k===2?'half':'a quarter';
+  var others=shuffle([1,2,3,4].filter(function(x){return x!==k})).slice(0,2);
+  return {kind:'pieces',answer:'part-'+k,ready:true,
+   choices:shuffle([k].concat(others)).map(function(v){return {html:partFood(food2,v),correct:v===k,label:v+' of 4 pieces'}}),
+   prompt:'The dino ate some '+food2+'. Which plate has '+w2+' of the '+food2+' left?',
+   hint:k===2?'Half means two pieces the same size, and one is left.':'A quarter is one of four pieces the same size.',
+   confirm:k===2?'That is half. Two halves make a whole!':'That is a quarter. Four quarters make a whole!',
+   build:lunch(partFood(food2,4),1)};
+ }
+ /* fair halves of a set */
+ var h=fresh('halfset',function(){return [rnd(1,2),rnd(2,3),rnd(2,4)][L]}),opts=h===1?[[1,1],[2,0],[0,2]]:[[h,h],[h+1,h-1],Math.random()<.5?[h-1,h+1]:[h+2,h-2]];
+ return {kind:'pieces',answer:'halves-'+h,ready:true,
+  choices:shuffle(opts).map(function(o){var s='<span class="plates">';o.forEach(function(c,i){s+='<span class="pl">'+dino(c0+i,true)+'<span class="pl-dish">';for(var x=0;x<c;x++)s+=donut();s+='</span></span>'});
+   return {html:s+'</span>',correct:o[0]===o[1],label:o[0]+' and '+o[1]+' donuts'}}),
+  prompt:'Two dinos share '+plural(2*h,'donut')+'. Which picture is fair, half for each?',
+  hint:'One dino has more. Find the picture where both dinos have the same.',
+  confirm:'Half for each! '+h+' and '+h+'.',
+  build:function(stage){var w=el('div','lunch'),ds=el('div','lunch-dinos',dino(c0)+dino(c0+1)),pl=el('div','pile');
+   pl.style.gridTemplateColumns='repeat('+Math.min(2*h,4)+',40px)';for(var i=0;i<2*h;i++)pl.insertAdjacentHTML('beforeend',donut());
+   w.appendChild(pl);w.appendChild(ds);stage.appendChild(w)}};
+};
+var mixOrder=[];
+function makeQ(stop){var kind=stop;
+ if(stop==='mix'){if(!mixOrder.length)mixOrder=shuffle(['count','more','fewer','groups','share','pieces']);kind=mixOrder.pop()}
+ var L=Math.max(0,Math.min(2,state.levels[kind]||0));var q=GEN[kind](L);q.level=L;q.tries=0;return q}
+
+/* ================= GAME FLOW ================= */
+var cur=null,locked=false,serial=0;
+var PRAISE=['Yes!','Great job!','You got it!','Roar-some!','Super builder!','Wow!'];
+function show(name){state.screen=name;['home','game','win'].forEach(function(id){$('#'+id).classList.toggle('on',id===name)})}
+function renderTower(){var t=$('#tower');t.innerHTML='';for(var i=0;i<ROUND;i++){var b=el('i',i<state.q?'on':'');b.style.animation=i<state.q?'none':'';t.appendChild(b)}}
+function startRound(stop,keepQ){state.stop=stop;if(!keepQ)state.q=0;mixOrder=[];show('game');renderTower();nextQ()}
+function nextQ(){clearTimers();locked=false;var stage=$('#stage'),ans=$('#answers');stage.innerHTML='';ans.innerHTML='';stage.scrollTop=0;
+ var q=cur=makeQ(state.stop);q.isReady=false;serial++;
+ q.go=function(){if(q.isReady)return;q.isReady=true;showChoices(q);if(!q.ready)say(q.ask)};
+ preload([q.prompt,q.ask,q.confirm,q.hint,q.countSay,q.answer!=null?q.answer+'! Find the picture with '+q.answer+'.':null].concat(PRAISE));
+ q.build(stage,q);say(q.prompt);if(q.ready)q.go()}
+function showChoices(q){var ans=$('#answers');ans.innerHTML='';
+ q.choices.forEach(function(ch){var b=el('button','choice',ch.html);b.setAttribute('aria-label',ch.label||'answer');if(ch.correct)b.dataset.correct='1';
+  b.onclick=function(){onChoice(q,ch,b)};ans.appendChild(b)})}
+function adapt(kind,first){var s=state.streak[kind]||0,L=state.levels[kind]||0;
+ if(first){s=s<0?1:s+1;if(s>=3){L=Math.min(2,L+1);s=0}}else{s=s>0?-1:s-1;if(s<=-2){L=Math.max(0,L-1);s=0}}
+ state.streak[kind]=s;state.levels[kind]=L}
+function onChoice(q,ch,btn){if(locked||q!==cur)return;
+ if(ch.correct){locked=true;clearTimers();btn.classList.remove('glow');btn.classList.add('right');sfx.good();
+  [].forEach.call($('#answers').children,function(b){if(b!==btn)b.disabled=true});
+  adapt(q.kind,q.tries===0);state.q++;save();
+  var t=$('#tower').children[state.q-1];if(t){t.style.animation='';t.classList.add('on')}later(function(){sfx.thunk()},450);
+  var line=[pick(PRAISE),q.confirm];say(line);
+  later(function(){if(state.q>=ROUND)finish();else nextQ()},Math.max(3400,speechMs(line)+700));return}
+ q.tries++;btn.classList.add('wrong');btn.disabled=true;sfx.oops();clearTimers();
+ var glow=function(){if(q.tries>=2){var r=$('#answers [data-correct]');if(r)r.classList.add('glow')}};
+ if(q.countEls){say(q.countSay||"Hmm, let's count together!");
+  countAlong(q.countEls(),q.ctr,function(){say(q.answer+'! Find the picture with '+q.answer+'.');glow()})}
+ else{say(q.hint);glow()}}
+function finish(){clearTimers();var id=state.stop;state.done[id]=(state.done[id]||0)+1;state.crew=Math.min(18,(state.crew||0)+1);state.q=0;save();
+ show('win');var h=$('#house');h.innerHTML='';for(var i=0;i<ROUND;i++)h.appendChild(el('i'));h.appendChild(el('b'));
+ var n=Math.min(3,state.done[id]);$('#winStars').innerHTML=UI.star(n>=1)+UI.star(n>=2)+UI.star(n>=3);
+ $('#winDino').innerHTML=dino(state.crew-1);
+ [].slice.call(document.querySelectorAll('.confetti')).forEach(function(c){c.remove()});
+ for(var k=0;k<16;k++){var c=el('div','confetti');c.style.left=rnd(2,96)+'%';c.style.background=pick(['#ff5a4d','#ffc21a','#35b36b','#2f7de1','#8a63e6','#ff8a1f']);c.style.animationDelay=(-Math.random()*2.6)+'s';$('#win').appendChild(c)}
+ sfx.fanfare();later(function(){say('Hooray! You built a whole building! A new dino joins your crew!')},700)}
+function goHome(){clearTimers();hush();state.stop=null;state.q=0;renderHome();show('home')}
+
+/* ================= HOME ================= */
+function renderHome(){
+ var sk=$('#skyline');sk.innerHTML='';STOPS.forEach(function(s){var f=Math.min(3,state.done[s.id]||0),b=el('div','bld'+(f>=3?' top':''));b.style.setProperty('--c',s.c);b.innerHTML=f?new Array(f+1).join('<i></i>'):'<i class="base"></i>';sk.appendChild(b)});
+ var wrap=$('#stops');wrap.innerHTML='';
+ STOPS.forEach(function(s,i){var b=el('button','stop'+(i===6?' wide':''));b.dataset.stop=s.id;b.setAttribute('aria-label',s.name);b.style.setProperty('--c',s.c);
+  var dots='';for(var d=0;d<=i;d++)dots+='<i></i>';var n=Math.min(3,state.done[s.id]||0);
+  b.innerHTML='<span class="stop-sky">'+ICON[s.icon]()+'</span><span class="stop-road"></span><span class="stop-dots">'+dots+'</span><span class="stop-stars">'+UI.star(n>=1)+UI.star(n>=2)+UI.star(n>=3)+'</span>';
+  b.onclick=function(){sfx.pop(i);startRound(s.id)};wrap.appendChild(b)});
+ var cr=$('#crew');cr.innerHTML='';for(var k=0;k<(state.crew||0);k++)cr.insertAdjacentHTML('beforeend',dino(k));
+ syncSound()}
+function syncSound(){['#soundHome','#soundGame'].forEach(function(id){$(id).classList.toggle('off',!state.sound);$(id).setAttribute('aria-pressed',state.sound?'true':'false')})}
+function toggleSound(){state.sound=!state.sound;if(!state.sound)hush();else sfx.pop(2);syncSound();save()}
+
+/* ================= WIRING ================= */
+function start(data){
+ load();if(data&&typeof data==='object')merge(data);
+ $('#soundHome').innerHTML=UI.sound;$('#soundGame').innerHTML=UI.sound;$('#btnHome').innerHTML=UI.home;$('#btnWinHome').innerHTML=UI.home;
+ $('#btnSay').innerHTML=UI.say;$('#btnAgain').innerHTML=UI.again;$('#guClose').innerHTML=UI.close;$('#crane').innerHTML=UI.crane;
+ $('#soundHome').onclick=toggleSound;$('#soundGame').onclick=toggleSound;
+ $('#btnHome').onclick=goHome;$('#btnWinHome').onclick=goHome;
+ $('#btnSay').onclick=function(){if(lastSaid)say(lastSaid)};
+ $('#btnAgain').onclick=function(){startRound(state.stop||'count')};
+ var gu=$('#gu'),opener=null;
+ function guShow(on){gu.classList.toggle('on',on);if(on){hush();$('#guClose').focus()}else if(opener){opener.focus()}}
+ $('#guOpen').onclick=function(){opener=this;guShow(true)};$('#guClose').onclick=function(){guShow(false)};
+ gu.addEventListener('click',function(e){if(e.target===gu)guShow(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gu.classList.contains('on'))guShow(false)});
+ function syncVoiceBtns(){$('#useClips').setAttribute('aria-pressed',String(state.voiceMode==='clips'))}
+ $('#useClips').addEventListener('click',function(){state.voiceMode='clips';save();syncVoiceBtns();renderVoices();utter("Hi! I am a dino builder. Let's count! One, two, three!")});
+ window.renderVoices=function(){var box=$('#voices');if(!box)return;
+  if(!voiceList.length){box.textContent='No voices found on this device yet.';return}
+  box.innerHTML=voiceList.slice(0,8).map(function(v,i){var nat=voiceScore(v)>=50;
+   var nm=String(v.name).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'});
+   return '<button type="button" data-v="'+i+'" aria-pressed="'+(state.voiceMode==='device'&&voice===v)+'">'+nm+(nat?' <small>natural</small>':'')+'</button>'}).join('')};
+ $('#voices').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;
+  var v=voiceList[+b.getAttribute('data-v')];if(!v)return;voice=v;state.voice=v.name;state.voiceMode='device';save();renderVoices();syncVoiceBtns();
+  utter('Hi! I am a dino builder. Let\'s count! One, two, three!')});
+ renderVoices();syncVoiceBtns();
+ var rs=$('#btnReset'),armed=false;
+ rs.onclick=function(){if(!armed){armed=true;rs.classList.add('arm');rs.textContent='Tap again to clear everything';return}
+  armed=false;rs.classList.remove('arm');rs.textContent='Progress cleared';state.levels={};state.streak={};state.done={};state.crew=0;save();renderHome()};
+ renderHome();
+ var ids=STOPS.map(function(s){return s.id});
+ if(data&&data.screen==='game'&&ids.indexOf(data.stop)>=0){state.q=Math.max(0,Math.min(ROUND-1,data.q|0));startRound(data.stop,true)}
+ else show('home');
+}
+window.__dino={state:state,cur:function(){return cur},serial:function(){return serial}};
+try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(function(){return snap()})}catch(e){}
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);
+else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+})();
+</script>
+</body>
+</html>
