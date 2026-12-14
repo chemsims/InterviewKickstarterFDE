@@ -300,6 +300,13 @@ button.veh{border-radius:26px}
         </ul>
         <h3>Rewards</h3>
         <p>Each right answer lifts a block onto the tower at the top of the screen. Five blocks finish a building, the town skyline on the map grows, and a new dino worker joins the crew.</p>
+        <h3>Try the new voices</h3>
+        <p>These are recorded voices that would sound the same on every device. Tap each one and pick a favourite.</p>
+        <div id="samples" class="voices">
+          <button type="button" data-s="heart">Voice A <small>warm</small></button>
+          <button type="button" data-s="bella">Voice B <small>bright</small></button>
+          <button type="button" data-s="puck">Voice C <small>playful</small></button>
+        </div>
         <h3>Choose the voice</h3>
         <p>Voices come from this phone or computer, so they differ from device to device. Ones marked <b>natural</b> sound the most human. Tap one to hear it.</p>
         <div id="voices" class="voices"></div>
@@ -707,6 +714,10 @@ function start(data){
  $('#guOpen').onclick=function(){opener=this;guShow(true)};$('#guClose').onclick=function(){guShow(false)};
  gu.addEventListener('click',function(e){if(e.target===gu)guShow(false)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gu.classList.contains('on'))guShow(false)});
+ var sampleAudio=null;
+ $('#samples').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;
+  hush();try{if(sampleAudio)sampleAudio.pause();sampleAudio=new Audio('voices/sample-'+b.getAttribute('data-s')+'.mp3');sampleAudio.play().catch(function(){})}catch(err){}
+  [].forEach.call(document.querySelectorAll('#samples button'),function(x){x.setAttribute('aria-pressed',String(x===b))})});
  window.renderVoices=function(){var box=$('#voices');if(!box)return;
   if(!voiceList.length){box.textContent='No voices found on this device yet.';return}
   box.innerHTML=voiceList.slice(0,8).map(function(v,i){var nat=voiceScore(v)>=50;
