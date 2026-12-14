@@ -208,6 +208,11 @@ button.veh{border-radius:26px}
 .gu-body ol,.gu-body ul{margin:6px 0;padding-left:22px}
 .gu-body li{margin:5px 0}
 .gu-body b{font-weight:700}
+.voices{display:grid;gap:8px;margin:8px 0}
+.voices button{min-height:48px;padding:6px 14px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-size:16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.voices button[aria-pressed=true]{background:#ffc21a}
+.voices small{font-size:13px;opacity:.75;white-space:nowrap}
+.vtip{font-size:14px;opacity:.85}
 .reset{margin-top:14px;min-height:48px;padding:0 18px;border-radius:24px;border:3px solid var(--ink);background:#fff;font-size:16px}
 .reset.arm{background:#ffd9d4}
 
@@ -295,6 +300,10 @@ button.veh{border-radius:26px}
         </ul>
         <h3>Rewards</h3>
         <p>Each right answer lifts a block onto the tower at the top of the screen. Five blocks finish a building, the town skyline on the map grows, and a new dino worker joins the crew.</p>
+        <h3>Choose the voice</h3>
+        <p>Voices come from this phone or computer, so they differ from device to device. Ones marked <b>natural</b> sound the most human. Tap one to hear it.</p>
+        <div id="voices" class="voices"></div>
+        <p class="vtip">Want a nicer voice? On an iPhone or iPad: Settings, Accessibility, Spoken Content, Voices, English, and download an <b>Enhanced</b> or <b>Premium</b> voice such as Ava. On a computer, the Microsoft Edge browser has free natural voices, including <b>Ana</b>, a child's voice. On Android, update Speech Services by Google.</p>
         <button class="reset" id="btnReset">Start over (clear progress)</button>
       </div>
     </div>
@@ -425,14 +434,15 @@ var STOPS=[
  {id:'pieces',icon:'pizza',c:'#35b36b',name:'Fair pieces'},
  {id:'mix',icon:'digger',c:'#8a63e6',name:'Mix-up'}];
 var ROUND=5;
-var state={screen:'home',stop:null,q:0,sound:true,levels:{},streak:{},done:{},crew:0};
-function save(){try{localStorage.setItem(KEY,JSON.stringify({sound:state.sound,levels:state.levels,done:state.done,crew:state.crew}))}catch(e){}}
+var state={screen:'home',stop:null,q:0,sound:true,levels:{},streak:{},done:{},crew:0,voice:''};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sound:state.sound,levels:state.levels,done:state.done,crew:state.crew,voice:state.voice}))}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)merge(d)}catch(e){}}
 function merge(d){if(!d||typeof d!=='object')return;
  if(typeof d.sound==='boolean')state.sound=d.sound;
  if(d.levels&&typeof d.levels==='object')state.levels=Object.assign({},d.levels);
  if(d.done&&typeof d.done==='object')state.done=Object.assign({},d.done);
- if(typeof d.crew==='number')state.crew=d.crew}
+ if(typeof d.crew==='number')state.crew=d.crew;
+ if(typeof d.voice==='string')state.voice=d.voice}
 function snap(){return JSON.parse(JSON.stringify(state))}
 
 /* ================= SOUND + VOICE ================= */
@@ -451,12 +461,29 @@ var sfx={
  fanfare:function(){[523,523,659,784,659,784,1047].forEach(function(f,i){tone(f,.24,i*.13,'triangle',.2)})}
 };
 var voice=null,lastSaid='';
-function pickVoice(){try{var vs=speechSynthesis.getVoices()||[];
- voice=vs.filter(function(v){return /^en[-_]US/i.test(v.lang)&&/samantha|google us|zira|aria|jenny|female/i.test(v.name)})[0]||
-       vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null}catch(e){}}
+/* Rank voices so the most natural one wins. Neural/"Natural"/Premium/Enhanced voices sound human;
+   old desktop voices (Zira, David, eSpeak) and novelty voices sound robotic. Ana is a child voice (Edge). */
+function voiceScore(v){var n=v.name||'',sc=0;
+ if(!/^en/i.test(v.lang))return -999;
+ if(/natural|neural|premium|enhanced|online/i.test(n))sc+=60;
+ if(/\bana\b/i.test(n))sc+=25;
+ if(/ava|aria|jenny|emma|michelle|samantha|allison|susan|joanna|karen|serena|moira|tessa|nicky|evan/i.test(n))sc+=12;
+ if(/google/i.test(n))sc+=30;
+ if(/^en[-_]US/i.test(v.lang))sc+=8;else if(/^en[-_](GB|AU|IE|CA)/i.test(v.lang))sc+=4;
+ if(v.localService===false)sc+=5;
+ if(/zira|david|mark|espeak|compact|fred|albert|bahh|bells|boing|bubbles|cellos|deranged|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox|bad news|good news|junior|ralph|kathy|grandpa|grandma|rocko|shelley|flo|eddy|reed|sandy/i.test(n))sc-=50;
+ return sc}
+var voiceList=[];
+function pickVoice(){try{var vs=(speechSynthesis.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang)});
+ vs.sort(function(a,b){return voiceScore(b)-voiceScore(a)});voiceList=vs;
+ voice=(state.voice&&vs.filter(function(v){return v.name===state.voice})[0])||vs[0]||null;
+ if(window.renderVoices)renderVoices()}catch(e){}}
+function voiceTune(u){var nat=voice&&/natural|neural|premium|enhanced|online|google/i.test(voice.name);
+ /* natural voices already sound warm; a big pitch shift makes them sound chipmunky */
+ u.rate=nat?.95:.9;u.pitch=nat?1.08:1.2}
 try{if(window.speechSynthesis){pickVoice();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
 function utter(text){if(!state.sound)return;try{var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;
- ss.cancel();var u=new SpeechSynthesisUtterance(String(text));u.rate=.9;u.pitch=1.15;u.lang='en-US';if(voice)u.voice=voice;ss.speak(u)}catch(e){}}
+ ss.cancel();var u=new SpeechSynthesisUtterance(String(text));voiceTune(u);u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;ss.speak(u)}catch(e){}}
 function say(text){lastSaid=text;$('#caption').textContent=text;utter(text)}
 function sayNum(n){utter(n)}
 function hush(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
@@ -680,6 +707,15 @@ function start(data){
  $('#guOpen').onclick=function(){opener=this;guShow(true)};$('#guClose').onclick=function(){guShow(false)};
  gu.addEventListener('click',function(e){if(e.target===gu)guShow(false)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gu.classList.contains('on'))guShow(false)});
+ window.renderVoices=function(){var box=$('#voices');if(!box)return;
+  if(!voiceList.length){box.textContent='No voices found on this device yet.';return}
+  box.innerHTML=voiceList.slice(0,8).map(function(v,i){var nat=voiceScore(v)>=50;
+   var nm=String(v.name).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'});
+   return '<button type="button" data-v="'+i+'" aria-pressed="'+(voice===v)+'">'+nm+(nat?' <small>natural</small>':'')+'</button>'}).join('')};
+ $('#voices').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;
+  var v=voiceList[+b.getAttribute('data-v')];if(!v)return;voice=v;state.voice=v.name;save();renderVoices();
+  utter('Hi! I am a dino builder. Let\'s count! One, two, three!')});
+ renderVoices();
  var rs=$('#btnReset'),armed=false;
  rs.onclick=function(){if(!armed){armed=true;rs.classList.add('arm');rs.textContent='Tap again to clear everything';return}
   armed=false;rs.classList.remove('arm');rs.textContent='Progress cleared';state.levels={};state.streak={};state.done={};state.crew=0;save();renderHome()};
