@@ -3,6 +3,12 @@
 Scheduling brain for the alarm/reminder app (handoff: `alarm-app-handoff.md`, build-order step 2).
 Plain Swift + Foundation, so it builds and is tested on Linux as well as in the iOS app.
 
+## App identity
+
+- Apple Developer team: Cognitive Efficiency, Inc.
+- Bundle ID: `com.cognitivesingularities.alarms` (approved 2026-12-23; permanent from the first TestFlight upload)
+- Display name: not decided yet
+
 ## What's here
 
 | File | What it does |
