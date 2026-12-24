@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Baked by Sat</title>
-<meta name="claude:search" content="Prototype website for a home baking service. Visitors browse rustic cakes, peach pie and brownies, read how fresh buttercream differs from store icing, then build an order with a live cake drawing and price estimate and copy the request. Clean white page, small Helvetica type, playful hand-drawn fruit and real photos. Also: bakery landing page, cake order form.">
+<meta name="claude:search" content="Prototype website for a home baking service. Visitors browse rustic cakes, peach pie, brownies and a three-slice box, read how fresh buttercream differs from store icing, then build an order with a live cake drawing and price estimate and copy the request. Clean white page, small Helvetica type, click-through photo carousels, playful hand-drawn fruit and real photos. Also: bakery landing page, cake order form.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#2c1a14;--mid:#6b554c;--red:#d42a3f;--butter:#ffe48f;--pink:#ffe3df;--line:#cdbfb7;--rough:255px 18px 225px 18px/18px 225px 18px 255px}
@@ -16,25 +16,29 @@ section,.hero,footer{padding:clamp(56px,8vw,112px) max(5vw,20px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:2px solid var(--ink);border-radius:var(--rough);background:var(--butter);color:var(--ink);font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:rotate(-2deg) scale(1.03)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-nav{display:flex;align-items:center;gap:26px;max-width:1080px;margin:auto;padding:18px 0}
+nav{display:flex;align-items:center;gap:22px;max-width:1080px;margin:auto;padding:18px 0}
 nav b{font-size:17px;margin-right:auto}nav a:not(.btn){color:inherit;text-decoration:none;padding:12px 0}nav a:not(.btn):hover{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:5px}
 header{padding:0 max(5vw,20px)}
 .hero{padding:clamp(20px,4vw,48px) 0 clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:1080px;margin:auto}
 .hero p{margin:18px 0 26px;font-size:16px}
 .shot{position:relative;padding:14px 10px 24px}
-.shot img{aspect-ratio:1;object-position:50% 35%;border-radius:47% 53% 44% 56%/52% 46% 54% 48%}
-.shot svg{position:absolute;width:23%;transition:transform .3s}.shot svg:hover{transform:rotate(16deg) scale(1.1)}
+.shot .track{aspect-ratio:1;border-radius:47% 53% 44% 56%/52% 46% 54% 48%}
+.shot>svg{z-index:1;position:absolute;width:23%;transition:transform .3s}.shot>svg:hover{transform:rotate(16deg) scale(1.1)}
 .d1{left:-3%;top:2%}.d2{right:-1%;bottom:3%}.d3{left:1%;bottom:0}
 .menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 32px;margin-top:44px}
 .menu article{grid-column:span 2;display:flex;flex-direction:column;gap:6px}.menu article:nth-child(-n+2){grid-column:span 3}
-.ph{aspect-ratio:1;margin-bottom:10px;overflow:hidden;transition:transform .25s;border-radius:22px 34px 18px 40px/36px 20px 40px 24px}
-article:nth-child(-n+2) .ph{aspect-ratio:5/4}article:nth-child(even) .ph{border-radius:38px 20px 34px 18px/20px 38px 22px 36px}
-.ph:hover{transform:rotate(-1deg)}.ph img{height:100%}
+.ph{aspect-ratio:1;min-height:0;margin-bottom:10px}.ph .car,.ph .track{height:100%}.ph .track{border-radius:22px 34px 18px 40px/36px 20px 40px 24px}
+article:nth-child(-n+2) .ph{aspect-ratio:5/4}article:nth-child(even) .track{border-radius:38px 20px 34px 18px/20px 38px 22px 36px}
+.car{position:relative}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:100%}.car.many .track{cursor:pointer}
+.car button{position:absolute;top:calc(50% - 22px);width:44px;height:44px;padding:0;display:grid;place-items:center;border:2px solid var(--ink);border-radius:52% 48% 46% 54%/48% 54% 46% 52%;background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s}.car button:hover{background:var(--butter);transform:scale(1.1) rotate(-5deg)}
+.car button svg{width:20px;height:20px}.prev{left:10px}.next{right:10px}.shot .prev{left:-8px}.shot .next{right:-8px}
+.count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:1px 11px;font-size:13px;pointer-events:none}
 .soon{height:100%;background:var(--pink);display:grid;place-items:center;align-content:center;color:var(--ink);font-size:14px}.soon svg{width:min(62%,230px)}
 .menu p{flex:1}.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px}
 .pick{min-height:44px;padding:0;border:0;background:none;color:var(--red);font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:underline wavy 1.5px;text-underline-offset:5px;cursor:pointer}.pick:hover{color:var(--ink)}
 .butter{background:var(--butter)}.butter .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,80px);align-items:center}
-.butter p,.butter li{color:#4a352b}.butter img{aspect-ratio:1;border-radius:54% 46% 50% 50%/46% 54% 46% 54%}
+.butter p,.butter li{color:#4a352b}.butter .track{aspect-ratio:1;border-radius:54% 46% 50% 50%/46% 54% 46% 54%}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:28px 0 20px}.vs>div{border-top:2px solid var(--ink);padding-top:12px}
 ul{margin:8px 0 0;padding:0;list-style:none}li{padding:3px 0}
 .build{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:40px;align-items:start}
@@ -49,24 +53,28 @@ fieldset{border:0;padding:0;margin:0 0 28px}legend,.lab{font-weight:700;padding:
 input:not([type=radio],[type=checkbox]),textarea{width:100%;min-height:46px;padding:9px 13px;border:1.5px solid #9b8478;border-radius:10px;background:#fff;color:var(--ink);font:16px "Helvetica Neue",Helvetica,Arial,sans-serif}
 .hint{font-size:13px;margin-top:6px}
 aside{position:sticky;top:20px;border:2px solid var(--ink);border-radius:26px 14px 30px 16px/16px 30px 14px 26px;padding:22px;background:#fff}
-#pic{height:240px;display:grid;place-items:center}#pic svg{width:100%;height:100%}#pic img{height:100%;border-radius:16px}
+#pic{height:240px;display:grid;place-items:center}#pic svg{width:100%;height:100%}#pic img{height:240px;border-radius:16px}
 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:14px 0}dd{margin:0;text-align:right}
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:12px;margin-bottom:14px}.tot b{font-size:30px;letter-spacing:-.02em}
 aside .btn{width:100%}#done{margin-top:20px}#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--pink);padding:14px;border-radius:12px;margin:12px 0}
 [hidden]{display:none!important}
 .qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:32px}.qs p{margin-top:8px}#questions{padding-top:0}
 footer{background:var(--pink);padding-block:48px}footer .in{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:center;justify-content:space-between}footer p{color:var(--ink)}.note{font-size:13px;flex-basis:100%;max-width:none}
+.panel{background:var(--pink);border-radius:40px 24px 46px 22px/24px 44px 22px 48px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.panel p,.panel li{color:#5b3f36}.panel li{border-bottom:1.5px dashed #d9a79e;padding:8px 0}.panel ul{margin:14px 0}.panel li b{color:var(--ink)}.panel .row{margin-top:16px}#sliced{padding-top:0}
+select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;border-radius:10px;background:#fff;color:var(--ink);font:16px "Helvetica Neue",Helvetica,Arial,sans-serif}.trio{display:grid;gap:10px}
+#app{padding-top:0}#app .in{border:2px dashed var(--ink);border-radius:26px 14px 30px 16px/16px 30px 14px 26px;padding:26px clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.wait{border:2px solid var(--line);border-radius:var(--rough);padding:9px 20px;font-weight:700}
 @media(max-width:860px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.menu article,.menu article:nth-child(-n+2){grid-column:span 3}.menu .ph,article:nth-child(-n+2) .ph{aspect-ratio:1}.menu article:last-child{grid-column:span 6}.menu article:last-child .ph{aspect-ratio:2}}
-@media(max-width:680px){.build,.two,.butter .in{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:680px){.panel,.build,.two,.butter .in{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:600px){nav a:not(.btn){display:none}.hero{grid-template-columns:minmax(0,1fr);padding-top:14px}.shot{padding:8px}.d1{left:0}.d2{right:0}}
 @media(max-width:480px){.menu article,.menu article:nth-child(-n+2),.menu article:last-child{grid-column:span 6}.menu{gap:40px}.qs{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <header>
-<nav aria-label="Main"><b>Baked by Sat</b><a href="#bakes">Bakes</a><a href="#buttercream">Buttercream</a><a href="#questions">Questions</a><a class="btn" href="#order">Order</a></nav>
+<nav aria-label="Main"><b>Baked by Sat</b><a href="#bakes">Bakes</a><a href="#sliced">Slice box</a><a href="#buttercream">Buttercream</a><a href="#app">App</a><a href="#questions">Questions</a><a class="btn" href="#order">Order</a></nav>
 <div class="hero"><div><h1>Rustic cakes, made fresh at home</h1>
 <p>Fresh ingredients, fresh buttercream and swirls that are never quite the same twice.</p><a class="btn" href="#order">Order a bake</a></div>
-<div class="shot"><img src="img/hero.jpg" alt="Tall cake in rough swirls of pink strawberry frosting, topped with strawberries and mango">
+<div class="shot"><div id="heroCar"></div>
 <svg class="d1" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 50 50)" stroke="#2c1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 26C72 16 88 34 82 54 76 76 60 92 49 92 38 91 21 74 17 53 13 33 29 17 50 26Z" fill="#e8394d"/><path d="M50 27C40 30 30 25 27 17 36 18 41 17 45 12 48 16 53 17 57 11 60 17 66 18 74 16 70 25 60 30 50 27ZM50 14C49 9 51 6 54 3" fill="#6fae4a"/><path d="M34 43l1 4M50 42v4M66 42l-1 4M42 58l1 4M58 58l-1 4M50 74v4M29 57l1 3M70 57l-1 3" stroke="#ffe48f"/></g></svg>
 <svg class="d2" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2c1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 9C74 8 92 27 91 51 90 75 72 92 49 91 26 90 9 73 9 49 10 26 27 10 50 9Z" fill="#ffd22e"/><path d="M50 18C69 17 83 32 82 51 81 70 68 82 49 82 31 81 18 68 18 49 19 31 32 19 50 18Z" fill="#fff6c9" stroke="none"/><g fill="#ffe066" stroke-width="2"><path d="M50 46L41 24Q50 19 59 24ZM54 48L64 27Q74 32 77 41ZM55 53L78 47Q80 58 74 66ZM51 56L68 72Q60 80 49 79ZM46 55L43 78Q32 75 26 66ZM45 50L23 60Q19 49 23 39ZM46 46L27 34Q31 27 37 25Z"/></g></g></svg>
 <svg class="d3" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2c1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M50 30C66 18 90 30 88 56 86 78 68 91 50 90 30 90 12 77 12 55 12 31 34 19 50 30Z" fill="#ffb27a"/><path d="M50 30C66 18 90 30 88 56 86 74 74 85 61 89 76 68 72 42 50 30Z" fill="#f58a5e" stroke="none"/><path d="M50 30C43 44 41 58 47 71" fill="none"/><path d="M51 28C52 16 64 7 80 11 77 25 64 32 51 28Z" fill="#6fae4a"/><path d="M51 28C49 21 47 16 43 13" fill="none"/></g></svg>
@@ -74,7 +82,11 @@ footer{background:var(--pink);padding-block:48px}footer .in{display:flex;flex-wr
 <main>
 <section id="bakes"><div class="in"><h2>What's baking</h2><p>Simple bakes, made well. A little lopsided is part of the charm.</p><div class="menu" id="menu"></div></div></section>
 
-<section class="butter" id="buttercream"><div class="in"><img src="img/fill.jpg" loading="lazy" alt="Fresh white frosting being spread over a chocolate layer, with pink strawberry frosting underneath">
+<section id="sliced"><div class="in panel"><div id="boxArt"></div><div><h2>The slice box</h2><p>Can't pick one? Get three generous slices in one box.</p>
+<ul><li><b>Chocolate with lemon frosting</b><br>In winter, swap it for peppermint</li><li><b>Chocolate with vanilla frosting</b></li><li><b>Vanilla with chocolate frosting</b></li></ul>
+<p>All-chocolate person? Swap any slice for chocolate with chocolate.</p><div class="row"><span>From $18</span><button class="btn pick2" data-b="box">Order a slice box</button></div></div></div></section>
+
+<section class="butter" id="buttercream"><div class="in"><div id="creamCar"></div>
 <div><h2>Fresh buttercream is softer. That's the point.</h2>
 <div class="vs"><div><h3>Many store icings</h3><ul><li>Often made with shortening</li><li>Emulsifiers added for stability</li><li>Firmer, so they hold for days</li></ul></div>
 <div><h3>Mine</h3><ul><li>Made fresh for your order</li><li>Different, homemade ingredients</li><li>Soft, swirly and spreadable</li></ul></div></div>
@@ -89,6 +101,7 @@ footer{background:var(--pink);padding-block:48px}footer .in{display:flex;flex-wr
 <fieldset><legend>Simple extras</legend><div class="chips" id="topBox"></div><p class="hint">Decorations and piping are limited. These are the ones available.</p></fieldset>
 <div style="margin-bottom:28px"><label class="lab" for="msg">A few words on top</label><input id="msg" maxlength="16" autocomplete="off" placeholder="Optional, up to 16 characters"></div>
 </div>
+<fieldset id="boxOnly"><legend>Your three slices</legend><div class="trio" id="trio"></div><p class="hint">Peppermint is for winter dates.</p></fieldset>
 <fieldset><legend>Getting it to you</legend><div class="chips"><label><input type="radio" name="get" id="get-0" value="Pickup" checked>Pickup<small>Free</small></label><label><input type="radio" name="get" id="get-1" value="Local delivery">Local delivery<small>+$12</small></label></div></fieldset>
 <div class="two"><div><label class="lab" for="date">Date needed</label><input type="date" id="date" required><p class="hint" id="early"></p></div>
 <div><label class="lab" for="allergy">Allergies or dietary needs</label><input id="allergy" placeholder="None"></div>
@@ -107,10 +120,13 @@ footer{background:var(--pink);padding-block:48px}footer .in{display:flex;flex-wr
 <div><h3>What about allergies?</h3><p>This kitchen uses pecans, so nothing can be promised nut-free. Ask for ingredients before you confirm.</p></div>
 <div><h3>Will it match the photo?</h3><p>Close, not identical. It's homemade, so every swirl is different.</p></div>
 </div></div></section>
+<section id="app"><div class="in"><div><h2>My baking app</h2><p>I'm working on a baking app. The link will be right here.</p></div><div id="appLink"></div></div></section>
 </main>
 <footer><div class="in"><h2>Save me a slice?</h2><a class="btn" href="#order">Order a bake</a><p>hello@example.com<br>(555) 010-0142</p>
 <p class="note">Prototype: prices, sizes, policies and contact details on this page are samples.</p></div></footer>
 <script>{
+// Paste the baking app's web address between the quotes to turn on the button.
+const APP_URL=''
 const $=i=>document.getElementById(i),LEAD=5
 const cake=[['6 inch','Serves 8',0],['8 inch','Serves 14',18],['10 inch','Serves 24',40]]
 const brownie='<svg viewBox="0 0 200 130" role="img" aria-label="Drawing of three brownies"><g stroke="#2c1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+[[14,62],[98,66],[56,16]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M2 18L4 47 57 56 56 27Z" fill="#5a2f20"/><path d="M56 27L57 56 86 42 85 13Z" fill="#43210f"/><path d="M2 18C12 12 22 7 32 3 50 5 70 8 85 13 76 19 66 23 56 27 38 25 20 22 2 18Z" fill="#8a4c33"/><path d="M26 14l9-3 7 5 10-4M54 20l7-5" fill="none" stroke-width="2"/></g>`).join('')+'</g></svg>'
@@ -119,16 +135,45 @@ const B=[
 {k:'chocolate',n:'Moist chocolate cake',i:'chocolate',p:54,s:cake,f:3,t:[],d:'Chocolate cake, chocolate buttercream, big messy swirls. Nothing else needed.',a:'Round cake covered in rough swirls of chocolate buttercream'},
 {k:'carrot',n:'Carrot cake',i:'carrot',p:54,s:cake,f:4,t:[1,2],d:'Full of grated carrot, with creamy frosting and pecans.',a:'Cut carrot cake with white frosting and pecans'},
 {k:'pie',n:'Peach pie',i:'pie',p:32,s:[['1 pie','Serves 8',0],['2 pies','Serves 16',30],['3 pies','Serves 24',58]],d:'Peaches and lemon juice under a golden lattice crust.',a:'Peach pie with a golden lattice crust and one slice removed'},
-{k:'brownies',n:'Brownies',p:20,s:[['9 brownies','One pan',0],['18 brownies','Two pans',18],['36 brownies','Four pans',52]],d:'Homemade and cut by hand.'}]
+{k:'brownies',n:'Brownies',p:20,s:[['9 brownies','One pan',0],['18 brownies','Two pans',18],['36 brownies','Four pans',52]],d:'Homemade and cut by hand.'},
+{k:'box',n:'Slice box',p:18,s:[['1 box','3 slices',0],['2 boxes','6 slices',16],['4 boxes','12 slices',46]]}]
+// Photos for each carousel: [file name in img/, description]. Add a line here to add a photo.
+const P={
+top:[['hero','Tall cake in rough swirls of pink strawberry frosting, topped with strawberries and mango'],['chocolate','Round cake covered in chocolate buttercream'],['pie','Peach pie with a golden lattice crust'],['carrot','Cut carrot cake with pecans']],
+buttercream:[['fill','Fresh white frosting spread over a chocolate layer, with pink strawberry frosting underneath'],['swirl-pink','Close-up of soft pink strawberry frosting'],['swirl-chocolate','Close-up of chocolate buttercream swirls']],
+strawberry:[['strawberry','Cut cake with pink strawberry frosting and dark chocolate layers'],['strawberry-whole','Whole pink cake topped with strawberries, mango and piped frosting'],['fill','Layers being stacked with white and pink frosting']],
+chocolate:[['chocolate','Round cake covered in rough swirls of chocolate buttercream'],['swirl-chocolate','Close-up of the chocolate buttercream']],
+carrot:[['carrot','Cut carrot cake with white frosting and pecans'],['carrot-inside','Close-up of the carrot-flecked layers']],
+pie:[['pie','Peach pie with a golden lattice crust and one slice removed'],['pie-half','Peach pie from above, half eaten']],
+brownies:[]}
 const F=[['Strawberry and lemon','#f7c5ba','#e39d92','#c21c33'],['Strawberry','#f7c5ba','#e39d92','#c21c33'],['Lemon','#fff0a8','#e6cd6a','#c21c33'],['Chocolate','#7a4431','#542c1d','#ffe48f'],['Vanilla','#fff8ea','#e2d3bd','#c21c33']]
 const T=[['Fresh fruit',10],['Piped border',6],['Pecans',6]]
 const pic=b=>b.i?`<img src="img/${b.i}.jpg" alt="${b.a}">`:`<div class="soon">${brownie}<span>Photo coming soon</span></div>`
 
-$('menu').innerHTML=B.map(b=>`<article><div class="ph">${pic(b)}</div><h3>${b.n}</h3><p>${b.d}</p><div class="row"><span>From $${b.p}</span><button class="pick" data-b="${b.k}" aria-label="Order ${b.n}">Order this</button></div></article>`).join('')
+// Slice flavors: [name, cake color, cake crumb color, frosting color, topping]
+const Z=[['Chocolate with lemon','#6b3524','#4b2214','#ffe066','lemon'],['Chocolate with vanilla','#6b3524','#4b2214','#fff4dc',''],['Vanilla with chocolate','#f6dc9c','#dcb767','#7a4431',''],['Chocolate with chocolate','#6b3524','#4b2214','#8a503b',''],['Chocolate with peppermint (winter)','#6b3524','#4b2214','#fffaf4','mint']]
+const slice=(x,z)=>{const[,c,d,f,t]=Z[z]
+ return `<g transform="translate(${x} 34)"><path d="M0 34L92 48 90 126 2 112Z" fill="${c}"/><path d="M1 68L91 82 91 95 1 81Z" fill="${f}"/><path d="M12 53h.1M34 60h.1M58 61h.1M76 70h.1M20 97h.1M44 103h.1M70 111h.1" stroke="${d}" stroke-width="5"/><path d="M0 34C22 18 46 6 66 1 84 8 94 24 92 48 90 62 78 62 76 52 68 62 58 58 56 49 48 60 38 54 36 44 28 54 18 50 17 41 10 48 1 44 0 34Z" fill="${f}"/>${t=='lemon'?'<g transform="translate(58 25)" stroke-width="2"><ellipse rx="15" ry="9" fill="#ffc52e"/><ellipse rx="10" ry="5.5" fill="#fff6c9" stroke="none"/><path d="M-9 0H9M-5-4L5 4M5-4L-5 4"/></g>':t=='mint'?'<g stroke-width="2"><path d="M42 23l18-8 4 8-18 8z" fill="#fff"/><path d="M48 21l5 8M55 17l5 8" stroke="#e8394d" stroke-width="4"/><path d="M68 33l10 3-3 6-9-3z" fill="#e8394d"/></g>':`<path d="M30 29q14-14 30-13M56 34q10-6 18-2" fill="none" stroke-width="2" opacity=".55"/>`}</g>`}
+const boxArt=a=>`<svg viewBox="0 0 400 235" role="img" aria-label="Drawing of a box with three cake slices: ${a.map(i=>Z[i][0]).join(', ')}" style="display:block;width:100%"><g stroke="#2c1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M34 22Q200 10 366 20L378 128 22 130Z" fill="#c98f5c"/><path d="M48 34Q200 24 352 32L360 122 40 124Z" fill="#fff"/>${slice(42,a[0])}${slice(154,a[1])}${slice(266,a[2])}<path d="M14 130Q200 138 386 128L372 216Q200 226 28 218Z" fill="#dba974"/><path d="M200 196C176 180 178 160 190 160 196 160 200 166 200 169 200 166 205 160 211 160 223 161 223 181 200 196Z" fill="#e8394d"/><path d="M34 146l4 54M366 145l-5 54" stroke-width="2" opacity=".5"/></g></svg>`
+const arrow=d=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const car=(k,label)=>{const p=P[k],many=p.length>1
+ return `<div class="car ${many?'many':''}" role="group" aria-roledescription="carousel" aria-label="${label} photos"><div class="track" ${many?'tabindex="0"':''}>${p.map(([f,a],i)=>`<img src="img/${f}.jpg" alt="${a}" ${k=='top'&&!i?'':'loading="lazy"'}>`).join('')||pic({})}</div>${many?`<button type="button" class="prev" aria-label="Previous ${label} photo">${arrow('M12 4L6 10l6 6')}</button><button type="button" class="next" aria-label="Next ${label} photo">${arrow('M8 4l6 6-6 6')}</button><span class="count" aria-live="polite">1 of ${p.length}</span>`:''}</div>`}
+$('heroCar').innerHTML=car('top','Featured bake');$('creamCar').innerHTML=car('buttercream','Buttercream')
+$('boxArt').innerHTML=boxArt([0,1,2])
+$('trio').innerHTML=[0,1,2].map(i=>`<select id="slice-${i}" aria-label="Slice ${i+1}">${Z.map((z,j)=>`<option value="${j}" ${i==j?'selected':''}>${z[0]}</option>`).join('')}</select>`).join('')
+if(APP_URL){const a=document.createElement('a');a.className='btn';a.href=APP_URL;a.textContent='Open the app';$('appLink').append(a)}else $('appLink').innerHTML='<span class="wait">Coming soon</span>'
+$('menu').innerHTML=B.filter(b=>P[b.k]).map(b=>`<article><div class="ph">${car(b.k,b.n)}</div><h3>${b.n}</h3><p>${b.d}</p><div class="row"><span>From $${b.p}</span><button class="pick" data-b="${b.k}" aria-label="Order ${b.n}">Order this</button></div></article>`).join('')
 $('bakeBox').innerHTML=B.map((b,i)=>`<label><input type="radio" name="bake" id="bake-${b.k}" value="${i}" ${i?'':'checked'}>${b.n}</label>`).join('')
 $('sizeBox').innerHTML=[0,1,2].map(i=>`<label><input type="radio" name="size" id="size-${i}" value="${i}" ${i==1?'checked':''}><span></span><small></small></label>`).join('')
 $('frostBox').innerHTML=F.map((f,i)=>`<label><input type="radio" name="frost" id="cream-${i}" value="${i}" ${i?'':'checked'}>${f[0]}</label>`).join('')
 $('topBox').innerHTML=T.map((t,i)=>`<label><input type="checkbox" id="extra-${i}" ${i?'':'checked'}>${t[0]}<small>+$${t[1]}</small></label>`).join('')
+
+document.querySelectorAll('.car.many').forEach(c=>{
+ const t=c.querySelector('.track'),n=t.children.length,at=()=>Math.round(t.scrollLeft/t.clientWidth);let goal=0,wait
+ const go=d=>{goal=(goal+d+n)%n;t.scrollTo({left:goal*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ c.querySelector('.prev').onclick=()=>go(-1);c.querySelector('.next').onclick=()=>go(1);t.onclick=()=>go(1)
+ c.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}}
+ t.onscroll=()=>{const s=`${at()+1} of ${n}`,o=c.querySelector('.count');if(o.textContent!=s)o.textContent=s;clearTimeout(wait);wait=setTimeout(()=>goal=at(),150)}})
 
 const on=n=>+document.querySelector(`[name=${n}]:checked`).value
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`)
@@ -155,19 +200,20 @@ ${ring.sort((a,b)=>a[0]-b[0]).map(e=>e[1]).join('')}<text transform="translate(2
 let req='',shown=''
 function show(){
  const b=B[on('bake')],z=b.s[on('size')],isCake=b.f!=null,tops=T.map((_,i)=>$('extra-'+i).checked),msg=$('msg').value.trim(),del=$('get-1').checked
- $('cakeOnly').hidden=!isCake
+ const isBox=b.k=='box',box=[0,1,2].map(i=>+$('slice-'+i).value)
+ $('cakeOnly').hidden=!isCake;$('boxOnly').hidden=!isBox
  document.querySelectorAll('#sizeBox label').forEach((l,i)=>{l.children[1].textContent=b.s[i][0];l.children[2].textContent=`${b.s[i][1]}, $${b.p+b.s[i][2]}`})
  const L=[[`${b.n}, ${z[0]}`,b.p+z[2]]]
  if(isCake)T.forEach((t,i)=>tops[i]&&L.push(t))
  if(del)L.push(['Local delivery',12])
  const sum=L.reduce((a,l)=>a+l[1],0)
  $('sum').innerHTML=L.map(l=>`<dt>${l[0]}</dt><dd>$${l[1]}</dd>`).join('');$('total').textContent='$'+sum
- $('pic').innerHTML=isCake?draw(on('frost'),tops,msg,on('size')):b.i?pic(b):brownie
- req=[`Order request: ${b.n}`,`Size: ${z[0]} (${z[1].toLowerCase()})`,isCake&&`Buttercream: ${F[on('frost')][0]}`,isCake&&`Extras: ${T.filter((_,i)=>tops[i]).map(t=>t[0]).join(', ')||'None'}`,isCake&&`Words on top: ${msg||'None'}`,`${del?'Local delivery':'Pickup'}: ${$('date').value?nice($('date').value):'date not set'}`,`Allergies: ${$('allergy').value.trim()||'None given'}`,$('notes').value.trim()&&`Notes: ${$('notes').value.trim()}`,`From: ${$('who').value.trim()}, ${$('reach').value.trim()}`,`Estimate: $${sum}`].filter(Boolean).join('\n')
+ $('pic').innerHTML=isCake?draw(on('frost'),tops,msg,on('size')):isBox?boxArt(box):b.i?pic(b):brownie
+ req=[`Order request: ${b.n}`,`Size: ${z[0]} (${z[1].toLowerCase()})`,isBox&&`Slices in each box: ${box.map(i=>Z[i][0]).join('; ')}`,isCake&&`Buttercream: ${F[on('frost')][0]}`,isCake&&`Extras: ${T.filter((_,i)=>tops[i]).map(t=>t[0]).join(', ')||'None'}`,isCake&&`Words on top: ${msg||'None'}`,`${del?'Local delivery':'Pickup'}: ${$('date').value?nice($('date').value):'date not set'}`,`Allergies: ${$('allergy').value.trim()||'None given'}`,$('notes').value.trim()&&`Notes: ${$('notes').value.trim()}`,`From: ${$('who').value.trim()}, ${$('reach').value.trim()}`,`Estimate: $${sum}`].filter(Boolean).join('\n')
  if(req!==shown)$('done').hidden=true}
 function preset(){const b=B[on('bake')];$('size-'+(b.f==null?0:1)).checked=true;if(b.f==null)return;$('cream-'+b.f).checked=true;T.forEach((_,i)=>$('extra-'+i).checked=b.t.includes(i))}
 $('form').addEventListener('input',e=>{if(e.target.name=='bake')preset();show()})
-$('menu').addEventListener('click',e=>{const p=e.target.closest('.pick');if(!p)return;const r=$('bake-'+p.dataset.b);r.checked=true;r.dispatchEvent(new Event('input',{bubbles:true}));$('order').scrollIntoView();r.focus({preventScroll:true})})
+document.addEventListener('click',e=>{const p=e.target.closest('[data-b]');if(!p)return;const r=$('bake-'+p.dataset.b);r.checked=true;r.dispatchEvent(new Event('input',{bubbles:true}));$('order').scrollIntoView();r.focus({preventScroll:true})})
 $('form').addEventListener('submit',e=>{e.preventDefault();show();shown=req;$('text').textContent=req;$('copy').textContent='Copy request';$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'nearest'})})
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(req);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('text'));$('copy').textContent='Selected: press copy on your keyboard'}})
 show()
