@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cognitive Singularities</title>
 <meta name="description" content="We take product ideas from concept to something people pay for: research, pricing, design, prototype, production, and AI when it matters.">
-<meta name="claude:search" content="A short company website prototype built around one diagram: nine questions in connected bubbles that lead from a product idea to a product people pay for. Visitors tap a question to read the answer, then book a call. Marigold and plum colours.">
+<meta name="claude:search" content="A short company website prototype built around one diagram: nine questions in connected bubbles that lead from a product idea to a product people pay for. Visitors tap a question to read the answer, see a worked example and how custom Claude skills automate research, then book a call. Marigold and plum colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,19 @@ svg{display:block;width:100vw;margin-left:calc(-1*var(--side));height:clamp(84px
 #panel h3{grid-column:1/-1;font-size:clamp(20px,2vw,25px)}#panel b{display:block}
 /* proof */
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px;margin-top:24px}.proof b{display:block;font-size:20px;line-height:1.3}
-.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:30px;padding-top:26px;border-top:3px solid var(--plum)}
+#skills{background:var(--pale)}.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:30px;padding-top:26px;border-top:3px solid var(--plum)}
+/* skills, example, first-run path */
+.skills{position:relative;display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr)) 150px;gap:14px 22px;margin-top:28px;align-items:stretch}
+.skills::before{content:"";position:absolute;left:40px;right:40px;top:calc(50% - 2px);height:5px;background:var(--red)}
+.skills .cap{margin:0;grid-row:1/3;align-self:center;min-height:120px}.skills .cap.end{grid-column:4;grid-row:1/3}
+.skill{position:relative;background:#fff;border:3px solid var(--plum);border-radius:26px;padding:16px 22px}.skill b{display:block;font-size:19px;line-height:1.25}
+#skills>p{margin-top:10px;max-width:68ch}#skills>.skills+p{margin-top:22px}
+#story{background:var(--sun)}#story>p{margin-top:8px}
+.tale{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
+.tale::before{content:"";position:absolute;left:0;right:0;top:9px;height:5px;background:var(--red)}
+.tale li{position:relative;padding-top:36px}.tale li::before{content:"";position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:#fff;border:5px solid var(--red)}
+.tale b{display:block;font-size:20px;line-height:1.3}
+.tale.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 /* contact */
 #talk{background:var(--plum);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(28px,5vw,72px)}#talk p{margin-top:12px}
 form{background:#fff;color:var(--plum);border-radius:16px;padding:clamp(18px,2.4vw,28px);display:grid;gap:12px}
@@ -52,9 +64,15 @@ header a:not(.logo):not(.btn){display:none}
 .q{min-height:80px;border-radius:30px;font-size:15.5px;padding:8px}
 #panel{order:0;margin:0;grid-template-columns:minmax(0,1fr);font-size:16px}
 #talk{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;font-size:15px;line-height:1.4}.proof b{font-size:18px}.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+.skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:20px}.skills::before{left:calc(50% - 2px);right:auto;width:5px;top:20px;height:auto;bottom:20px}
+.skills .cap,.skills .cap.end{grid-column:1/-1;grid-row:auto;justify-self:center;min-height:48px}
+.skill{padding:12px 13px;border-radius:20px;font-size:15px;line-height:1.38}.skill b{font-size:16.5px;margin-bottom:3px}
+.tale,.tale.five{grid-template-columns:minmax(0,1fr);gap:14px;font-size:16px;margin-top:20px}.tale::before{left:9px;right:auto;width:5px;top:8px;height:auto;bottom:30px}
+.tale li{padding:0 0 0 38px}.tale b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header><a class="logo" href="#top">Cognitive Singularities</a><a href="#how">How it works</a><a href="#proof">Our work</a><a class="btn" href="#talk">Book a call</a></header>
+<header><a class="logo" href="#top">Cognitive Singularities</a><a href="#how">How it works</a><a href="#skills">Claude skills</a><a href="#proof">Our work</a><a href="developer-tools.html">Developer tools</a><a class="btn" href="#talk">Book a call</a></header>
 <main>
 <section class="band hero" id="top"><h1>Turn your product idea into something people pay for</h1>
 <p>Research, pricing, design, engineering and AI, joined up in one path from concept to production.</p><a class="btn" href="#how">See the path</a>
@@ -67,12 +85,21 @@ header a:not(.logo):not(.btn){display:none}
 <div class="stage"><h3>Run it</h3><div><button class="q" id="auto">What can AI automate?</button><button class="q" id="team">Can my team do this?</button></div></div>
 <div class="cap end">A product people pay for</div>
 <div id="panel" role="region" aria-live="polite" aria-label="Answer"></div></div></section>
+<section class="band" id="story"><h2>One idea, from start to finish</h2><p>A made-up example: an app that helps physical therapy clinics cut missed visits.</p>
+<ul class="tale"><li><b>Prove it</b>We interview 12 clinics. Missed visits cost them real money, and 6 pay up front for a pilot.</li><li><b>Shape it</b>Clinics ask for more reminders. But patients aren’t forgetting: they quit once the pain eases. So we design a week-three progress check.</li><li><b>Build it</b>A pilot runs in 3 clinics. A simple rule spots likely no-shows, so there’s no AI model yet.</li><li><b>Run it</b>Claude skills sort patient feedback every week. A year of visit data makes a model worth testing.</li></ul></section>
+<section class="band" id="skills"><h2>Claude skills that do research the way we do</h2><p>A Claude skill is a set of expert instructions Claude follows every time. We design yours from the proprietary skill set behind our training, so your team can automate research and analysis without lowering the standard.</p>
+<div class="skills"><div class="cap">Interviews, surveys and usage data</div>
+<div class="skill"><b>Plan the study</b>Turns a product decision into questions that don’t lead people.</div>
+<div class="skill"><b>Find the themes</b>Groups what people said, and ties each finding to a quote.</div>
+<div class="skill"><b>Read the numbers</b>Analyzes surveys and usage, and says how sure it is.</div>
+<div class="skill"><b>Challenge the result</b>Looks for bias, weak evidence and other explanations.</div>
+<div class="cap end">Findings your team can act on</div></div><p>We tune each skill to your product, test it against research done by hand, and teach your team to run it. A person approves every finding.</p></section>
 <section class="band" id="proof"><h2>Where we’ve done this</h2>
 <ul class="proof"><li><b>Amazon AWS</b>Product-market fit research on Bedrock</li><li><b>Meta</b>Early usability research on Horizon Worlds</li><li><b>EarnIn</b>Customer needs for a cash advance product</li><li><b>Schwab</b>Market validation for gifting stock bundles</li><li><b>Feedzai</b>User journeys for fraud analysts’ tools</li><li><b>Nexon</b>Feature and usability tests for MapleStory mobile</li></ul>
 <div class="team"><p><b>Satyugjit Virk, PhD</b><br>Leads the work. Researcher and designer with a PhD in educational psychology from Columbia’s Teachers College.</p><p><b>Bernadette A. Bohan</b><br>UX and AI strategist with over ten years in research, including roles at Google, Microsoft and Deloitte.</p></div></section>
 <section class="band" id="talk"><div><h2>What’s your idea?</h2><p>One sentence is enough. We’ll talk through what to prove first.</p></div>
 <form id="contact"><div><label for="about">Your idea</label><textarea id="about"></textarea></div><div><label for="name">Name</label><input id="name" autocomplete="name" required></div><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div><button class="btn">Book a call</button><p id="sent" role="status">Prototype: this form isn’t connected yet.</p></form></section>
-</main><footer>© Cognitive Efficiency, Inc. 2026</footer>
+</main><footer>© Cognitive Efficiency, Inc. 2026 · <a href="developer-tools.html">For developer tools</a></footer>
 <script>{
 const $=i=>document.getElementById(i);
 const A={
