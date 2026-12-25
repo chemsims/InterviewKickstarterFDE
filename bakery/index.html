@@ -63,21 +63,27 @@ footer{background:var(--pink);padding-block:48px}footer .in{display:flex;flex-wr
 .panel{background:var(--pink);border-radius:40px 24px 46px 22px/24px 44px 22px 48px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .panel p,.panel li{color:#5b3f36}.panel li{border-bottom:1.5px dashed #d9a79e;padding:8px 0}.panel ul{margin:14px 0}.panel li b{color:var(--ink)}.panel .row{margin-top:16px}#sliced{padding-top:0}
 select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;border-radius:10px;background:#fff;color:var(--ink);font:16px "Helvetica Neue",Helvetica,Arial,sans-serif}.trio{display:grid;gap:10px}
-#app{padding-top:0}#app .in{border:1.5px dashed var(--ink);border-radius:26px 14px 30px 16px/16px 30px 14px 26px;padding:26px clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.wait{border:2px solid var(--line);border-radius:var(--rough);padding:9px 20px;font-weight:700}
+#app{padding-top:0}.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}.apps>div{border:1.5px dashed var(--ink);border-radius:26px 14px 30px 16px/16px 30px 14px 26px;padding:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.apps [data-ic] svg{margin:0}.apps h3{margin-right:auto}
+.warm{grid-column:1/-1;background:#fff;border:1.5px solid var(--ink);border-radius:26px 14px 30px 16px/16px 30px 14px 26px;padding:clamp(22px,3vw,36px)}.warm>p{max-width:70ch;margin-top:10px}.warm ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.warm li{border-top:1.5px solid var(--ink);padding-top:10px}.warm li b{display:block;color:var(--ink)}
+.wait{border:2px solid var(--line);border-radius:var(--rough);padding:9px 20px;font-weight:700}
 [data-ic]{color:var(--ink)}[data-ic] svg{display:block;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}[data-ic]:not(.disc) svg{width:44px;height:44px;margin-bottom:14px}
 [data-ic] .r{stroke:var(--red)}.m{transform-box:fill-box;transform-origin:50% 50%}
 .play .m{animation:var(--k) 1.8s ease-in-out .3s 2}
 .sway{--k:sway;transform-origin:50% 0}.turn{--k:turn}.tick{--k:tick;transform-origin:0 100%}.puff{--k:puff;transform-origin:50% 100%}.beat{--k:beat}.steam{--k:steam}.flame{--k:flame;transform-origin:50% 100%}.rock{--k:rock}.trace{--k:trace;stroke-dasharray:1}
+.hop,.jig,.heart{transform-box:fill-box;transform-origin:50% 100%}.heart{transform-origin:50% 50%}
+.toon.play .hop{animation:hop .75s ease-in-out calc(var(--i)*1s) both}.toon.play .jig{animation:jig .9s ease-in-out both}.toon.play .heart{animation:beat 1.1s ease-in-out .7s both}
+@keyframes hop{35%{transform:translateY(var(--up)) rotate(-4deg)}70%{transform:scale(1.05,.93)}}@keyframes jig{25%{transform:scale(1.03,.95)}55%{transform:scale(.98,1.03)}80%{transform:scale(1.01,.99)}}
 @keyframes sway{25%{transform:rotate(9deg)}70%{transform:rotate(-7deg)}}@keyframes turn{to{transform:rotate(72deg)}}@keyframes tick{70%,to{transform:rotate(360deg)}}@keyframes puff{0%{transform:scale(0)}50%{transform:scale(1.12)}}
 @keyframes beat{20%,60%{transform:scale(1.2)}40%{transform:scale(1)}}@keyframes steam{0%{opacity:0;transform:translateY(5px)}50%{opacity:1}to{transform:none}}@keyframes flame{25%{transform:scale(.8,1.2) rotate(5deg)}60%{transform:scale(1.1,.85) rotate(-5deg)}}@keyframes rock{25%{transform:rotate(-12deg)}65%{transform:rotate(10deg)}}@keyframes trace{0%{stroke-dashoffset:1}70%,to{stroke-dashoffset:0}}
 @media(max-width:860px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.menu article,.menu article:nth-child(-n+2){grid-column:span 3}.menu .ph,article:nth-child(-n+2) .ph{aspect-ratio:1}.menu article:last-child{grid-column:span 6}.menu article:last-child .ph{aspect-ratio:2}}
 @media(max-width:680px){.panel,.build,.two,.butter .in{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:600px){nav a:not(.btn){display:none}.hero{grid-template-columns:minmax(0,1fr);padding-top:14px}.shot{padding:8px}.d1{left:0}.d2{right:0}}
+@media(max-width:560px){.apps,.warm ol{grid-template-columns:minmax(0,1fr)}.warm ol{gap:14px}}
 @media(max-width:480px){.menu article,.menu article:nth-child(-n+2),.menu article:last-child{grid-column:span 6}.menu{gap:40px}.qs{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header>
-<nav aria-label="Main"><b>Baked by Sat</b><a href="#bakes">Bakes</a><a href="#sliced">Slice box</a><a href="#buttercream">Buttercream</a><a href="#app">App</a><a href="#questions">Questions</a><a class="btn" href="#order">Order</a></nav>
+<nav aria-label="Main"><b>Baked by Sat</b><a href="#bakes">Bakes</a><a href="#sliced">Slice box</a><a href="#buttercream">Buttercream</a><a href="#app">Apps</a><a href="#questions">Questions</a><a class="btn" href="#order">Order</a></nav>
 <div class="hero"><div><h1>Rustic cakes, made fresh at home</h1>
 <p>Fresh ingredients, fresh buttercream and swirls that are never quite the same twice.</p><a class="btn" href="#order">Order a bake</a></div>
 <div class="shot"><div id="heroCar"></div>
@@ -96,7 +102,9 @@ select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;bo
 <div><div data-ic="whisk"></div><h2>Fresh buttercream is softer. That's the point.</h2>
 <div class="vs"><div><h3>Many store icings</h3><ul><li>Often made with shortening</li><li>Emulsifiers added for stability</li><li>Firmer, so they hold for days</li></ul></div>
 <div><h3>Mine</h3><ul><li>Made fresh for your order</li><li>Different, homemade ingredients</li><li>Soft, swirly and spreadable</li></ul></div></div>
-<p>The trade-off: soft buttercream doesn't like heat. Keep your cake cool and out of the sun until it's time to eat.</p></div></div></section>
+<p>The trade-off: it's sensitive to temperature, so please read the note below.</p></div>
+<div class="warm"><div data-ic="temp"></div><h2>Very important: serve it at room temperature</h2><p>Straight from the fridge, homemade buttercream is cold and firm. Let it soften and it turns fully creamy, the way it's meant to taste.</p>
+<ol><li><b>Keep it in the fridge</b>Store it cold, away from sun and heat.</li><li><b>Take it out early</b>About 1 to 2 hours for a whole cake, less for slices.</li><li><b>Eat it soft</b>It's ready when the buttercream gives to a gentle touch.</li></ol></div></div></section>
 
 <section id="order"><div class="in"><div data-ic="oven"></div><h2>Order a bake</h2><p>Pick what you'd like and see an estimate. You pay nothing until the date and price are confirmed.</p>
 <form class="build" id="form"><div>
@@ -117,7 +125,7 @@ select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;bo
 </div>
 <aside><div id="pic"></div><dl id="sum"></dl><div class="tot" aria-live="polite"><span>Estimate</span><b id="total"></b></div>
 <button class="btn">Review my request</button>
-<div id="done" tabindex="-1" hidden><h3>Your request is ready</h3><p>It hasn't been sent: this prototype has no inbox yet. Copy it to share.</p><pre id="text"></pre><button type="button" class="btn" id="copy">Copy request</button></div></aside>
+<div id="done" tabindex="-1" hidden><h3>Your request is ready</h3><p>It hasn't been sent: this prototype has no inbox yet. Copy it to share.</p><pre id="text"></pre><p id="soft" style="margin-bottom:14px"><b>Remember:</b> let the buttercream come to room temperature before you eat it.</p><button type="button" class="btn" id="copy">Copy request</button></div></aside>
 </form></div></section>
 
 <section id="questions"><div class="in"><h2>Good to know</h2><div class="qs">
@@ -126,13 +134,13 @@ select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;bo
 <div><div data-ic="nut"></div><h3>What about allergies?</h3><p>This kitchen uses pecans, so nothing can be promised nut-free. Ask for ingredients before you confirm.</p></div>
 <div><div data-ic="swirl"></div><h3>Will it match the photo?</h3><p>Close, not identical. It's homemade, so every swirl is different.</p></div>
 </div></div></section>
-<section id="app"><div class="in"><div><div data-ic="phone"></div><h2>My baking app</h2><p>I'm working on a baking app. The link will be right here.</p></div><div id="appLink"></div></div></section>
+<section id="app"><div class="in"><h2>More from my kitchen</h2><p>Two apps I'm working on.</p><div class="apps" id="apps"></div></div></section>
 </main>
 <footer><div class="in"><div><div data-ic="candle"></div><h2>Save me a slice?</h2></div><a class="btn" href="#order">Order a bake</a><p>hello@example.com<br>(555) 010-0142</p>
 <p class="note">Prototype: prices, sizes, policies and contact details on this page are samples.</p></div></footer>
 <script>{
-// Paste the baking app's web address between the quotes to turn on the button.
-const APP_URL=''
+// Paste each app's web address between the url quotes to turn on its button.
+const APPS=[{name:'Baking app',icon:'phone',url:''},{name:'Baking lab',icon:'flask',url:''}]
 const $=i=>document.getElementById(i),LEAD=5
 // Thin line icons. The part with class m makes one small movement.
 const I={
@@ -146,13 +154,15 @@ bag:'<path d="M18 3c4 2 8 2 12 0-2 3-2 4 0 7 8 3 9 9 5 14l-8 9h-6l-8-9c-4-5-3-11
 nut:'<g class="m rock"><path d="M24 5C36 9 38 35 24 43 10 35 12 9 24 5Z"/><path class="r" d="M24 11v26M18 16c2 5 2 11 0 17M30 16c-2 5-2 11 0 17"/></g>',
 swirl:'<path d="M11 31h26l-4 13H15ZM20 31l1 13M28 31l-1 13"/><path class="m trace r" pathLength="1" d="M11 31C4 29 6 21 13 21 12 15 16 13 20 13 20 9 24 8 24 4 29 7 29 10 28 13 32 13 36 15 35 21 42 21 44 29 37 31M13 21c6 2 12 1 17-2M20 13c3 1 5 1 8 0"/>',
 phone:'<rect x="13" y="4" width="22" height="40" rx="4"/><path d="M22 39h4"/><path class="m beat r" d="M24 28C16 23 17 16 21 16 23 16 24 18 24 19 24 18 25 16 27 16 31 16 32 23 24 28Z"/>',
+flask:'<path d="M18 4h12M20 4v13L8 38c-2 4 0 6 4 6h24c4 0 6-2 4-6L28 17V4M13 30h22"/><path class="m steam r" d="M20 38a1.500 1.500 0 1 0 .1 0M28 34a2 2 0 1 0 .1 0M25 25a1 1 0 1 0 .1 0"/>',
+temp:'<path d="M19 30V9a5 5 0 0 1 10 0v21a9 9 0 1 1-10 0ZM34 10h5M34 17h3M34 24h5"/><path class="m puff r" d="M24 16v18M24 34a3.500 3.500 0 1 0 .1 0"/>',
 candle:'<path d="M6 25L38 17 43 25V43H6ZM6 25H43M6 34H43M26 20v-7"/><path class="m flame r" d="M26 12C22 9 25 6 26 3 28 6 30 9 26 12Z"/>'}
+$('apps').innerHTML=APPS.map(a=>`<div><span data-ic="${a.icon}"></span><h3>${a.name}</h3>${a.url?`<a class="btn" href="${a.url}">Open</a>`:'<span class="wait">Coming soon</span>'}</div>`).join('')
 const icons=[...document.querySelectorAll('[data-ic]')]
 icons.forEach(e=>{e.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${I[e.dataset.ic]}</svg>`
- e.addEventListener('animationend',()=>e.classList.remove('play'));e.addEventListener('pointerenter',()=>e.classList.add('play'))})
-const seen=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('play')),{threshold:.6});icons.forEach(e=>seen.observe(e))
+})
 const cake=[['6 inch','Serves 8',0],['8 inch','Serves 14',18],['10 inch','Serves 24',40]]
-const brownie='<svg viewBox="0 0 200 130" role="img" aria-label="Drawing of three brownies"><g stroke="#2c1a14" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">'+[[14,62],[98,66],[56,16]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M2 18L4 47 57 56 56 27Z" fill="#5a2f20"/><path d="M56 27L57 56 86 42 85 13Z" fill="#43210f"/><path d="M2 18C12 12 22 7 32 3 50 5 70 8 85 13 76 19 66 23 56 27 38 25 20 22 2 18Z" fill="#8a4c33"/><path d="M26 14l9-3 7 5 10-4M54 20l7-5" fill="none" stroke-width="2"/></g>`).join('')+'</g></svg>'
+const brownie='<svg viewBox="0 0 200 130" role="img" aria-label="Drawing of three brownies"><g stroke="#2c1a14" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">'+[[14,62],[98,66],[56,16]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="hop" style="--i:${i*.18};--up:-12px"><path d="M2 18L4 47 57 56 56 27Z" fill="#5a2f20"/><path d="M56 27L57 56 86 42 85 13Z" fill="#43210f"/><path d="M2 18C12 12 22 7 32 3 50 5 70 8 85 13 76 19 66 23 56 27 38 25 20 22 2 18Z" fill="#8a4c33"/><path d="M26 14l9-3 7 5 10-4M54 20l7-5" fill="none" stroke-width="1.5"/></g></g>`).join('')+'</g></svg>'
 const B=[
 {k:'strawberry',n:'Strawberry cake',i:'strawberry',p:58,s:cake,f:0,t:[0],d:'With lemon and strawberry frosting, and fresh fruit on top. Pictured with chocolate layers inside.',a:'Cut cake with pink strawberry frosting, fresh strawberries and dark chocolate layers'},
 {k:'chocolate',n:'Moist chocolate cake',i:'chocolate',p:54,s:cake,f:3,t:[],d:'Chocolate cake, chocolate buttercream, big messy swirls. Nothing else needed.',a:'Round cake covered in rough swirls of chocolate buttercream'},
@@ -175,16 +185,15 @@ const pic=b=>b.i?`<img src="img/${b.i}.jpg" alt="${b.a}">`:`<div class="soon">${
 
 // Slice flavors: [name, cake color, cake crumb color, frosting color, topping]
 const Z=[['Chocolate with lemon','#6b3524','#4b2214','#ffe066','lemon'],['Chocolate with vanilla','#6b3524','#4b2214','#fff4dc',''],['Vanilla with chocolate','#f6dc9c','#dcb767','#7a4431',''],['Chocolate with chocolate','#6b3524','#4b2214','#8a503b',''],['Chocolate with peppermint (winter)','#6b3524','#4b2214','#fffaf4','mint']]
-const slice=(x,z)=>{const[,c,d,f,t]=Z[z]
- return `<g transform="translate(${x} 34)"><path d="M0 34L92 48 90 126 2 112Z" fill="${c}"/><path d="M1 68L91 82 91 95 1 81Z" fill="${f}"/><path d="M12 53h.1M34 60h.1M58 61h.1M76 70h.1M20 97h.1M44 103h.1M70 111h.1" stroke="${d}" stroke-width="5"/><path d="M0 34C22 18 46 6 66 1 84 8 94 24 92 48 90 62 78 62 76 52 68 62 58 58 56 49 48 60 38 54 36 44 28 54 18 50 17 41 10 48 1 44 0 34Z" fill="${f}"/>${t=='lemon'?'<g transform="translate(58 25)" stroke-width="2"><ellipse rx="15" ry="9" fill="#ffc52e"/><ellipse rx="10" ry="5.5" fill="#fff6c9" stroke="none"/><path d="M-9 0H9M-5-4L5 4M5-4L-5 4"/></g>':t=='mint'?'<g stroke-width="2"><path d="M42 23l18-8 4 8-18 8z" fill="#fff"/><path d="M48 21l5 8M55 17l5 8" stroke="#e8394d" stroke-width="4"/><path d="M68 33l10 3-3 6-9-3z" fill="#e8394d"/></g>':`<path d="M30 29q14-14 30-13M56 34q10-6 18-2" fill="none" stroke-width="2" opacity=".55"/>`}</g>`}
-const boxArt=a=>`<svg viewBox="0 0 400 235" role="img" aria-label="Drawing of a box with three cake slices: ${a.map(i=>Z[i][0]).join(', ')}" style="display:block;width:100%"><g stroke="#2c1a14" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M34 22Q200 10 366 20L378 128 22 130Z" fill="#c98f5c"/><path d="M48 34Q200 24 352 32L360 122 40 124Z" fill="#fff"/>${slice(42,a[0])}${slice(154,a[1])}${slice(266,a[2])}<path d="M14 130Q200 138 386 128L372 216Q200 226 28 218Z" fill="#dba974"/><path d="M200 196C176 180 178 160 190 160 196 160 200 166 200 169 200 166 205 160 211 160 223 161 223 181 200 196Z" fill="#e8394d"/><path d="M34 146l4 54M366 145l-5 54" stroke-width="2" opacity=".5"/></g></svg>`
+const slice=(x,z,i)=>{const[,c,d,f,t]=Z[z]
+ return `<g transform="translate(${x} 34)"><g class="hop" style="--i:${i*.2};--up:-20px"><path d="M0 34L92 48 90 126 2 112Z" fill="${c}"/><path d="M1 68L91 82 91 95 1 81Z" fill="${f}"/><path d="M12 53h.1M34 60h.1M58 61h.1M76 70h.1M20 97h.1M44 103h.1M70 111h.1" stroke="${d}" stroke-width="5"/><path d="M0 34C22 18 46 6 66 1 84 8 94 24 92 48 90 62 78 62 76 52 68 62 58 58 56 49 48 60 38 54 36 44 28 54 18 50 17 41 10 48 1 44 0 34Z" fill="${f}"/>${t=='lemon'?'<g transform="translate(58 25)" stroke-width="2"><ellipse rx="15" ry="9" fill="#ffc52e"/><ellipse rx="10" ry="5.5" fill="#fff6c9" stroke="none"/><path d="M-9 0H9M-5-4L5 4M5-4L-5 4"/></g>':t=='mint'?'<g stroke-width="2"><path d="M42 23l18-8 4 8-18 8z" fill="#fff"/><path d="M48 21l5 8M55 17l5 8" stroke="#e8394d" stroke-width="4"/><path d="M68 33l10 3-3 6-9-3z" fill="#e8394d"/></g>':`<path d="M30 29q14-14 30-13M56 34q10-6 18-2" fill="none" stroke-width="1.5" opacity=".55"/>`}</g></g>`}
+const boxArt=a=>`<svg viewBox="0 0 400 235" role="img" aria-label="Drawing of a box with three cake slices: ${a.map(i=>Z[i][0]).join(', ')}" style="display:block;width:100%"><g stroke="#2c1a14" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M34 22Q200 10 366 20L378 128 22 130Z" fill="#c98f5c"/><path d="M48 34Q200 24 352 32L360 122 40 124Z" fill="#fff"/>${slice(42,a[0],0)}${slice(154,a[1],1)}${slice(266,a[2],2)}<path d="M14 130Q200 138 386 128L372 216Q200 226 28 218Z" fill="#dba974"/><path class="heart" d="M200 196C176 180 178 160 190 160 196 160 200 166 200 169 200 166 205 160 211 160 223 161 223 181 200 196Z" fill="#e8394d"/><path d="M34 146l4 54M366 145l-5 54" stroke-width="2" opacity=".5"/></g></svg>`
 const arrow=d=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
 const car=(k,label)=>{const p=P[k],many=p.length>1
  return `<div class="car ${many?'many':''}" role="group" aria-roledescription="carousel" aria-label="${label} photos"><div class="track" ${many?'tabindex="0"':''}>${p.map(([f,a],i)=>`<img src="img/${f}.jpg" alt="${a}" ${k=='top'&&!i?'':'loading="lazy"'}>`).join('')||pic({})}</div>${many?`<button type="button" class="prev" aria-label="Previous ${label} photo">${arrow('M12 4L6 10l6 6')}</button><button type="button" class="next" aria-label="Next ${label} photo">${arrow('M8 4l6 6-6 6')}</button><span class="count" aria-live="polite">1 of ${p.length}</span>`:''}</div>`}
 $('heroCar').innerHTML=car('top','Featured bake');$('creamCar').innerHTML=car('buttercream','Buttercream')
 $('boxArt').innerHTML=boxArt([0,1,2])
 $('trio').innerHTML=[0,1,2].map(i=>`<select id="slice-${i}" aria-label="Slice ${i+1}">${Z.map((z,j)=>`<option value="${j}" ${i==j?'selected':''}>${z[0]}</option>`).join('')}</select>`).join('')
-if(APP_URL){const a=document.createElement('a');a.className='btn';a.href=APP_URL;a.textContent='Open the app';$('appLink').append(a)}else $('appLink').innerHTML='<span class="wait">Coming soon</span>'
 $('menu').innerHTML=B.filter(b=>P[b.k]).map(b=>`<article><div class="ph">${car(b.k,b.n)}</div><h3>${b.n}</h3><p>${b.d}</p><div class="row"><span>From $${b.p}</span><button class="pick" data-b="${b.k}" aria-label="Order ${b.n}">Order this</button></div></article>`).join('')
 $('bakeBox').innerHTML=B.map((b,i)=>`<label><input type="radio" name="bake" id="bake-${b.k}" value="${i}" ${i?'':'checked'}>${b.n}</label>`).join('')
 $('sizeBox').innerHTML=[0,1,2].map(i=>`<label><input type="radio" name="size" id="size-${i}" value="${i}" ${i==1?'checked':''}><span></span><small></small></label>`).join('')
@@ -213,18 +222,18 @@ function draw(f,tops,msg,size){
   if(k===2)s+=g+'<ellipse rx="10" ry="6" fill="#a05c33"/><path d="M-7 0H7"/></g>'
   ring.push([v,s])}
  const L=200-r,R=200+r
- return `<svg viewBox="0 0 400 270" role="img" aria-label="Drawing of your cake"><g ${ink}><path d="M${L-26} ${y+h}C${L-20} ${y+h+q+22} ${R+22} ${y+h+q+20} ${R+26} ${y+h-2}C${R+10} ${y+h-34} ${L-12} ${y+h-34} ${L-26} ${y+h}Z" fill="#fff"/>
+ return `<svg viewBox="0 0 400 270" role="img" aria-label="Drawing of your cake"><g ${ink}><path d="M${L-26} ${y+h}C${L-20} ${y+h+q+22} ${R+22} ${y+h+q+20} ${R+26} ${y+h-2}C${R+10} ${y+h-34} ${L-12} ${y+h-34} ${L-26} ${y+h}Z" fill="#fff"/></g><g class="jig"><g ${ink}>
 <path d="M${L} ${y}C${L-5} ${y+34} ${L+4} ${y+66} ${L-2} ${y+h}C${L+22} ${y+h+q*1.32} ${R-20} ${y+h+q*1.3} ${R+2} ${y+h-2}C${R-5} ${y+62} ${R+5} ${y+36} ${R} ${y}Z" fill="${c}"/>
 <g stroke="${sh}" fill="none" stroke-width="4"><path d="M${L+12} ${y+40}q24 24 58 30M${L+92} ${y+q+22}q40 9 86-2M${R-66} ${y+68}q34-10 50-30M${L+14} ${y+76}q30 26 74 30M${200-10} ${y+q+48}q50 4 92-16"/></g>
 <path d="M${L} ${y}C${L+6} ${y-q*1.28} ${R-10} ${y-q*1.34} ${R} ${y}C${R-4} ${y+q*1.34} ${L+8} ${y+q*1.32} ${L} ${y}Z" fill="${c}"/></g>
 ${msg?'':`<path d="M${200-r*.45} ${y+8}q${r*.2}-26 ${r*.42}-12t${r*.42}-8M${200-r*.2} ${y+22}q${r*.25} 6 ${r*.5}-10" fill="none" stroke="${sh}" stroke-width="4" stroke-linecap="round"/>`}
-${ring.sort((a,b)=>a[0]-b[0]).map(e=>e[1]).join('')}<text transform="translate(200 ${y+8}) scale(1 .8)" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="${Math.min(34,(r-36)*3.1/Math.max(msg.length,3))}" fill="${gel}">${esc(msg)}</text></svg>`}
+${ring.sort((a,b)=>a[0]-b[0]).map((e,j)=>`<g class="hop" style="--i:${j*.05};--up:-9px">${e[1]}</g>`).join('')}<text transform="translate(200 ${y+8}) scale(1 .8)" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="${Math.min(34,(r-36)*3.1/Math.max(msg.length,3))}" fill="${gel}">${esc(msg)}</text></g></svg>`}
 
 let req='',shown=''
 function show(){
  const b=B[on('bake')],z=b.s[on('size')],isCake=b.f!=null,tops=T.map((_,i)=>$('extra-'+i).checked),msg=$('msg').value.trim(),del=$('get-1').checked
  const isBox=b.k=='box',box=[0,1,2].map(i=>+$('slice-'+i).value)
- $('cakeOnly').hidden=!isCake;$('boxOnly').hidden=!isBox
+ $('cakeOnly').hidden=!isCake;$('boxOnly').hidden=!isBox;$('soft').hidden=!isCake&&!isBox
  document.querySelectorAll('#sizeBox label').forEach((l,i)=>{l.children[1].textContent=b.s[i][0];l.children[2].textContent=`${b.s[i][1]}, $${b.p+b.s[i][2]}`})
  const L=[[`${b.n}, ${z[0]}`,b.p+z[2]]]
  if(isCake)T.forEach((t,i)=>tops[i]&&L.push(t))
@@ -240,6 +249,11 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-b]');if(!p
 $('form').addEventListener('submit',e=>{e.preventDefault();show();shown=req;$('text').textContent=req;$('copy').textContent='Copy request';$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'nearest'})})
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(req);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('text'));$('copy').textContent='Selected: press copy on your keyboard'}})
 show()
+// Icons and cartoons play once when they scroll into view, and again on hover or tap.
+const play=e=>{if(e.classList.contains('play'))return;e.classList.add('play');setTimeout(()=>e.classList.remove('play'),e.classList.contains('toon')?2400:4000)}
+const toons=[$('boxArt'),$('pic'),...document.querySelectorAll('.soon')];toons.forEach(e=>e.classList.add('toon'))
+const seen=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&play(x.target)),{threshold:.6})
+;[...icons,...toons].forEach(e=>{e.addEventListener('pointerenter',()=>play(e));seen.observe(e)})
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
