@@ -71,9 +71,13 @@ header a:not(.logo):not(.btn){display:none}
 .tale,.tale.five{grid-template-columns:minmax(0,1fr);gap:14px;font-size:16px;margin-top:20px}.tale::before{left:9px;right:auto;width:5px;top:8px;height:auto;bottom:30px}
 .tale li{padding:0 0 0 38px}.tale b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:1020px){header a:not(.logo):not(.btn){display:none}}
+@media(max-width:1100px){header a:not(.logo):not(.btn){display:none}}
+/* research methods */
+#methods>p{margin-top:8px;max-width:64ch}.methods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:28px}
+.methods svg{width:52px;height:52px;margin:0 0 10px;fill:none;stroke:var(--red);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.methods b{display:block;font-size:20px;line-height:1.25}.methods strong{display:block;margin:4px 0}.methods span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.methods{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}.methods li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;font-size:16px;line-height:1.35}.methods svg{width:42px;height:42px;grid-row:1/4}.methods b{font-size:18px}.methods strong{margin:1px 0;font-weight:500}.methods span{font-size:14.5px}}
 </style></head><body>
-<header><a class="logo" href="#top">Cognitive Singularities</a><a href="#how">How it works</a><a href="#skills">Claude skills</a><a href="#proof">Our work</a><a href="developer-tools.html">Developer tools</a><a href="edtech.html">EdTech</a><a class="btn" href="#talk">Book a call</a></header>
+<header><a class="logo" href="#top">Cognitive Singularities</a><a href="#how">How it works</a><a href="#methods">Methods</a><a href="#skills">Claude skills</a><a href="#proof">Our work</a><a href="developer-tools.html">Developer tools</a><a href="edtech.html">EdTech</a><a class="btn" href="#talk">Book a call</a></header>
 <main>
 <section class="band hero" id="top"><h1>Turn your product idea into something people pay for</h1>
 <p>Research, pricing, design, engineering and AI, joined up in one path from concept to production.</p><a class="btn" href="#how">See the path</a>
@@ -86,6 +90,13 @@ header a:not(.logo):not(.btn){display:none}
 <div class="stage"><h3>Run it</h3><div><button class="q" id="auto">What can AI automate?</button><button class="q" id="team">Can my team do this?</button></div></div>
 <div class="cap end">A product people pay for</div>
 <div id="panel" role="region" aria-live="polite" aria-label="Answer"></div></div></section>
+<section class="band" id="methods"><h2>Five research methods, one clear answer</h2><p>Each method answers a different question. We combine them, so one weak signal can’t fool you.</p>
+<ul class="methods"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H22l-9 8v-8H6zM14 17h20M14 24h13"/></svg><b>Interviews</b><strong>Why do people do this?</strong><span>Needs research, jobs to be done, usability tests</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V27h8v14M20 41V9h8v32M33 41V19h8v22M3 41h42"/></svg><b>Surveys</b><strong>How many people feel this way?</strong><span>Product-market fit, MaxDiff ranking, satisfaction</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h38L29 25v15l-10-5V25z"/></svg><b>Analytics</b><strong>What do people really do?</strong><span>Drop-off, engagement and retention</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40h42M5 38c11 0 11-29 19-29s8 29 19 29M24 9v31"/></svg><b>Statistics</b><strong>Is it real, or just luck?</strong><span>A/B tests, regression, sample size</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h16v16H6zM27 9h15v15H27zM10 27h15v15H10zM31 30h11v11H31z"/></svg><b>Design thinking</b><strong>What could we make instead?</strong><span>Workshops, sketches, concept tests</span></li>
+</ul></section>
 <section class="band" id="story"><h2>One idea, from start to finish</h2><p>A made-up example: an app that helps physical therapy clinics cut missed visits.</p>
 <ul class="tale"><li><b>Prove it</b>We interview 12 clinics. Missed visits cost them real money, and 6 pay up front for a pilot.</li><li><b>Shape it</b>Clinics ask for more reminders. But patients aren’t forgetting: they quit once the pain eases. So we design a week-three progress check.</li><li><b>Build it</b>A pilot runs in 3 clinics. A simple rule spots likely no-shows, so there’s no AI model yet.</li><li><b>Run it</b>Claude skills sort patient feedback every week. A year of visit data makes a model worth testing.</li></ul></section>
 <section class="band" id="skills"><h2>Claude skills that do research the way we do</h2><p>A Claude skill is a set of expert instructions Claude follows every time. We design yours from the proprietary skill set behind our training, so your team can automate research and analysis without lowering the standard.</p>
@@ -118,4 +129,5 @@ $("panel").innerHTML=`<h3>${h}</h3><p>${t}</p><p><b>You leave with</b>${g}</p>`;
 document.querySelectorAll(".q").forEach(b=>{b.setAttribute("aria-controls","panel");b.addEventListener("click",()=>{const y=b.getBoundingClientRect().top;show(b);scrollBy({top:b.getBoundingClientRect().top-y,behavior:"instant"})})});
 show($("users"));
 $("contact").addEventListener("submit",e=>{e.preventDefault();$("sent").textContent="Prototype: nothing was sent. On the live site, this would open your booking calendar."});
-}</script></body></html>
+}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
