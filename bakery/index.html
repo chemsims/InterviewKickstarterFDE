@@ -115,23 +115,24 @@ select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;bo
 <fieldset><legend>Simple extras</legend><div class="chips" id="topBox"></div><p class="hint">Decorations and piping are limited. These are the ones available.</p></fieldset>
 <div style="margin-bottom:28px"><label class="lab" for="msg">A few words on top</label><input id="msg" maxlength="16" autocomplete="off" placeholder="Optional, up to 16 characters"></div>
 </div>
+<fieldset id="brownieOnly"><legend>On top</legend><div class="chips"><label><input type="radio" name="topping" id="topping-0" value="0" checked>Plain</label><label><input type="radio" name="topping" id="topping-1" value="1">Peppermint buttercream<small>Winter, price to be confirmed</small></label></div></fieldset>
 <fieldset id="boxOnly"><legend>Your three slices</legend><div class="trio" id="trio"></div><p class="hint">Peppermint is for winter dates.</p></fieldset>
 <fieldset><legend>Getting it to you</legend><div class="chips"><label><input type="radio" name="get" id="get-0" value="Pickup" checked>Pickup<small>Free</small></label><label><input type="radio" name="get" id="get-1" value="Local delivery">Local delivery<small>+$12</small></label></div></fieldset>
 <div class="two"><div><label class="lab" for="date">Date needed</label><input type="date" id="date" required><p class="hint" id="early"></p></div>
-<div><label class="lab" for="allergy">Allergies or dietary needs</label><input id="allergy" placeholder="None"></div>
-<div><label class="lab" for="who">Your name</label><input id="who" required autocomplete="name"></div>
-<div><label class="lab" for="reach">Phone or email</label><input id="reach" required></div></div>
-<label class="lab" for="notes">Anything else?</label><textarea id="notes" rows="3"></textarea>
+<div><label class="lab" for="allergy">Allergies or dietary needs</label><input id="allergy" maxlength="200" placeholder="None"></div>
+<div><label class="lab" for="who">Your name</label><input id="who" maxlength="80" required autocomplete="name"></div>
+<div><label class="lab" for="reach">Phone or email</label><input id="reach" maxlength="120" required></div></div>
+<label class="lab" for="notes">Anything else?</label><textarea id="notes" maxlength="500" rows="3"></textarea>
 </div>
 <aside><div id="pic"></div><dl id="sum"></dl><div class="tot" aria-live="polite"><span>Estimate</span><b id="total"></b></div>
 <button class="btn">Review my request</button>
-<div id="done" tabindex="-1" hidden><h3>Your request is ready</h3><p>It hasn't been sent: this prototype has no inbox yet. Copy it to share.</p><pre id="text"></pre><p id="soft" style="margin-bottom:14px"><b>Remember:</b> let the buttercream come to room temperature before you eat it.</p><button type="button" class="btn" id="copy">Copy request</button></div></aside>
+<div id="done" tabindex="-1" hidden><h3>Your request is ready</h3><p id="how">It hasn't been sent: this prototype has no inbox yet. Copy it to share.</p><pre id="text"></pre><p id="soft" style="margin-bottom:14px"><b>Remember:</b> let the buttercream come to room temperature before you eat it.</p><a class="btn" id="send" target="_blank" rel="noopener" hidden>Continue to send</a> <button type="button" class="btn" id="copy">Copy request</button></div></aside>
 </form></div></section>
 
 <section id="questions"><div class="in"><h2>Good to know</h2><div class="qs">
 <div><div data-ic="clock"></div><h3>How much notice?</h3><p>At least 5 days, so everything can be made fresh for you.</p></div>
 <div><div data-ic="bag"></div><h3>Can you decorate it?</h3><p>A little. Fresh fruit, a piped border, pecans or a few words. No sculpted or themed cakes.</p></div>
-<div><div data-ic="nut"></div><h3>What about allergies?</h3><p>This kitchen uses pecans, so nothing can be promised nut-free. Ask for ingredients before you confirm.</p></div>
+<div><div data-ic="nut"></div><h3>What about allergies?</h3><p>This kitchen uses pecans and peanut butter chips, so nothing can be promised free of nuts or peanuts. Ask for ingredients before you confirm.</p></div>
 <div><div data-ic="swirl"></div><h3>Will it match the photo?</h3><p>Close, not identical. It's homemade, so every swirl is different.</p></div>
 </div></div></section>
 <section id="app"><div class="in"><h2>More from my kitchen</h2><p>Two apps I'm working on.</p><div class="apps" id="apps"></div></div></section>
@@ -141,6 +142,9 @@ select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;bo
 <script>{
 // Paste each app's web address between the url quotes to turn on its button.
 const APPS=[{name:'Baking app',icon:'phone',url:''},{name:'Baking lab',icon:'flask',url:''}]
+// Orders go to a private Google Form with one paragraph question. In the form choose "Pre-fill form",
+// type ORDER as the answer, copy the link and paste it here. Empty means customers can only copy their request.
+const ORDER_FORM=''
 const $=i=>document.getElementById(i),LEAD=5
 // Thin line icons. The part with class m makes one small movement.
 const I={
@@ -165,21 +169,21 @@ const cake=[['6 inch','Serves 8',0],['8 inch','Serves 14',18],['10 inch','Serves
 const brownie='<svg viewBox="0 0 200 130" role="img" aria-label="Drawing of three brownies"><g stroke="#2c1a14" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">'+[[14,62],[98,66],[56,16]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="hop" style="--i:${i*.18};--up:-12px"><path d="M2 18L4 47 57 56 56 27Z" fill="#5a2f20"/><path d="M56 27L57 56 86 42 85 13Z" fill="#43210f"/><path d="M2 18C12 12 22 7 32 3 50 5 70 8 85 13 76 19 66 23 56 27 38 25 20 22 2 18Z" fill="#8a4c33"/><path d="M26 14l9-3 7 5 10-4M54 20l7-5" fill="none" stroke-width="1.5"/></g></g>`).join('')+'</g></svg>'
 const B=[
 {k:'strawberry',n:'Strawberry cake',i:'strawberry',p:58,s:cake,f:0,t:[0],d:'With lemon and strawberry frosting, and fresh fruit on top. Pictured with chocolate layers inside.',a:'Cut cake with pink strawberry frosting, fresh strawberries and dark chocolate layers'},
-{k:'chocolate',n:'Moist chocolate cake',i:'chocolate',p:54,s:cake,f:3,t:[],d:'Chocolate cake, chocolate buttercream, big messy swirls. Peppermint buttercream in winter.',a:'Round cake covered in rough swirls of chocolate buttercream'},
+{k:'chocolate',n:'Moist chocolate cake',i:'chocolate',p:54,s:cake,f:3,t:[],d:'Chocolate cake, chocolate buttercream, big messy swirls. Nothing else needed.',a:'Round cake covered in rough swirls of chocolate buttercream'},
 {k:'carrot',n:'Carrot cake',i:'carrot',p:54,s:cake,f:4,t:[1,2],d:'Full of grated carrot, with creamy frosting and pecans.',a:'Cut carrot cake with white frosting and pecans'},
 {k:'pie',n:'Peach pie',i:'pie',p:32,s:[['1 pie','Serves 8',0],['2 pies','Serves 16',30],['3 pies','Serves 24',58]],d:'Peaches and lemon juice under a golden lattice crust.',a:'Peach pie with a golden lattice crust and one slice removed'},
-{k:'brownies',n:'Dark chocolate brownies',i:'brownies',p:20,s:[['16 brownies','One pan',0],['32 brownies','Two pans',18],['48 brownies','Three pans',34]],d:'Dark and fudgy, with a crackly top. Cut by hand.',a:'Pan of brownies with a crackly top, cut into 16 squares'},
+{k:'brownies',n:'Dark chocolate brownies',i:'brownies',p:20,s:[['16 brownies','One pan',0],['32 brownies','Two pans',18],['48 brownies','Three pans',34]],d:'Dark and fudgy, with a crackly top. In winter, add peppermint buttercream.',a:'Pan of brownies with a crackly top, cut into 16 squares'},
 {k:'box',n:'Slice box',p:18,s:[['1 box','3 slices',0],['2 boxes','6 slices',16],['4 boxes','12 slices',46]]}]
 // Photos for each carousel: [file name in img/, description]. Add a line here to add a photo.
 const P={
 top:[['hero','Tall cake in rough swirls of pink strawberry frosting, topped with strawberries and mango'],['chocolate','Round cake covered in chocolate buttercream'],['pie','Peach pie with a golden lattice crust'],['brownies','Pan of brownies with a crackly top'],['carrot','Cut carrot cake with pecans']],
 buttercream:[['buttercream-bowl','Bowl of freshly whipped chocolate buttercream'],['fill','Fresh white frosting spread over a chocolate layer, with pink strawberry frosting underneath'],['swirl-pink','Close-up of soft pink strawberry frosting'],['swirl-chocolate','Close-up of chocolate buttercream swirls']],
 strawberry:[['strawberry','Cut cake with pink strawberry frosting and dark chocolate layers'],['strawberry-whole','Whole pink cake topped with strawberries, mango and piped frosting'],['fill','Layers being stacked with white and pink frosting']],
-chocolate:[['chocolate','Round cake covered in rough swirls of chocolate buttercream'],['buttercream-bowl','Bowl of freshly whipped chocolate buttercream'],['peppermint','Chocolate cake with pale green peppermint frosting and peppermint bark']],
+chocolate:[['chocolate','Round cake covered in rough swirls of chocolate buttercream'],['buttercream-bowl','Bowl of freshly whipped chocolate buttercream']],
 carrot:[['carrot','Cut carrot cake with white frosting and pecans'],['carrot-inside','Close-up of the carrot-flecked layers']],
 pie:[['pie','Peach pie with a golden lattice crust and one slice removed'],['pie-half','Peach pie from above, half eaten']],
-brownies:[['brownies','Pan of brownies with a crackly top, cut into 16 squares'],['brownie-piece','One thick, fudgy brownie'],['brownie-pan','Glossy dark chocolate brownies in a parchment-lined pan']]}
-const F=[['Strawberry and lemon','#f7c5ba','#e39d92','#c21c33'],['Strawberry','#f7c5ba','#e39d92','#c21c33'],['Lemon','#fff0a8','#e6cd6a','#c21c33'],['Chocolate','#7a4431','#542c1d','#ffe48f'],['Vanilla','#fff8ea','#e2d3bd','#c21c33'],['Peppermint (winter)','#e3f0c4','#b9cd8f','#c21c33']]
+brownies:[['brownies','Pan of brownies with a crackly top, cut into 16 squares'],['brownie-piece','One thick, fudgy brownie'],['brownie-pan','Glossy dark chocolate brownies in a parchment-lined pan'],['peppermint','Dark chocolate brownies under pale green peppermint buttercream, with peppermint bark']]}
+const F=[['Strawberry and lemon','#f7c5ba','#e39d92','#c21c33'],['Strawberry','#f7c5ba','#e39d92','#c21c33'],['Lemon','#fff0a8','#e6cd6a','#c21c33'],['Chocolate','#7a4431','#542c1d','#ffe48f'],['Vanilla','#fff8ea','#e2d3bd','#c21c33']]
 const T=[['Fresh fruit',10],['Piped border',6],['Pecans',6]]
 const pic=b=>b.i?`<img src="img/${b.i}.jpg" alt="${b.a}">`:`<div class="soon">${brownie}<span>Photo coming soon</span></div>`
 
@@ -232,21 +236,21 @@ ${ring.sort((a,b)=>a[0]-b[0]).map((e,j)=>`<g class="hop" style="--i:${j*.05};--u
 let req='',shown=''
 function show(){
  const b=B[on('bake')],z=b.s[on('size')],isCake=b.f!=null,tops=T.map((_,i)=>$('extra-'+i).checked),msg=$('msg').value.trim(),del=$('get-1').checked
- const isBox=b.k=='box',box=[0,1,2].map(i=>+$('slice-'+i).value)
- $('cakeOnly').hidden=!isCake;$('boxOnly').hidden=!isBox;$('soft').hidden=!isCake&&!isBox
+ const isBox=b.k=='box',isBrownie=b.k=='brownies',mint=isBrownie&&$('topping-1').checked,box=[0,1,2].map(i=>+$('slice-'+i).value)
+ $('cakeOnly').hidden=!isCake;$('boxOnly').hidden=!isBox;$('brownieOnly').hidden=!isBrownie;$('soft').hidden=!isCake&&!isBox&&!mint
  document.querySelectorAll('#sizeBox label').forEach((l,i)=>{l.children[1].textContent=b.s[i][0];l.children[2].textContent=`${b.s[i][1]}, $${b.p+b.s[i][2]}`})
  const L=[[`${b.n}, ${z[0]}`,b.p+z[2]]]
  if(isCake)T.forEach((t,i)=>tops[i]&&L.push(t))
  if(del)L.push(['Local delivery',12])
  const sum=L.reduce((a,l)=>a+l[1],0)
  $('sum').innerHTML=L.map(l=>`<dt>${l[0]}</dt><dd>$${l[1]}</dd>`).join('');$('total').textContent='$'+sum
- $('pic').innerHTML=isCake?draw(on('frost'),tops,msg,on('size')):isBox?boxArt(box):b.i?pic(b):brownie
- req=[`Order request: ${b.n}`,`Size: ${z[0]} (${z[1].toLowerCase()})`,isBox&&`Slices in each box: ${box.map(i=>Z[i][0]).join('; ')}`,isCake&&`Buttercream: ${F[on('frost')][0]}`,isCake&&`Extras: ${T.filter((_,i)=>tops[i]).map(t=>t[0]).join(', ')||'None'}`,isCake&&`Words on top: ${msg||'None'}`,`${del?'Local delivery':'Pickup'}: ${$('date').value?nice($('date').value):'date not set'}`,`Allergies: ${$('allergy').value.trim()||'None given'}`,$('notes').value.trim()&&`Notes: ${$('notes').value.trim()}`,`From: ${$('who').value.trim()}, ${$('reach').value.trim()}`,`Estimate: $${sum}`].filter(Boolean).join('\n')
+ $('pic').innerHTML=isCake?draw(on('frost'),tops,msg,on('size')):isBox?boxArt(box):mint?pic({...b,i:'peppermint',a:'Dark chocolate brownies under peppermint buttercream'}):b.i?pic(b):brownie
+ req=[`Order request: ${b.n}`,`Size: ${z[0]} (${z[1].toLowerCase()})`,isBox&&`Slices in each box: ${box.map(i=>Z[i][0]).join('; ')}`,isBrownie&&`On top: ${mint?'Peppermint buttercream (winter, price to be confirmed)':'Plain'}`,isCake&&`Buttercream: ${F[on('frost')][0]}`,isCake&&`Extras: ${T.filter((_,i)=>tops[i]).map(t=>t[0]).join(', ')||'None'}`,isCake&&`Words on top: ${msg||'None'}`,`${del?'Local delivery':'Pickup'}: ${$('date').value?nice($('date').value):'date not set'}`,`Allergies: ${$('allergy').value.trim()||'None given'}`,$('notes').value.trim()&&`Notes: ${$('notes').value.trim()}`,`From: ${$('who').value.trim()}, ${$('reach').value.trim()}`,`Estimate: $${sum}${mint?' before peppermint buttercream':''}`].filter(Boolean).join('\n')
  if(req!==shown)$('done').hidden=true}
 function preset(){const b=B[on('bake')];$('size-'+(b.f==null?0:1)).checked=true;if(b.f==null)return;$('cream-'+b.f).checked=true;T.forEach((_,i)=>$('extra-'+i).checked=b.t.includes(i))}
 $('form').addEventListener('input',e=>{if(e.target.name=='bake')preset();show()})
 document.addEventListener('click',e=>{const p=e.target.closest('[data-b]');if(!p)return;const r=$('bake-'+p.dataset.b);r.checked=true;r.dispatchEvent(new Event('input',{bubbles:true}));$('order').scrollIntoView();r.focus({preventScroll:true})})
-$('form').addEventListener('submit',e=>{e.preventDefault();show();shown=req;$('text').textContent=req;$('copy').textContent='Copy request';$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'nearest'})})
+$('form').addEventListener('submit',e=>{e.preventDefault();show();shown=req;$('text').textContent=req;if(ORDER_FORM){$('send').href=ORDER_FORM.replace(/=ORDER(?=&|$)/,()=>'='+encodeURIComponent(req));$('send').hidden=false;$('how').textContent='One last step: this opens a short form with your order filled in. Press Submit there to send it.'}$('copy').textContent='Copy request';$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'nearest'})})
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(req);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('text'));$('copy').textContent='Selected: press copy on your keyboard'}})
 show()
 // Icons and cartoons play once when they scroll into view, and again on hover or tap.
