@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Baked by Sat</title>
-<meta name="claude:search" content="Prototype website for a home baking service. Visitors browse rustic cakes, peach pie, brownies and a three-slice box, read how fresh buttercream differs from store icing, then build an order with a live cake drawing and price estimate and copy the request. Clean white page, small Helvetica type, click-through photo carousels, thin animated line icons and real photos. Also: bakery landing page, cake order form.">
+<meta name="claude:search" content="Prototype website for a home baking service. Visitors browse rustic cakes, peach pie, dark chocolate brownies and a three-slice box, read how fresh buttercream differs from store icing, then build an order with a live cake drawing and price estimate and copy the request. Clean white page, small Helvetica type, click-through photo carousels, thin animated line icons and real photos. Also: bakery landing page, cake order form.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#2c1a14;--mid:#6b554c;--red:#d42a3f;--butter:#ffe48f;--pink:#ffe3df;--line:#cdbfb7;--rough:255px 18px 225px 18px/18px 225px 18px 255px}
@@ -79,7 +79,7 @@ select{width:100%;min-height:46px;padding:9px 11px;border:1.5px solid #9b8478;bo
 @media(max-width:680px){.panel,.build,.two,.butter .in{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:600px){nav a:not(.btn){display:none}.hero{grid-template-columns:minmax(0,1fr);padding-top:14px}.shot{padding:8px}.d1{left:0}.d2{right:0}}
 @media(max-width:560px){.apps,.warm ol{grid-template-columns:minmax(0,1fr)}.warm ol{gap:14px}}
-@media(max-width:480px){.menu article,.menu article:nth-child(-n+2),.menu article:last-child{grid-column:span 6}.menu{gap:40px}.qs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.menu article,.menu article:nth-child(-n+2),.menu article:last-child{grid-column:span 6}.menu article:last-child .ph{aspect-ratio:1}.menu{gap:40px}.qs{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header>
@@ -165,21 +165,21 @@ const cake=[['6 inch','Serves 8',0],['8 inch','Serves 14',18],['10 inch','Serves
 const brownie='<svg viewBox="0 0 200 130" role="img" aria-label="Drawing of three brownies"><g stroke="#2c1a14" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">'+[[14,62],[98,66],[56,16]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="hop" style="--i:${i*.18};--up:-12px"><path d="M2 18L4 47 57 56 56 27Z" fill="#5a2f20"/><path d="M56 27L57 56 86 42 85 13Z" fill="#43210f"/><path d="M2 18C12 12 22 7 32 3 50 5 70 8 85 13 76 19 66 23 56 27 38 25 20 22 2 18Z" fill="#8a4c33"/><path d="M26 14l9-3 7 5 10-4M54 20l7-5" fill="none" stroke-width="1.5"/></g></g>`).join('')+'</g></svg>'
 const B=[
 {k:'strawberry',n:'Strawberry cake',i:'strawberry',p:58,s:cake,f:0,t:[0],d:'With lemon and strawberry frosting, and fresh fruit on top. Pictured with chocolate layers inside.',a:'Cut cake with pink strawberry frosting, fresh strawberries and dark chocolate layers'},
-{k:'chocolate',n:'Moist chocolate cake',i:'chocolate',p:54,s:cake,f:3,t:[],d:'Chocolate cake, chocolate buttercream, big messy swirls. Nothing else needed.',a:'Round cake covered in rough swirls of chocolate buttercream'},
+{k:'chocolate',n:'Moist chocolate cake',i:'chocolate',p:54,s:cake,f:3,t:[],d:'Chocolate cake, chocolate buttercream, big messy swirls. Peppermint buttercream in winter.',a:'Round cake covered in rough swirls of chocolate buttercream'},
 {k:'carrot',n:'Carrot cake',i:'carrot',p:54,s:cake,f:4,t:[1,2],d:'Full of grated carrot, with creamy frosting and pecans.',a:'Cut carrot cake with white frosting and pecans'},
 {k:'pie',n:'Peach pie',i:'pie',p:32,s:[['1 pie','Serves 8',0],['2 pies','Serves 16',30],['3 pies','Serves 24',58]],d:'Peaches and lemon juice under a golden lattice crust.',a:'Peach pie with a golden lattice crust and one slice removed'},
-{k:'brownies',n:'Brownies',p:20,s:[['9 brownies','One pan',0],['18 brownies','Two pans',18],['36 brownies','Four pans',52]],d:'Homemade and cut by hand.'},
+{k:'brownies',n:'Dark chocolate brownies',i:'brownies',p:20,s:[['16 brownies','One pan',0],['32 brownies','Two pans',18],['48 brownies','Three pans',34]],d:'Dark and fudgy, with a crackly top. Cut by hand.',a:'Pan of brownies with a crackly top, cut into 16 squares'},
 {k:'box',n:'Slice box',p:18,s:[['1 box','3 slices',0],['2 boxes','6 slices',16],['4 boxes','12 slices',46]]}]
 // Photos for each carousel: [file name in img/, description]. Add a line here to add a photo.
 const P={
-top:[['hero','Tall cake in rough swirls of pink strawberry frosting, topped with strawberries and mango'],['chocolate','Round cake covered in chocolate buttercream'],['pie','Peach pie with a golden lattice crust'],['carrot','Cut carrot cake with pecans']],
-buttercream:[['fill','Fresh white frosting spread over a chocolate layer, with pink strawberry frosting underneath'],['swirl-pink','Close-up of soft pink strawberry frosting'],['swirl-chocolate','Close-up of chocolate buttercream swirls']],
+top:[['hero','Tall cake in rough swirls of pink strawberry frosting, topped with strawberries and mango'],['chocolate','Round cake covered in chocolate buttercream'],['pie','Peach pie with a golden lattice crust'],['brownies','Pan of brownies with a crackly top'],['carrot','Cut carrot cake with pecans']],
+buttercream:[['buttercream-bowl','Bowl of freshly whipped chocolate buttercream'],['fill','Fresh white frosting spread over a chocolate layer, with pink strawberry frosting underneath'],['swirl-pink','Close-up of soft pink strawberry frosting'],['swirl-chocolate','Close-up of chocolate buttercream swirls']],
 strawberry:[['strawberry','Cut cake with pink strawberry frosting and dark chocolate layers'],['strawberry-whole','Whole pink cake topped with strawberries, mango and piped frosting'],['fill','Layers being stacked with white and pink frosting']],
-chocolate:[['chocolate','Round cake covered in rough swirls of chocolate buttercream'],['swirl-chocolate','Close-up of the chocolate buttercream']],
+chocolate:[['chocolate','Round cake covered in rough swirls of chocolate buttercream'],['buttercream-bowl','Bowl of freshly whipped chocolate buttercream'],['peppermint','Chocolate cake with pale green peppermint frosting and peppermint bark']],
 carrot:[['carrot','Cut carrot cake with white frosting and pecans'],['carrot-inside','Close-up of the carrot-flecked layers']],
 pie:[['pie','Peach pie with a golden lattice crust and one slice removed'],['pie-half','Peach pie from above, half eaten']],
-brownies:[]}
-const F=[['Strawberry and lemon','#f7c5ba','#e39d92','#c21c33'],['Strawberry','#f7c5ba','#e39d92','#c21c33'],['Lemon','#fff0a8','#e6cd6a','#c21c33'],['Chocolate','#7a4431','#542c1d','#ffe48f'],['Vanilla','#fff8ea','#e2d3bd','#c21c33']]
+brownies:[['brownies','Pan of brownies with a crackly top, cut into 16 squares'],['brownie-piece','One thick, fudgy brownie'],['brownie-pan','Glossy dark chocolate brownies in a parchment-lined pan']]}
+const F=[['Strawberry and lemon','#f7c5ba','#e39d92','#c21c33'],['Strawberry','#f7c5ba','#e39d92','#c21c33'],['Lemon','#fff0a8','#e6cd6a','#c21c33'],['Chocolate','#7a4431','#542c1d','#ffe48f'],['Vanilla','#fff8ea','#e2d3bd','#c21c33'],['Peppermint (winter)','#e3f0c4','#b9cd8f','#c21c33']]
 const T=[['Fresh fruit',10],['Piped border',6],['Pecans',6]]
 const pic=b=>b.i?`<img src="img/${b.i}.jpg" alt="${b.a}">`:`<div class="soon">${brownie}<span>Photo coming soon</span></div>`
 
