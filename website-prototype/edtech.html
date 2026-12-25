@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research for EdTech</title>
+<meta name="description" content="Research, design and AI for EdTech, from people who study how students learn: prove demand, design for learning, and build products schools and families pay for.">
+<meta name="claude:search" content="A website prototype for a research and design company, written only for makers of education products. Opens with a small working circuit simulation, then nine tappable questions, design rules drawn from published learning studies, and Claude skills for learning research. Looks like a classroom: a chalkboard, ruled notebook paper, index cards and framed degrees.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sun:#ffd05a;--pale:#fffdf4;--plum:#1f2f4d;--soft:#54607a;--red:#c5302a;--board:#23483b;--wood:#a9692f;--hand:"Patrick Hand","Comic Sans MS",cursive;--rule:repeating-linear-gradient(transparent 0 31px,#e6eef7 31px 32px);--side:max(18px,calc((100vw - 1180px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--plum);font:17px/1.5 Andika,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(35px,5.4vw,62px)}h2{font-size:clamp(27px,3.4vw,40px)}h3{font-size:21px}
+.band{padding:clamp(32px,5vw,68px) var(--side)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--red);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a92410}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--sun);display:flex;align-items:center;gap:26px;padding:10px var(--side)}
+header a{text-decoration:none;font-weight:500}header .logo{font-weight:800;font-size:19px;margin-right:auto;line-height:1.1}
+header .btn{min-height:44px;padding:8px 18px;font-size:16px;font-weight:700}
+.hero{background:var(--sun);padding-top:clamp(20px,4vw,52px);padding-bottom:0}
+.hero h1{max-width:16ch}.hero p{font-size:clamp(18px,1.7vw,21px);margin:14px 0 20px;max-width:46ch}
+svg{display:block;width:100vw;margin-left:calc(-1*var(--side));height:clamp(84px,15vw,190px)}
+/* the diagram */
+#how{background:var(--pale)}#how>p{margin-top:8px}
+.flow{position:relative;display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr)) 128px;gap:0 18px;margin-top:30px;align-items:start}
+.flow::before{content:"";position:absolute;background:var(--red);left:40px;right:40px;top:81px;height:5px}
+.cap{position:relative;margin-top:36px;min-height:94px;display:grid;place-items:center;text-align:center;background:var(--plum);color:#fff;border-radius:26px;padding:12px;font-weight:700;line-height:1.2}
+.cap.end{background:var(--red)}
+.stage{position:relative}.stage h3{height:36px}.stage>div{display:grid;gap:12px}
+.q{position:relative;min-height:94px;border:3px solid var(--plum);border-radius:47px;background:#fff;color:inherit;font:700 17px/1.2 Andika,system-ui,sans-serif;padding:10px 16px;cursor:pointer;text-wrap:balance}
+.q:hover{background:var(--pale)}.q[aria-expanded=true]{background:var(--sun)}
+#panel{position:relative;order:9;grid-column:1/-1;margin-top:22px;background:#fff;border:3px solid var(--plum);border-radius:22px;padding:clamp(16px,2.2vw,28px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 40px}
+#panel h3{grid-column:1/-1;font-size:clamp(20px,2vw,25px)}#panel b{display:block}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px;margin-top:24px}.proof b{display:block;font-size:20px;line-height:1.3}
+#skills{background:var(--pale)}.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:30px;padding-top:26px;border-top:3px solid var(--plum)}
+/* skills, example, first-run path */
+.skills{position:relative;display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr)) 150px;gap:14px 22px;margin-top:28px;align-items:stretch}
+.skills::before{content:"";position:absolute;left:40px;right:40px;top:calc(50% - 2px);height:5px;background:var(--red)}
+.skills .cap{margin:0;grid-row:1/3;align-self:center;min-height:120px}.skills .cap.end{grid-column:4;grid-row:1/3}
+.skill{position:relative;background:#fff;border:3px solid var(--plum);border-radius:26px;padding:16px 22px}.skill b{display:block;font-size:19px;line-height:1.25}
+#skills>p{margin-top:10px;max-width:68ch}#skills>.skills+p{margin-top:22px}
+#story{background:var(--sun)}#story>p{margin-top:8px}
+.tale{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
+.tale::before{content:"";position:absolute;left:0;right:0;top:9px;height:5px;background:var(--red)}
+.tale li{position:relative;padding-top:36px}.tale li::before{content:"";position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:#fff;border:5px solid var(--red)}
+.tale b{display:block;font-size:20px;line-height:1.3}
+.tale.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* contact */
+#talk{background:var(--plum);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(28px,5vw,72px)}#talk p{margin-top:12px}
+form{background:#fff;color:var(--plum);border-radius:16px;padding:clamp(18px,2.4vw,28px);display:grid;gap:12px}
+label{display:block;font-weight:700;margin-bottom:4px}input,textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:2px solid var(--plum);border-radius:8px;padding:10px 12px;min-height:46px}textarea{min-height:76px;resize:vertical}
+form #sent{margin:0;font-size:14px;color:var(--soft)}
+footer{background:var(--plum);color:#fff;border-top:1px solid #6b5077;padding:18px var(--side);font-size:15px}
+@media(max-width:860px){
+header a:not(.logo):not(.btn){display:none}
+.flow{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}.flow::before{left:calc(50% - 2px);right:auto;width:5px;top:20px;height:auto;bottom:20px}
+.cap{margin:0 auto;min-height:48px;padding:10px 24px;border-radius:24px}
+.stage{background:var(--pale);padding:4px 0}.stage h3{height:auto;text-align:center;margin-bottom:8px}
+.stage>div{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:8px}
+.q{min-height:80px;border-radius:30px;font-size:15.5px;padding:8px}
+#panel{order:0;margin:0;grid-template-columns:minmax(0,1fr);font-size:16px}
+#talk{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;font-size:15px;line-height:1.4}.proof b{font-size:18px}.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+.skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:20px}.skills::before{left:calc(50% - 2px);right:auto;width:5px;top:20px;height:auto;bottom:20px}
+.skills .cap,.skills .cap.end{grid-column:1/-1;grid-row:auto;justify-self:center;min-height:48px}
+.skill{padding:12px 13px;border-radius:20px;font-size:15px;line-height:1.38}.skill b{font-size:16.5px;margin-bottom:3px}
+.tale,.tale.five{grid-template-columns:minmax(0,1fr);gap:14px;font-size:16px;margin-top:20px}.tale::before{left:9px;right:auto;width:5px;top:8px;height:auto;bottom:30px}
+.tale li{padding:0 0 0 38px}.tale b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:center}
+.sim{background:#fff;border-radius:18px;padding:18px 22px}.sim svg{width:100%;height:auto;margin:0}.sim label{margin:4px 0 0}.sim input{border:0;padding:0;min-height:44px;accent-color:var(--red)}.sim p{font-size:16px;margin:0}
+.rules{background:var(--sun)}.rules>p{margin-top:8px;max-width:64ch}.rules ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:26px}
+.rules li{grid-column:span 2;background:#fff;border-radius:20px;padding:18px 20px}.rules li:nth-child(n+4){grid-column:span 3}.rules b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}.rules a{font-size:15px}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}.sim{padding:10px 16px}.sim svg{height:auto;max-height:120px}.hero>svg{height:60px}.sim p{font-size:15px}.rules ul{display:flex;gap:10px;margin:18px calc(-1*var(--side)) 0;padding:0 var(--side) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side)}.rules li,.rules li:nth-child(n+4){flex:0 0 min(78%,300px);scroll-snap-align:start;padding:14px 16px;font-size:16px}.rules b{font-size:18px}}
+/* classroom look */
+body{font-size:16.5px}h1,h2,h3,.tale b,.rules b,.skill b{font-family:var(--hand);font-weight:400;letter-spacing:0;line-height:1.05}
+h1{font-size:clamp(42px,6vw,72px)}h2{font-size:clamp(33px,4.2vw,50px)}h3{font-size:27px}
+header{background:var(--board);color:#fff;border-bottom:0}header .logo{font-family:var(--hand);font-weight:400;font-size:25px}
+.hero{background:var(--board);color:#fff;padding-bottom:0}.hero .btn{background:var(--sun);color:var(--plum)}.hero .btn:hover{background:#ffe08e}
+header .btn{background:var(--sun);color:var(--plum)}header .btn:hover{background:#ffe08e}
+.hero :focus-visible,header :focus-visible,#talk h2~* :focus-visible{outline-color:#fff}
+.sim{background:none;border:3px dashed #a9c4b8;border-radius:12px}.sim input{accent-color:var(--sun);background:none}
+.tray{height:26px;margin:clamp(22px,4vw,44px) calc(-1*var(--side)) 0;background:linear-gradient(#c4843f,#8d5321);position:relative}
+.tray i{position:absolute;bottom:20px;height:11px;width:62px;border-radius:5px;background:#fff;left:var(--side)}.tray i+i{margin-left:80px;width:44px;background:var(--sun)}.tray i+i+i{left:auto;right:var(--side);width:96px;height:24px;border-radius:4px 4px 0 0;background:linear-gradient(#c5302a 45%,#d8c7a6 45%)}
+#how{background:var(--rule),#fffdf4}.flow::before,.skills::before{background:var(--plum);height:3px}
+.stage h3{font-size:27px;color:var(--red)}.q{border-width:2px;border-radius:14px;font-weight:700;font-size:16px;line-height:1.25}.q:hover{background:#fff6d8}.q[aria-expanded=true]{background:var(--sun)}
+.cap{border-radius:14px;background:var(--board);line-height:1.25}.cap.end{background:var(--red)}
+#panel{border-width:2px;border-radius:14px}#panel h3{font-size:clamp(25px,2.6vw,32px)}
+.doc{background:#efe3cb}.doc>p{margin-top:10px;max-width:64ch}
+.degrees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:28px}
+.degrees li{background:#fffef9;border:12px solid var(--wood);box-shadow:inset 0 0 0 2px #7d4a1c,0 8px 16px #0003;padding:clamp(18px,2.6vw,32px);text-align:center;font-family:"Libre Baskerville",Georgia,serif}
+.degrees b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.2}.degrees i{display:block;margin:6px 0 14px}.degrees p{max-width:none;font-size:15.5px;line-height:1.6}.degrees p+p{margin-top:12px;padding-top:12px;border-top:1px solid #cdbf9f;font-family:Andika,system-ui,sans-serif}
+.rules{background:#c99a5f}.rules>*{color:#241a0c}.rules li{border-radius:3px;background:linear-gradient(transparent 50px,#d9534f 50px 52px,transparent 52px),#fff;box-shadow:0 3px 6px #0004;color:var(--plum)}.rules b,.rules li:nth-child(n) b{font-size:26px;height:44px;margin-bottom:4px;line-height:1;white-space:nowrap}
+#skills{background:#fffdf4}.skill{border-width:2px;border-radius:14px}.skill b{font-size:25px}
+#talk{background:var(--board)}form{border-radius:14px}input,textarea{border-width:2px}footer{background:#1a382d;border-top:0}
+@media(max-width:860px){body{font-size:16px}header .logo{font-size:22px}.stage{background:none}.stage h3{background:#fffdf4;width:max-content;margin:0 auto 6px;padding:0 10px}.flow::before,.skills::before{width:3px;height:auto}.q{font-size:14.5px;border-radius:14px;padding:6px}.degrees{display:flex;gap:12px;margin:18px calc(-1*var(--side)) 0;padding:0 var(--side) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side)}.degrees li{flex:0 0 min(84%,340px);scroll-snap-align:start;border-width:9px;padding:14px}.degrees p{font-size:14.5px}.skill{font-size:14.5px}.skill b{font-size:21px;line-height:1.05}.rules li:nth-child(n){padding-top:13px}.sim{padding:10px 14px}}
+/* research methods */
+#methods>p{margin-top:8px;max-width:64ch}.methods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:28px}
+.methods svg{width:52px;height:52px;margin:0 0 10px;fill:none;stroke:var(--red);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.methods b{display:block;font-size:20px;line-height:1.25}.methods strong{display:block;margin:4px 0}.methods span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.methods{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}.methods li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;font-size:16px;line-height:1.35}.methods svg{width:42px;height:42px;grid-row:1/4}.methods b{font-size:18px}.methods strong{margin:1px 0;font-weight:500}.methods span{font-size:14.5px}}
+.methods b{font-family:var(--hand);font-weight:400;font-size:26px}
+@media(max-width:1020px){header a:not(.logo):not(.btn){display:none}}
+@media(max-width:860px){.methods b{font-size:23px}.rules b,.rules li:nth-child(n) b{font-size:23px}}
+@media(max-width:860px){.degrees b{font-size:20px}.band{padding-top:28px;padding-bottom:28px}.hero{padding-bottom:0}#proof .proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px}.proof b{font-size:16px}.team p,#skills>p,.doc>p{font-size:15.5px}}
+</style></head><body>
+<header><a class="logo" href="#top">Cognitive Singularities</a><a href="#virk">Dr. Virk</a><a href="#how">How it works</a><a href="#methods">Methods</a><a href="#research">Research</a><a href="#skills">Claude skills</a><a href="#proof">Team</a><a class="btn" href="#talk">Book a call</a></header>
+<main>
+<section class="band hero" id="top"><div class="lead"><div><h1>Build an EdTech product that teaches, and sells</h1>
+<p>Led by Dr. Satyugjit Virk, a learning scientist with a PhD from Columbia’s Teachers College and a postdoc in educational gaming at Vanderbilt.</p><a class="btn" href="#how">See the path</a></div>
+<div class="sim"><svg viewBox="0 0 420 170" role="img" aria-label="A bulb and a graph that both respond to the voltage"><circle id="glow" cx="90" cy="68" r="62" fill="#ffc83d"/><circle cx="90" cy="68" r="36" fill="#23483b" stroke="#fff" stroke-width="4"/><path d="M78 74l6-14 6 14 6-14 6 14M76 104h28M80 114h20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="90" y="156" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" id="amps"></text><path d="M220 12V130H400" fill="none" stroke="#fff" stroke-width="4"/><path d="M220 130L385 20" stroke="#6f9485" stroke-width="5"/><path id="line" stroke="#ffd05a" stroke-width="6"/><circle id="dot" r="9" fill="#ffd05a"/><text x="310" y="156" text-anchor="middle" font-size="17" fill="#fff">Current rises with voltage</text></svg>
+<label for="volts">Turn up the voltage</label><input type="range" id="volts" min="1" max="12" value="6"><p>One idea, shown three ways at once. Dr. Virk has published research on when this helps students learn.</p></div></div>
+<div class="tray"><i></i><i></i><i></i></div></section>
+<section class="band doc" id="virk"><h2>Your lead has a doctorate in how people learn</h2><p>Dr. Virk’s doctoral and postdoctoral work was about making hard science visible to students, through pictures, simulations and games.</p>
+<ul class="degrees"><li><b>PhD, Educational Psychology</b><i>Teachers College, Columbia University</i><p>Dissertation: “Learning STEM Through Integrative Visual Representations,” 2013</p><p><strong>What you get:</strong> lessons and visuals designed around how memory works, then tested with students.</p></li>
+<li><b>Postdoc, Educational Gaming</b><i>Vanderbilt University</i><p>Published on physics games, and when asking players to explain helps them learn</p><p><strong>What you get:</strong> games and activities where the fun part is also the learning part.</p></li></ul></section>
+<section class="band" id="how"><h2>Nine questions between an idea and a classroom</h2><p>Tap the one you’re stuck on.</p>
+<div class="flow" id="flow"><div class="cap">Your idea</div>
+<div class="stage"><h3>Prove it</h3><div><button class="q" id="users">Where do students get stuck?</button><button class="q" id="price">Who signs the check?</button><button class="q" id="buy">Will they really buy it?</button></div></div>
+<div class="stage"><h3>Shape it</h3><div><button class="q" id="features">Which features come first?</button><button class="q" id="wow">What makes it sink in?</button></div></div>
+<div class="stage"><h3>Build it</h3><div><button class="q" id="ship">Will it work in class?</button><button class="q" id="ai">Does it need AI?</button></div></div>
+<div class="stage"><h3>Run it</h3><div><button class="q" id="auto">What can AI automate?</button><button class="q" id="team">Can my team do this?</button></div></div>
+<div class="cap end">A product that teaches and sells</div>
+<div id="panel" role="region" aria-live="polite" aria-label="Answer"></div></div></section>
+<section class="band" id="methods"><h2>Five research methods, one clear answer</h2><p>Each method answers a different question. We combine them, so “students liked it” never stands in for “students learned.”</p>
+<ul class="methods"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H22l-9 8v-8H6zM14 17h20M14 24h13"/></svg><b>Interviews</b><strong>What does the student think is going on?</strong><span>Think-alouds, teacher and parent interviews</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V27h8v14M20 41V9h8v32M33 41V19h8v22M3 41h42"/></svg><b>Surveys</b><strong>How common is the problem?</strong><span>Teacher surveys, needs ranking, satisfaction</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h38L29 25v15l-10-5V25z"/></svg><b>Analytics</b><strong>Where do students quit or guess?</strong><span>Time on task, hints used, drop-off</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40h42M5 38c11 0 11-29 19-29s8 29 19 29M24 9v31"/></svg><b>Statistics</b><strong>Did they learn, or was it luck?</strong><span>Before-and-after tests, control groups, regression</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h16v16H6zM27 9h15v15H27zM10 27h15v15H10zM31 30h11v11H31z"/></svg><b>Design thinking</b><strong>What would make it click?</strong><span>Workshops with teachers, sketches, concept tests</span></li>
+</ul></section>
+<section class="band rules" id="research"><h2>What our published research says to build</h2><p>Five studies from Dr. Virk and colleagues, and the design rule we take from each.</p>
+<ul><li><b>Show the whole idea</b>Students learned more about circuits when all of the voltage change was drawn. <a href="https://escholarship.org/uc/item/61b461b1">Circuits study, 2011</a></li>
+<li><b>Connect the parts</b>Joined-up animations of a nerve signal helped students explain how its steps relate. <a href="https://academiccommons.columbia.edu/doi/10.7916/D86M3F5V">Columbia dissertation, 2013</a></li>
+<li><b>Ask more over time</b>In a physics game, prompts that grew more abstract with skill beat ones that were abstract from the start. <a href="https://doi.org/10.1016/j.compedu.2016.09.010">Computers &amp; Education, 2016</a></li>
+<li><b>Tie the play to the science</b>A review of how science games can link graphs, pictures and action. <a href="https://www.researchgate.net/publication/293328412_Digital_Games_as_Multirepresentational_Environments_for_Science_Learning_Implications_for_Theory_Research_and_Design">Educational Psychologist, 2015</a></li>
+<li><b>Let them change it</b>People who melted glaciers in a simulation learned more than those who read the same facts (a small study, 18 people). <a href="https://www.learntechlib.org/p/115081/">Climate simulation study</a></li></ul></section>
+<section class="band" id="skills"><h2>Claude skills that do research the way we do</h2><p>A Claude skill is a set of expert instructions Claude follows every time. We build yours from our proprietary training skills, so your team can automate research and analysis to a high standard.</p>
+<div class="skills"><div class="cap">Student work and usage data</div>
+<div class="skill"><b>Plan the study</b>Writes tasks and questions that suit the age group and don’t give hints.</div>
+<div class="skill"><b>Read the answers</b>Groups student explanations by what they misunderstood, with examples.</div>
+<div class="skill"><b>Read the numbers</b>Compares scores before and after, and says how sure it is.</div>
+<div class="skill"><b>Challenge the result</b>Asks if students learned more, or just spent more time.</div>
+<div class="cap end">Findings your team can act on</div></div><p>We tune each skill to your product, test it against research done by hand, and teach your team to run it. A person approves every finding.</p></section>
+<section class="band" id="proof"><h2>Also on your team</h2>
+<div class="team" style="border:0;padding:0;margin-top:18px;grid-template-columns:minmax(0,1fr)"><p><b>Bernadette A. Bohan, MEd</b><br>Former educator and UX researcher (Google, Microsoft, Deloitte). Author of the Iyla &amp; Friends children’s books and of UX Intelligence, a 2025 book on AI-powered research.</p></div>
+<ul class="proof" style="margin-top:26px;padding-top:24px;border-top:3px solid var(--plum)"><li><b>ChemSims</b>Interactive chemistry simulations</li><li><b>Phys-Sims</b>Interactive physics simulations</li><li><b>Nexon</b>Tested tutorials and usability for MapleStory mobile</li></ul></section>
+<section class="band" id="talk"><div><h2>What do you want students to learn?</h2><p>One sentence is enough. We’ll talk through what to prove first.</p></div>
+<form id="contact"><div><label for="about">Your product or idea</label><textarea id="about"></textarea></div><div><label for="name">Name</label><input id="name" autocomplete="name" required></div><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div><button class="btn">Book a call</button><p id="sent" role="status">Prototype: this form isn’t connected yet.</p></form></section>
+</main><footer>© Cognitive Efficiency, Inc. 2026</footer>
+<script>{
+const $=i=>document.getElementById(i);
+const A={
+users:["Where do students get stuck, and do teachers see it too?","We watch students work through the topic and explain their thinking out loud. Then we ask teachers what they already do about it. With children, families and schools give permission first.","A map of the misunderstandings worth solving, and how common each one is."],
+price:["Who signs the check: a family, a teacher or a district?","The person who learns, the person who chooses and the person who pays are often three different people. We research each one, and when their budgets open.","A buyer, a price and a pitch for each of them."],
+buy:["Will schools or families pay, not just say they like it?","Teachers are generous with praise for free tools. We test for commitment: a paid pilot, a signed letter from a school, or families paying a real price. You set the pass mark first.","Proof of demand before the school year, or a much cheaper no."],
+features:["Which features help students learn, and which help you sell?","We score each feature on evidence that it helps learning, its effect on buying or renewing, and cost to build. Badges and extra dashboards often drop down the list.","A short, ordered roadmap, and a list of what not to build."],
+wow:["How do we design something that makes a hard idea sink in?","Students can’t ask for a picture they’ve never seen. We use learning science to find what’s invisible in a topic, then sketch ways to show it and test them with students.","Tested lesson, game or simulation concepts, designed with your team."],
+ship:["Will it work in a real class, with 30 students and old laptops?","We test the prototype in real lessons: logins, slow devices, mixed levels and a teacher with two minutes to set up. Your engineers watch with us and help decide what to fix.","A classroom-tested prototype and a launch plan engineering helped write."],
+ai:["When does AI help students learn, and when does it do the work for them?","AI is worth it when it adapts to a student’s mistakes or saves teachers time. Skip it if it hands over the answer. A model of your own needs enough learning data, used with permission.","A clear yes or no, and a test of whether students learn more with it."],
+auto:["What can AI automate for our own team?","Sorting teacher feedback, tagging content by topic and grouping student answers are frequent and easy to check. People keep the teaching decisions.","Working automations, each with a person checking it."],
+team:["Can our team learn to run this research?","Yes. We train product managers, designers and engineers on your own product, including how to talk with students without giving hints.","A team that can test every release with students and teachers."]};
+const volt=()=>{const v=+$("volts").value,x=220+165*v/12,y=130-110*v/12;$("glow").setAttribute("opacity",(v/12)**1.5);$("amps").textContent=v+" V, "+(v/10).toFixed(1)+" A";$("line").setAttribute("d",`M220 130L${x} ${y}`);$("dot").setAttribute("cx",x);$("dot").setAttribute("cy",y)};
+$("volts").addEventListener("input",volt);volt();
+const show=b=>{const [h,t,g]=A[b.id];document.querySelectorAll(".q").forEach(q=>q.setAttribute("aria-expanded",q===b));
+$("panel").innerHTML=`<h3>${h}</h3><p>${t}</p><p><b>You leave with</b>${g}</p>`;b.closest(".stage").after($("panel"))};
+document.querySelectorAll(".q").forEach(b=>{b.setAttribute("aria-controls","panel");b.addEventListener("click",()=>{const y=b.getBoundingClientRect().top;show(b);scrollBy({top:b.getBoundingClientRect().top-y,behavior:"instant"})})});
+show($("users"));
+$("contact").addEventListener("submit",e=>{e.preventDefault();$("sent").textContent="Prototype: nothing was sent. On the live site, this would open your booking calendar."});
+}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research for developer tools</title>
+<meta name="description" content="Product research, design and AI for developer tools: find out what developers need, where they give up, and what their companies will pay for.">
+<meta name="claude:search" content="A website prototype for a research and design company, written only for makers of developer tools. Nine tappable questions lead from an idea to a tool teams pay for, followed by the first-run path and Claude skills for developer research. Looks like a dark code editor, with a terminal, a commit graph and monospace headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sun:#161b22;--pale:#0d1117;--plum:#e6edf3;--soft:#9da7b3;--red:#3fb950;--line:#30363d;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--side:max(18px,calc((100vw - 1180px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--plum);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(35px,5.4vw,62px)}h2{font-size:clamp(27px,3.4vw,40px)}h3{font-size:21px}
+.band{padding:clamp(32px,5vw,68px) var(--side)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--red);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a92410}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--sun);display:flex;align-items:center;gap:26px;padding:10px var(--side)}
+header a{text-decoration:none;font-weight:500}header .logo{font-weight:800;font-size:19px;margin-right:auto;line-height:1.1}
+header .btn{min-height:44px;padding:8px 18px;font-size:16px;font-weight:700}
+.hero{background:var(--sun);padding-top:clamp(20px,4vw,52px);padding-bottom:0}
+.hero h1{max-width:16ch}.hero p{font-size:clamp(18px,1.7vw,21px);margin:14px 0 20px;max-width:46ch}
+svg{display:block;width:100vw;margin-left:calc(-1*var(--side));height:clamp(84px,15vw,190px)}
+/* the diagram */
+#how{background:var(--pale)}#how>p{margin-top:8px}
+.flow{position:relative;display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr)) 128px;gap:0 18px;margin-top:30px;align-items:start}
+.flow::before{content:"";position:absolute;background:var(--red);left:40px;right:40px;top:81px;height:5px}
+.cap{position:relative;margin-top:36px;min-height:94px;display:grid;place-items:center;text-align:center;background:var(--plum);color:#fff;border-radius:26px;padding:12px;font-weight:700;line-height:1.2}
+.cap.end{background:var(--red)}
+.stage{position:relative}.stage h3{height:36px}.stage>div{display:grid;gap:12px}
+.q{position:relative;min-height:94px;border:3px solid var(--plum);border-radius:47px;background:#fff;color:inherit;font:700 17px/1.2 Inter,system-ui,sans-serif;padding:10px 16px;cursor:pointer;text-wrap:balance}
+.q:hover{background:var(--pale)}.q[aria-expanded=true]{background:var(--sun)}
+#panel{position:relative;order:9;grid-column:1/-1;margin-top:22px;background:#fff;border:3px solid var(--plum);border-radius:22px;padding:clamp(16px,2.2vw,28px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 40px}
+#panel h3{grid-column:1/-1;font-size:clamp(20px,2vw,25px)}#panel b{display:block}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px;margin-top:24px}.proof b{display:block;font-size:20px;line-height:1.3}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:30px;padding-top:26px;border-top:3px solid var(--plum)}
+/* skills, example, first-run path */
+.skills{position:relative;display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr)) 150px;gap:14px 22px;margin-top:28px;align-items:stretch}
+.skills::before{content:"";position:absolute;left:40px;right:40px;top:calc(50% - 2px);height:5px;background:var(--red)}
+.skills .cap{margin:0;grid-row:1/3;align-self:center;min-height:120px}.skills .cap.end{grid-column:4;grid-row:1/3}
+.skill{position:relative;background:#fff;border:3px solid var(--plum);border-radius:26px;padding:16px 22px}.skill b{display:block;font-size:19px;line-height:1.25}
+#skills>p{margin-top:10px;max-width:68ch}#skills>.skills+p{margin-top:22px}
+#story{background:var(--sun)}#story>p{margin-top:8px}
+.tale{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
+.tale::before{content:"";position:absolute;left:0;right:0;top:9px;height:5px;background:var(--red)}
+.tale li{position:relative;padding-top:36px}.tale li::before{content:"";position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:#fff;border:5px solid var(--red)}
+.tale b{display:block;font-size:20px;line-height:1.3}
+.tale.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* contact */
+#talk{background:var(--plum);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(28px,5vw,72px)}#talk p{margin-top:12px}
+form{background:#fff;color:var(--plum);border-radius:16px;padding:clamp(18px,2.4vw,28px);display:grid;gap:12px}
+label{display:block;font-weight:700;margin-bottom:4px}input,textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:#fff;border:2px solid var(--plum);border-radius:8px;padding:10px 12px;min-height:46px}textarea{min-height:76px;resize:vertical}
+form #sent{margin:0;font-size:14px;color:var(--soft)}
+footer{background:var(--plum);color:#fff;border-top:1px solid #6b5077;padding:18px var(--side);font-size:15px}
+@media(max-width:860px){
+header a:not(.logo):not(.btn){display:none}
+.flow{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}.flow::before{left:calc(50% - 2px);right:auto;width:5px;top:20px;height:auto;bottom:20px}
+.cap{margin:0 auto;min-height:48px;padding:10px 24px;border-radius:24px}
+.stage{background:var(--pale);padding:4px 0}.stage h3{height:auto;text-align:center;margin-bottom:8px}
+.stage>div{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:8px}
+.q{min-height:80px;border-radius:30px;font-size:15.5px;padding:8px}
+#panel{order:0;margin:0;grid-template-columns:minmax(0,1fr);font-size:16px}
+#talk{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;font-size:15px;line-height:1.4}.proof b{font-size:18px}.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+.skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:20px}.skills::before{left:calc(50% - 2px);right:auto;width:5px;top:20px;height:auto;bottom:20px}
+.skills .cap,.skills .cap.end{grid-column:1/-1;grid-row:auto;justify-self:center;min-height:48px}
+.skill{padding:12px 13px;border-radius:20px;font-size:15px;line-height:1.38}.skill b{font-size:16.5px;margin-bottom:3px}
+.tale,.tale.five{grid-template-columns:minmax(0,1fr);gap:14px;font-size:16px;margin-top:20px}.tale::before{left:9px;right:auto;width:5px;top:8px;height:auto;bottom:30px}
+.tale li{padding:0 0 0 38px}.tale b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.term{background:var(--plum);color:#fff;border-radius:14px;padding:18px 20px;font:15px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}.term span{color:var(--sun)}.term b{display:block;margin-top:10px;font:700 18px/1.3 Inter,system-ui,sans-serif}
+.path{background:var(--sun)}.path>p{margin-top:8px}#skills{background:var(--pale)}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}.term{font-size:14px;padding:14px 16px}}
+/* editor look */
+body{background:#0d1117}h1,h2,h3,.logo,.skill b,.tale b,.cap,.btn{font-family:var(--mono)}h1,h2,h3{letter-spacing:-.045em;font-weight:700}
+h1{font-size:clamp(30px,4.2vw,50px)}h2{font-size:clamp(23px,2.8vw,34px)}
+.btn{background:#238636;border-radius:6px;font-size:16px}.btn:hover{background:#196c2e}
+header{background:#010409;border-bottom:1px solid var(--line)}header .logo{font-size:17px;letter-spacing:-.04em}header .logo::before{content:"> ";color:#3fb950}
+.hero{background:#0d1117}.hero p,.path>p,#how>p,#skills>p{color:#b6c0cb}
+.term{background:#010409;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;font:15px/1.75 var(--mono)}
+.term>div{display:flex;gap:8px;align-items:center;background:#161b22;border-bottom:1px solid var(--line);padding:11px 14px;color:var(--soft);font-size:13px}.term i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.term i+i{background:#febc2e}.term i+i+i{background:#28c840;margin-right:8px}
+.term pre{margin:0;padding:14px 18px 18px;font:inherit;white-space:pre-wrap}.term span{color:#3fb950}.term em{font-style:normal;color:#ff7b72}.term b{display:inline;margin:0;font:inherit;color:#d2a8ff}
+.git{height:clamp(80px,11vw,130px)}
+#how,#skills{background:#0d1117;border-top:1px solid var(--line)}.path{background:#161b22;border-top:1px solid var(--line)}
+.flow::before,.skills::before,.tale::before{background:#30363d;height:3px}
+.stage h3{font-size:17px;color:#79c0ff}.q{background:#161b22;border:1px solid #484f58;border-radius:8px;font-weight:600;font-size:16px}
+.q:hover{background:#21262d;border-color:#8b949e}.q[aria-expanded=true]{background:#12261e;border-color:#3fb950;box-shadow:0 0 0 1px #3fb950}
+.cap{background:#1f2a3a;color:#a5d6ff;border:1px solid #388bfd;border-radius:8px;font-size:15px}.cap.end{background:#12261e;color:#7ee787;border-color:#3fb950}
+#panel,.skill{background:#161b22;border:1px solid #484f58;border-radius:10px}#panel{border-color:#3fb950}#panel h3{font-size:clamp(18px,1.8vw,22px)}#panel p{color:#c9d1d9}#panel b{color:#ffa657}
+.skill{color:#c9d1d9}.skill b{color:#d2a8ff;font-size:17px}.tale{color:#c9d1d9}.tale b{color:#79c0ff;font-size:18px}.tale li::before{background:#0d1117;border:3px solid #3fb950}
+#proof{background:#0d1117;border-top:1px solid var(--line);color:#c9d1d9}#proof b,#proof h2{color:#e6edf3}.team{border-top:1px solid var(--line)}
+#talk{background:#161b22;border-top:1px solid var(--line)}form{background:#0d1117;border:1px solid var(--line);border-radius:10px}input,textarea{background:#010409;border:1px solid #6e7681;border-radius:6px}footer{background:#010409;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:860px){.stage{background:#0d1117}.flow::before,.skills::before,.tale::before{width:3px;height:auto}.flow::before,.skills::before{left:calc(50% - 1px)}.tale::before{left:10px}.q{border-radius:8px;font-size:15px}.cap{border-radius:8px}.skill b{font-size:14px;letter-spacing:-.05em}.term{font-size:14px;padding:0}}
+/* research methods */
+#methods>p{margin-top:8px;max-width:64ch}.methods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:28px}
+.methods svg{width:52px;height:52px;margin:0 0 10px;fill:none;stroke:var(--red);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.methods b{display:block;font-size:20px;line-height:1.25}.methods strong{display:block;margin:4px 0}.methods span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.methods{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}.methods li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;font-size:16px;line-height:1.35}.methods svg{width:42px;height:42px;grid-row:1/4}.methods b{font-size:18px}.methods strong{margin:1px 0;font-weight:500}.methods span{font-size:14.5px}}
+#methods{background:#0d1117;border-top:1px solid var(--line)}#methods>p{color:#b6c0cb}.methods b{font-family:var(--mono);color:#79c0ff;font-size:17px;letter-spacing:-.04em}.methods strong{color:#e6edf3}
+</style></head><body>
+<header><a class="logo" href="#top">Cognitive Singularities</a><a href="#how">How it works</a><a href="#methods">Methods</a><a href="#path">First run</a><a href="#skills">Claude skills</a><a href="#proof">Our work</a><a class="btn" href="#talk">Book a call</a></header>
+<main>
+<section class="band hero" id="top"><div class="lead"><div><h1>Build a developer tool that teams adopt and pay for</h1>
+<p>Research, design and AI for developer tools, from first idea to production.</p><a class="btn" href="#how">See the path</a></div>
+<div class="term"><div><i></i><i></i><i></i>terminal</div><pre><span>$</span> yourtool init
+Done.
+<span>$</span> yourtool run
+<em>Error: config not found</em>
+
+<b># Many developers leave here and never tell you why. We find out.</b></pre></div></div>
+<svg class="git" viewBox="0 0 1200 120" preserveAspectRatio="none" role="img" aria-label="A commit graph where three branches merge into one line"><g fill="none" stroke-width="4"><path d="M0 95H1200" stroke="#3fb950"  vector-effect="non-scaling-stroke"/><path d="M60 95C110 95 110 55 160 55H480C530 55 530 95 580 95" stroke="#79c0ff"  vector-effect="non-scaling-stroke"/><path d="M200 55C240 55 240 18 290 18H620C680 18 690 95 740 95" stroke="#d2a8ff"  vector-effect="non-scaling-stroke"/><path d="M640 95C680 95 690 60 730 60H850C900 60 900 95 940 95" stroke="#ffa657"  vector-effect="non-scaling-stroke"/><path d="M60 95h.01M330 95h.01M580 95h.01M740 95h.01M940 95h.01M1120 95h.01" stroke="#3fb950" stroke-width="15" stroke-linecap="round"  vector-effect="non-scaling-stroke"/><path d="M200 55h.01M400 55h.01" stroke="#79c0ff" stroke-width="15" stroke-linecap="round"  vector-effect="non-scaling-stroke"/><path d="M340 18h.01M560 18h.01" stroke="#d2a8ff" stroke-width="15" stroke-linecap="round"  vector-effect="non-scaling-stroke"/><path d="M790 60h.01" stroke="#ffa657" stroke-width="15" stroke-linecap="round"  vector-effect="non-scaling-stroke"/></g></svg></section>
+<section class="band" id="how"><h2>Nine questions between a tool and a paying team</h2><p>Tap the one you’re stuck on.</p>
+<div class="flow" id="flow"><div class="cap">Your idea</div>
+<div class="stage"><h3>Prove it</h3><div><button class="q" id="users">What slows devs down?</button><button class="q" id="price">Who pays, and how much?</button><button class="q" id="buy">Will they switch?</button></div></div>
+<div class="stage"><h3>Shape it</h3><div><button class="q" id="features">Which features come first?</button><button class="q" id="wow">What makes it click fast?</button></div></div>
+<div class="stage"><h3>Build it</h3><div><button class="q" id="ship">Is the API easy to use?</button><button class="q" id="ai">Does it need AI?</button></div></div>
+<div class="stage"><h3>Run it</h3><div><button class="q" id="auto">What can AI automate?</button><button class="q" id="team">Can my team do this?</button></div></div>
+<div class="cap end">A tool teams pay for</div>
+<div id="panel" role="region" aria-live="polite" aria-label="Answer"></div></div></section>
+<section class="band" id="methods"><h2>Five research methods, one clear answer</h2><p>Each method answers a different question. We combine them, so a few loud users can’t set your roadmap.</p>
+<ul class="methods"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H22l-9 8v-8H6zM14 17h20M14 24h13"/></svg><b>Interviews</b><strong>Why did they give up on it?</strong><span>Watching real setups, API usability tests</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V27h8v14M20 41V9h8v32M33 41V19h8v22M3 41h42"/></svg><b>Surveys</b><strong>How many teams have this problem?</strong><span>MaxDiff ranking, product-market fit, pricing</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h38L29 25v15l-10-5V25z"/></svg><b>Analytics</b><strong>Where does usage drop?</strong><span>Install to first result, retention, upgrades</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40h42M5 38c11 0 11-29 19-29s8 29 19 29M24 9v31"/></svg><b>Statistics</b><strong>Is it real, or just luck?</strong><span>A/B tests, regression, small-sample methods</span></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h16v16H6zM27 9h15v15H27zM10 27h15v15H10zM31 30h11v11H31z"/></svg><b>Design thinking</b><strong>What would they never ask for?</strong><span>Workshops with engineers, API sketches</span></li>
+</ul></section>
+<section class="band path" id="path"><h2>Find the step where developers give up</h2><p>We test each step with real developers, then match it to your usage data.</p>
+<ul class="tale five"><li><b>Find it</b>Can they tell what it does from the first page?</li><li><b>Install it</b>Where does setup break on their machine?</li><li><b>First result</b>How long until it does something useful?</li><li><b>Daily use</b>Does it fit their editor, terminal and pipeline?</li><li><b>Team pays</b>Can they make the case to whoever holds the budget?</li></ul></section>
+<section class="band" id="skills"><h2>Claude skills that do research the way we do</h2><p>A Claude skill is a set of expert instructions Claude follows every time. We design yours from the proprietary skill set behind our training, so your team can automate developer research and analysis without lowering the standard.</p>
+<div class="skills"><div class="cap">Interviews, issues and usage data</div>
+<div class="skill"><b>plan-session</b>Writes realistic coding tasks that don’t give away the answer.</div>
+<div class="skill"><b>sort-feedback</b>Groups issues, support threads and interviews, with a link to each source.</div>
+<div class="skill"><b>trace-drop-off</b>Finds where usage falls between install and daily use.</div>
+<div class="skill"><b>challenge-result</b>Checks whether a few loud power users are skewing it.</div>
+<div class="cap end">Findings your team can act on</div></div><p>We tune each skill to your product, test it against research done by hand, and teach your team to run it. A person approves every finding.</p></section>
+<section class="band" id="proof"><h2>We know technical users</h2>
+<ul class="proof"><li><b>Amazon AWS</b>Product-market fit and usability research on Bedrock, its generative AI service</li><li><b>Feedzai</b>User journeys for Pulse, its data science modeling product</li><li><b>Meta</b>Usability research on the coded Horizon Worlds platform</li></ul>
+<div class="team"><p><b>Satyugjit Virk, PhD</b><br>Leads the work. Researcher and designer with a PhD in educational psychology from Columbia’s Teachers College.</p><p><b>Bernadette A. Bohan</b><br>UX and AI strategist. Has led research on developer tools, tech platforms and voice AI.</p></div></section>
+<section class="band" id="talk"><div><h2>What are you building?</h2><p>A repo link or one sentence is enough. We’ll talk through what to prove first.</p></div>
+<form id="contact"><div><label for="about">Your tool or idea</label><textarea id="about"></textarea></div><div><label for="name">Name</label><input id="name" autocomplete="name" required></div><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div><button class="btn">Book a call</button><p id="sent" role="status">Prototype: this form isn’t connected yet.</p></form></section>
+</main><footer>© Cognitive Efficiency, Inc. 2026</footer>
+<script>{
+const $=i=>document.getElementById(i);
+const A={
+users:["What slows developers down enough to look for a new tool?","We watch developers work in their own setup, because they stop noticing their own workarounds. About 12 interviews with one type of developer usually surface the main problems.","A ranked list of real problems, with recordings to back it up."],
+price:["Who pays: the developer or the company?","Often one person picks the tool and another approves the budget. We research both, then test what stays free, what’s paid, and whether you charge by seat or by usage.","A pricing model, and the case a developer can take to their manager."],
+buy:["Will developers switch from what they use now?","Your rival is often a homemade script. We ask teams to use the tool on a real project, or pay for a pilot, with a pass mark set in advance. Stars and waitlists don’t count as proof.","Proof that teams will switch, or a much cheaper no."],
+features:["Which features drive adoption, and which can wait?","We score each request on evidence, its effect on adoption or upgrades, and cost to build and maintain. The loudest GitHub issue isn’t always the most valuable one.","A short, ordered roadmap, and a list of what not to build."],
+wow:["How do we get developers to a useful result fast?","We test the first run with about 5 developers per round: docs, install, errors and first result. Then we design defaults and shortcuts they wouldn’t think to ask for.","A tested first run, from docs to first useful result."],
+ship:["Is the API easy to use before we lock it in?","Changing a public API later breaks people’s code. We give developers a draft and real tasks, see what they guess, and fix names, defaults and error messages with your engineers.","A working prototype, and an API tested with real developers."],
+ai:["Does this tool need AI, and does it need its own model?","AI helps when it saves more time than developers spend checking its output. If a rule or a linter does the job, use that. Train your own model only when you have data others can’t get.","A clear yes or no, and a way to measure whether developers trust it."],
+auto:["What can AI automate for our own team?","Sorting GitHub issues, support threads and interview notes into themes is frequent and easy to check. People keep the roadmap decisions.","Working automations, each with a person checking it."],
+team:["Can our engineers and product managers run this themselves?","Yes, with practice. We train them on your own tool, and they learn to watch a developer struggle without stepping in to help.","A team that tests every release with real developers."]};
+const show=b=>{const [h,t,g]=A[b.id];document.querySelectorAll(".q").forEach(q=>q.setAttribute("aria-expanded",q===b));
+$("panel").innerHTML=`<h3>${h}</h3><p>${t}</p><p><b>You leave with</b>${g}</p>`;b.closest(".stage").after($("panel"))};
+document.querySelectorAll(".q").forEach(b=>{b.setAttribute("aria-controls","panel");b.addEventListener("click",()=>{const y=b.getBoundingClientRect().top;show(b);scrollBy({top:b.getBoundingClientRect().top-y,behavior:"instant"})})});
+show($("users"));
+$("contact").addEventListener("submit",e=>{e.preventDefault();$("sent").textContent="Prototype: nothing was sent. On the live site, this would open your booking calendar."});
+}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
